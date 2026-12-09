@@ -85,6 +85,8 @@
   window.addEventListener('pointermove', function (e) {
     tag.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
     var on = e.target.closest && e.target.closest(HOT);
+    // No tag on labelled buttons or anything in the nav bar.
+    if (on && (on.matches('.btn, .ho-mark') || on.closest('.header'))) on = null;
     if (on !== last) {
       last = on;
       if (on) txt.textContent = label(on);

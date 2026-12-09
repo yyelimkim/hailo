@@ -197,6 +197,14 @@
   var fades = [sl.A, sl.I, sl.L];
   var guides = hero.querySelectorAll('.intro-guides, .intro-nodes');
   var xray = hero.querySelector('.intro-xray');
+  var tagline = hero.querySelector('.intro-tagline');
+  // Sit the tagline just above the word: measured from the A, which never moves.
+  function placeTagline() {
+    if (!tagline) return;
+    tagline.style.top = (sl.A.getBoundingClientRect().top - hero.getBoundingClientRect().top) + 'px';
+  }
+  placeTagline();
+  window.addEventListener('resize', placeTagline);
   var track = hero.closest('.intro-track');
   var NAV_H = 80, MARK_H = 40, VB_W = 378, VB_H = 232;
 
@@ -234,6 +242,8 @@
     var P = pin > 0 ? (y < pin ? p1 * 0.5 : 0.5 + 0.5 * e2) : e2;
 
     fades.forEach(function (p) { p.style.opacity = 1 - e1; });
+    if (tagline) tagline.style.translate = '0 ' + (-40 * e1).toFixed(1) + 'px', tagline.style.opacity = '';
+    if (tagline) tagline.style.filter = 'opacity(' + (1 - e1).toFixed(3) + ')';
     sl.H.style.transform = fit(hb, hT, e1);
     sl.O.style.transform = fit(ob, oT, e1);
     sl.H.style.opacity = sl.O.style.opacity = 1 - swap;

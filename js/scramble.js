@@ -49,7 +49,8 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
-      setTimeout(function () { scramble(e.target); }, e.target.closest('.intro') ? 2600 : 150);
+      var t = e.target.matches('.intro-tagline') ? 3800 : e.target.closest('.intro') ? 2600 : 150;   // tagline: as it fades in
+      setTimeout(function () { scramble(e.target); }, t);
       io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -10% 0px' });
