@@ -1,5 +1,5 @@
 // Hero intro: sets per-element timing, then starts the CSS sequence.
-// Order: nodes land → guides grow out of them → HAILO outline draws → fills white → header.
+// Order: guide lines draw → nodes land on them → HAILO outline draws → fills white → header.
 (function () {
   var hero = document.querySelector('.intro');
   if (!hero) return;
@@ -9,26 +9,28 @@
   // Eased stagger: items start close together, then spread out (or the reverse).
   function easeOut(t) { return 1 - Math.pow(1 - t, 2); }
   function stagger(i, n, start, span) { return start + span * easeOut(n > 1 ? i / (n - 1) : 0); }
-  function set(el, name, sec) { el.style.setProperty(name, sec.toFixed(3) + 's'); }
+  var T = 0.65;   // speed: 1 = original timing, lower = faster
+  hero.style.setProperty('--t', T);
+  function set(el, name, sec) { el.style.setProperty(name, (sec * T).toFixed(3) + 's'); }
 
-  // 1. Nodes.
-  var nodes = hero.querySelectorAll('.intro-nodes rect');
-  nodes.forEach(function (r, i) { set(r, '--d', stagger(i, nodes.length, 0.15, 0.5)); });
-
-  // 2. Guides: straight bands grow both ways out of their node; diagonals sweep across.
+  // 1. Guides: straight bands grow both ways; diagonals sweep across.
   var bands = hero.querySelectorAll('.intro-guides .band');
   bands.forEach(function (g, i) {
     g.querySelectorAll('path').forEach(function (p) {
-      set(p, '--d', stagger(i, bands.length, 0.35, 0.9));
-      set(p, '--dur', 1.9);
+      set(p, '--d', stagger(i, bands.length, 0.1, 0.6));
+      set(p, '--dur', 1.6);
     });
   });
   hero.querySelectorAll('.intro-guides .diag').forEach(function (g, i) {
     g.querySelectorAll('path').forEach(function (p) {
-      set(p, '--d', 0.6 + i * 0.18);
-      set(p, '--dur', 2.4);
+      set(p, '--d', 0.25 + i * 0.15);
+      set(p, '--dur', 2.0);
     });
   });
+
+  // 2. Nodes land once the lines are mostly drawn.
+  var nodes = hero.querySelectorAll('.intro-nodes rect');
+  nodes.forEach(function (r, i) { set(r, '--d', stagger(i, nodes.length, 1.35, 0.45)); });
 
   // 3. HAILO outline draws letter by letter, 4. then fills white.
   var line = hero.querySelectorAll('.intro-word-line .glyph');
@@ -36,15 +38,24 @@
   line.forEach(function (g, li) {
     var d = stagger(li, line.length, 1.6, 0.6);
     var f = stagger(li, line.length, 3.1, 0.35);
-    g.querySelectorAll('path').forEach(function (p, ci) {
+    // Outline first; the checker boxes draw in once the outline is mostly done.
+    g.querySelectorAll('path:not(.blk)').forEach(function (p, ci) {
       set(p, '--d', d + ci * 0.012);
       set(p, '--f', f);
     });
-    if (fill[li]) { set(fill[li], '--d', d); set(fill[li], '--f', f); }
+    g.querySelectorAll('path.blk').forEach(function (p, bi) {
+      set(p, '--d', d + 1.35 + bi * 0.03);
+      set(p, '--f', f);
+    });
+    // The black mask under the boxes waits for the boxes, or it cuts empty squares into the guides early.
+    if (fill[li]) { set(fill[li], '--d', d + 1.35); set(fill[li], '--f', f); }
   });
 
   // 5. Header.
   set(hero, '--h', 3.7);
+
+  // 6. Checkered settles, then fades into the solid Default word.
+  set(hero, '--s', 4.4);
 
   function play() {
     hero.classList.remove('is-playing');
@@ -53,47 +64,184 @@
   }
   play();
 
-  var replay = hero.querySelector('.intro-replay');
-  if (replay) replay.addEventListener('click', play);
 })();
 
-// Cursor reveal of the space image. The spot eases toward the cursor and
-// grows while the pointer moves, shrinking back when it rests or leaves.
+// Cursor reveal of the space image, with a comet-like trail.
+// The head lags well behind the cursor; each trail point chases the one before it,
+// so fast moves stretch into a tail that curls in behind the cursor and fades.
 (function () {
   var hero = document.querySelector('.intro');
   var space = hero && hero.querySelector('.intro-space');
+  var xray = hero && hero.querySelector('.intro-xray');
+  var solidLayer = hero && hero.querySelector('.intro-solid');
   if (!space) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var MAX_R = 260;                 // px, spot radius while moving
-  var x = 0, y = 0, tx = 0, ty = 0, r = 0, tr = 0;
+  var N = 9;              // trail points
+  var HEAD = 0.045;       // head follow rate (lower = more delay)
+  var CHAIN = 0.22;       // how tightly each point follows the previous one
+  var R = 210;            // head radius, px
+  var pts = [];
+  for (var i = 0; i < N; i++) pts.push({ x: 0, y: 0 });
+
+  var tx = 0, ty = 0, grow = 0, target = 0;
   var inside = false, lastMove = 0, running = false;
 
-  function tick(now) {
-    if (inside && now - lastMove > 600) tr = MAX_R * 0.55;   // resting: smaller spot
-    x += (tx - x) * 0.12;
-    y += (ty - y) * 0.12;
-    r += (tr - r) * 0.08;
-    space.style.setProperty('--mx', x.toFixed(1) + 'px');
-    space.style.setProperty('--my', y.toFixed(1) + 'px');
-    space.style.setProperty('--r', r.toFixed(1) + 'px');
-    if (Math.abs(tr - r) < 0.5 && Math.abs(tx - x) < 0.5 && Math.abs(ty - y) < 0.5 && !inside) {
-      running = false;
-      return;
+  function frame(now) {
+    if (inside && now - lastMove > 700) target = 0.45;      // resting: soft small glow
+    grow += (target - grow) * 0.04;                          // slow fade in / out
+
+    var head = pts[0];
+    var px = head.x, py = head.y;
+    head.x += (tx - head.x) * HEAD;
+    head.y += (ty - head.y) * HEAD;
+    var speed = Math.min(1, Math.hypot(head.x - px, head.y - py) / 18);
+
+    for (var i = 1; i < N; i++) {
+      pts[i].x += (pts[i - 1].x - pts[i].x) * CHAIN;
+      pts[i].y += (pts[i - 1].y - pts[i].y) * CHAIN;
     }
-    requestAnimationFrame(tick);
+
+    var layers = [];
+    for (var j = 0; j < N; j++) {
+      var f = j / (N - 1);                                   // 0 head → 1 tail end
+      var r = R * grow * (1 - f * 0.78) * (1 + speed * 0.25 * (1 - f));
+      var a = (1 - f) * (1 - f) * grow;
+      if (r < 1 || a < 0.01) continue;
+      layers.push('radial-gradient(circle ' + r.toFixed(1) + 'px at ' + pts[j].x.toFixed(1) + 'px ' +
+        pts[j].y.toFixed(1) + 'px, rgba(0,0,0,' + a.toFixed(3) + ') 0%, rgba(0,0,0,' +
+        (a * 0.4).toFixed(3) + ') 45%, transparent 100%)');
+    }
+    var m = layers.length ? layers.join(',') : 'linear-gradient(transparent, transparent)';
+    // X-ray: same trail, but solid discs with a short soft edge so the letters
+    // switch cleanly instead of blending white into grey.
+    var xl = [];
+    for (var k = 0; k < N; k++) {
+      var fk = k / (N - 1), rk = R * 0.8 * grow * (1 - fk * 0.78);
+      if (rk < 1 || grow < 0.05) continue;
+      xl.push('radial-gradient(circle ' + rk.toFixed(1) + 'px at ' + pts[k].x.toFixed(1) + 'px ' +
+        pts[k].y.toFixed(1) + 'px, #000 0%, #000 88%, transparent 100%)');
+    }
+    var xm = xl.length ? xl.join(',') : 'linear-gradient(transparent, transparent)';
+    // Solid word: the inverse — opaque everywhere except the spots.
+    var hl = [];
+    for (var q = 0; q < N; q++) {
+      var fq = q / (N - 1), rq = R * 0.8 * grow * (1 - fq * 0.78);
+      if (rq < 1 || grow < 0.05) continue;
+      hl.push('radial-gradient(circle ' + rq.toFixed(1) + 'px at ' + pts[q].x.toFixed(1) + 'px ' +
+        pts[q].y.toFixed(1) + 'px, transparent 0%, transparent 88%, #000 100%)');
+    }
+    space.style.webkitMaskImage = m;
+    space.style.maskImage = m;
+    if (xray) { xray.style.webkitMaskImage = xm; xray.style.maskImage = xm; }
+    if (solidLayer) {
+      var hm = hl.length ? hl.join(',') : 'none';
+      var comp = hl.map(function () { return 'intersect'; }).join(',');
+      solidLayer.style.maskImage = hm;
+      solidLayer.style.maskComposite = comp || '';
+      solidLayer.style.webkitMaskImage = hm;
+      solidLayer.style.webkitMaskComposite = hl.map(function () { return 'source-in'; }).join(',') || '';
+    }
+
+    if (!inside && grow < 0.005) { running = false; return; }
+    requestAnimationFrame(frame);
   }
-  function start() { if (!running) { running = true; requestAnimationFrame(tick); } }
+  function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
   hero.addEventListener('pointermove', function (e) {
     var b = hero.getBoundingClientRect();
     tx = e.clientX - b.left;
     ty = e.clientY - b.top;
-    if (!inside) { x = tx; y = ty; inside = true; }
-    tr = MAX_R;
+    if (!inside) {
+      inside = true;
+      if (grow < 0.01) pts.forEach(function (p) { p.x = tx; p.y = ty; });
+    }
+    target = 1;
     lastMove = performance.now();
     start();
   });
-  hero.addEventListener('pointerleave', function () { inside = false; tr = 0; start(); });
+  hero.addEventListener('pointerleave', function () { inside = false; target = 0; start(); });
 })();
+
+// Keep the two background videos (dim base + cursor layer) on the same frame.
+(function () {
+  var v = document.querySelectorAll('.intro video');
+  if (v.length < 2) return;
+  var lead = v[0], follow = v[1];
+  function sync() { if (Math.abs(follow.currentTime - lead.currentTime) > 0.08) follow.currentTime = lead.currentTime; }
+  lead.addEventListener('seeked', sync);
+  lead.addEventListener('playing', sync);
+  setInterval(sync, 1000);
+})();
+
+// Nav appears only once the hero has scrolled out of view.
+(function () {
+  var hero = document.querySelector('.intro');
+  if (!hero) { document.documentElement.classList.add('nav-on'); return; }
+  new IntersectionObserver(function (e) {
+    document.documentElement.classList.toggle('nav-on', !e[0].isIntersecting);
+  }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
+})();
+
+// Scroll morph: HAILO → H O → HO mark docked in the nav centre.
+// P runs 0→1 as the hero scrolls away (P = 1 when the nav appears).
+(function () {
+  var hero = document.querySelector('.intro');
+  var mark = document.querySelector('.ho-mark');
+  if (!hero || !mark) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var sl = {};
+  hero.querySelectorAll('.intro-word-solid .sl').forEach(function (p) { sl[p.classList[1].slice(3)] = p; });
+  var fades = [sl.A, sl.I, sl.L];
+  var guides = hero.querySelectorAll('.intro-guides, .intro-nodes');
+  var xray = hero.querySelector('.intro-xray');
+  var track = hero.closest('.intro-track');
+  var NAV_H = 80, MARK_H = 40, VB_W = 378, VB_H = 232;
+
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  // How far H and O travel to meet (in SVG units), from their untransformed boxes.
+  var hb = sl.H.getBBox(), ob = sl.O.getBBox();
+  var target = hb.x + hb.width * (146 / 173);          // O's left edge on H's right stem (Figma)
+  var gap = ob.x - target;
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    // Phase 1 (hero pinned): HAILO → H O → HO mark at full size.
+    // Phase 2 (hero scrolls away): the mark shrinks into the nav centre.
+    var pin = track ? track.offsetHeight - hero.offsetHeight : 0;
+    var y = window.scrollY;
+    var p1 = pin > 0 ? clamp(y / pin) : 1;
+    var e1 = ease(clamp(p1 / 0.7));
+    var swap = clamp((p1 - 0.7) / 0.25);               // H O → mark crossfade
+    var e2 = ease(clamp((y - pin) / Math.max(1, hero.offsetHeight - NAV_H)));
+    var P = pin > 0 ? (y < pin ? p1 * 0.5 : 0.5 + 0.5 * e2) : e2;
+
+    fades.forEach(function (p) { p.style.opacity = 1 - e1; });
+    sl.H.style.transform = 'translateX(' + (gap / 2 * e1).toFixed(2) + 'px)';
+    sl.O.style.transform = 'translateX(' + (-gap / 2 * e1).toFixed(2) + 'px)';
+    sl.H.style.opacity = sl.O.style.opacity = 1 - swap;
+    guides.forEach(function (g) { g.style.opacity = 1 - e1; });
+    if (xray) xray.style.opacity = 1 - e1;
+
+    // Mark: from the merged H's box to the nav centre.
+    var r = sl.H.getBoundingClientRect();
+    var s0 = r.height / 230, x0 = r.left - s0, y0 = r.top - s0;
+    var s1 = MARK_H / VB_H, x1 = window.innerWidth / 2 - VB_W * s1 / 2, y1 = (NAV_H - MARK_H) / 2;
+    var s = s0 + (s1 - s0) * e2, x = x0 + (x1 - x0) * e2, y = y0 + (y1 - y0) * e2;
+    mark.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+    mark.style.opacity = swap;
+    mark.classList.toggle('is-docked', e2 >= 1);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+
+  mark.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+

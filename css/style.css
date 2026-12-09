@@ -68,6 +68,19 @@ svg {
   font-variation-settings: "SKLA" 0;
 }
 .title--checkered { font-variation-settings: "SKLA" 1000; }
+/* Hover fill: a solid (Default) copy sits on top, shown through a soft spot
+   that follows the cursor (js/scramble.js sets --mx/--my/--r). */
+.title--checkered[data-text] { position: relative; --mx: 50%; --my: 50%; --r: 0px; }
+.title--checkered[data-text]::after {
+  content: attr(data-text);
+  white-space: pre-line;      /* a newline in data-text matches the <br> in the title */
+  position: absolute; inset: 0;
+  font-variation-settings: "SKLA" 0;
+  color: var(--fg);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 55%, transparent 100%);
+          mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 55%, transparent 100%);
+}
 
 .subtitle {                 /* Pretendard Medium */
   font-family: var(--font-sans);
@@ -134,34 +147,47 @@ svg {
   height: 100vh; min-height: 640px;
   color: var(--fg);
 }
-.top-hero > video, .top-hero > img { z-index: 0; }
-.top-hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 55%); }
+/* The hero pins while HAILO truncates to HO (js/intro.js), then scrolls away. */
+.intro-track { --pin: 70vh; height: calc(max(100vh, 640px) + var(--pin)); }
+.intro-track > .intro { position: sticky; top: 0; }
+@media (prefers-reduced-motion: reduce) { .intro-track { --pin: 0px; } }
 
 .header {
-  position: absolute; z-index: 2; top: 0; left: 0; right: 0;
+  position: fixed; z-index: 20; top: 0; left: 0; right: 0;
+  background: var(--black);
+  border-bottom: 1px solid var(--line);
+  transform: translateY(-100%); opacity: 0;
+  transition: transform .6s cubic-bezier(.16, 1, .3, 1), opacity .4s ease;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  height: 112px;
+  height: 80px;
   padding: 0 var(--pad);
 }
-.header::before {
-  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 180px;
-  background: linear-gradient(to bottom, var(--black) 0%, rgba(0, 0, 0, .85) 45%, rgba(0, 0, 0, 0) 100%);
-  pointer-events: none;
-}
+.nav-on .header { transform: none; opacity: 1; }
 .logo img { display: block; height: 30px; width: auto; }
-.nav { display: flex; gap: 40px; font-size: var(--fs-small); font-weight: 400; }
+.nav { display: flex; gap: 40px; font-size: var(--fs-small); font-weight: 400; justify-self: start; }
+.header { grid-template-columns: 1fr 120px 1fr; }
+
+/* HO mark: fixed; js/intro.js moves it from the hero word to the nav centre. */
+.ho-mark {
+  position: fixed; z-index: 21; left: 0; top: 0;
+  width: 378px; height: 232px;
+  transform-origin: 0 0;
+  opacity: 0; pointer-events: none;
+}
+.ho-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ho-mark rect, .ho-mark path { vector-effect: non-scaling-stroke; }
+.ho-joint { fill: #670303; stroke: none; }
+.ho-mark.is-docked { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .ho-mark { transform: translate(calc(50vw - 32px), 20px) scale(.172); transition: opacity .4s; }
+  .nav-on .ho-mark { opacity: 1; pointer-events: auto; }
+}
 .nav a, .actions button { transition: color .2s; }
 .nav a:hover, .actions button:hover { color: var(--red); }
 .actions { display: flex; justify-content: flex-end; gap: 22px; }
 
-.top-hero-copy {
-  position: absolute; z-index: 1;
-  left: var(--pad); bottom: 80px;
-}
-.top-hero-copy .title { font-size: var(--fs-hero); }
-.top-hero-copy .body { font-size: 18px; margin: 20px 0 32px; }
 
 /* ---- Intro hero motion (Figma 79:333) ----
    Static styles = final frame. With JS, .is-playing runs the sequence:
@@ -175,39 +201,63 @@ svg {
 }
 /* Cursor reveal: the space image shows through a soft spot that trails the cursor.
    Image: NGC 456/460, NASA, ESA, CSA, STScI (Hubble + Webb). */
+.intro-space-base,
 .intro-space {
   position: absolute; inset: 0;
   background: url("../assets/space.jpg") center / cover no-repeat;
-  --mx: 50%; --my: 50%; --r: 0px;
-  -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, .45) 45%, transparent 100%);
-          mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, .45) 45%, transparent 100%);
-  opacity: .7;
+  overflow: hidden;
   pointer-events: none;
 }
+.intro-space-base > video,
+.intro-space > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Always-on: a dark, high-contrast version of the video. */
+/* Contrast crushes the nebula's mid-tones to black, leaving mostly the bright stars. */
+.intro-space-base { opacity: .46; filter: brightness(.455) contrast(6) saturate(1.3); }
+/* Red filter over the always-on video: "color" blend recolours it red, keeping its light and dark. */
+.intro-space-base::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: color; opacity: .9; }
+
+
+/* Cursor layer: high contrast + Screen blend, so only the bright parts (stars,
+   nebula) light up under the cursor while the dark sky stays dark. */
+.intro-space {
+  mix-blend-mode: screen;
+  filter: brightness(.6) contrast(1.45) saturate(1.9);
+  opacity: .6;
+  -webkit-mask-image: linear-gradient(transparent, transparent);   /* JS draws the cursor trail here */
+          mask-image: linear-gradient(transparent, transparent);
+}
 .intro-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.intro-guides path { fill: none; stroke: #797979; stroke-width: 1.08; }
+.intro-guides path { fill: none; stroke: #797979; stroke-width: calc(.8 / var(--k, 1)); }
 .intro-nodes rect { fill: #797979; transform-box: fill-box; transform-origin: center; }
 .intro-word-fill path { fill: var(--white); }
-.intro-word-line path { fill: none; stroke: var(--white); stroke-width: 1.2; stroke-opacity: 0; }
+/* Final state: solid word. The checkered layers only show during the intro. */
+.intro-word-solid path { fill: var(--white); }
+.intro-word-fill, .intro-word-line { opacity: 0; }
+.js .intro .intro-word-fill, .js .intro .intro-word-line { opacity: 1; }
+.js .intro .intro-word-solid { opacity: 0; }
+.intro.is-playing .intro-word-fill,
+.intro.is-playing .intro-word-line,
+.intro.is-playing .intro-word-fill { animation: intro-op-out calc(1.1s * var(--t, 1)) var(--s, 3s) var(--ease-out) forwards; }
+.intro.is-playing .intro-word-solid { animation: intro-op-in calc(1.1s * var(--t, 1)) var(--s, 3s) var(--ease-out) forwards; }
+@keyframes intro-op-in  { to { opacity: 1; } }
+@keyframes intro-op-out { to { opacity: 0; } }
+.intro-word-line path { fill: none; stroke: var(--white); stroke-width: calc(.8 / var(--k, 1)); stroke-opacity: 0; }
 
 .js .intro .intro-guides path,
 .js .intro .intro-word-line path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .js .intro .intro-word-line path { stroke-opacity: 1; }
 .js .intro .intro-word-fill path { fill: var(--black); fill-opacity: 0; }
 .js .intro .intro-nodes rect { transform: scale(0); opacity: 0; }
-.js .intro .header { opacity: 0; transform: translateY(-12px); }
 
 .intro.is-playing .intro-guides path { animation: intro-draw var(--dur, 1.6s) var(--d, 0s) var(--ease-draw) forwards; }
-.intro.is-playing .intro-nodes rect { animation: intro-pop .7s var(--d, 0s) var(--ease-pop) forwards; }
+.intro.is-playing .intro-nodes rect { animation: intro-pop calc(.7s * var(--t, 1)) var(--d, 0s) var(--ease-pop) forwards; }
 .intro.is-playing .intro-word-line path {
-  animation: intro-draw 1.3s var(--d, 0s) var(--ease-draw) forwards,
-             intro-unline 1s var(--f, 0s) var(--ease-out) forwards;
+  animation: intro-draw calc(1.3s * var(--t, 1)) var(--d, 0s) var(--ease-draw) forwards;
 }
 .intro.is-playing .intro-word-fill path {
-  animation: intro-mask .5s var(--d, 0s) var(--ease-out) forwards,
-             intro-white 1s var(--f, 0s) var(--ease-out) forwards;
+  animation: intro-mask calc(.5s * var(--t, 1)) var(--d, 0s) var(--ease-out) forwards,
+             intro-white calc(1s * var(--t, 1)) var(--f, 0s) var(--ease-out) forwards;
 }
-.intro.is-playing .header { animation: intro-in 1s var(--h, 3.6s) var(--ease-out) forwards; }
 
 @keyframes intro-draw   { to { stroke-dashoffset: 0; } }
 @keyframes intro-pop    { to { transform: scale(1); opacity: 1; } }
@@ -216,11 +266,16 @@ svg {
 @keyframes intro-unline { to { stroke-opacity: 0; } }
 @keyframes intro-in     { to { opacity: 1; transform: none; } }
 
-.intro-replay {
-  position: absolute; z-index: 2; right: var(--pad); bottom: 32px;
-  font-size: var(--fs-label); color: var(--label); transition: color .2s;
+.intro-cta {
+  position: absolute; z-index: 2; right: var(--pad); bottom: 72px;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 20px;
 }
-.intro-replay:hover { color: var(--red); }
+.intro-cta .body { font-size: 18px; color: var(--fg); }
+.intro-cta-row { display: flex; gap: 12px; }
+.intro-cta .btn--outline { min-width: 0; }
+.js .intro .intro-cta { opacity: 0; transform: translateY(12px); }
+.intro.is-playing .intro-cta { animation: intro-in calc(1s * var(--t, 1)) calc(var(--h, 3.6s) + .15s) var(--ease-out) forwards; }
+
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -228,10 +283,24 @@ svg {
   .js .intro .intro-word-line path { stroke-opacity: 0; }
   .js .intro .intro-word-fill path { fill: var(--white); fill-opacity: 1; }
   .js .intro .intro-nodes rect { transform: none; opacity: 1; }
-  .js .intro .header { opacity: 1; transform: none; }
+  .js .intro .intro-cta { opacity: 1; transform: none; }
+  .js .intro .intro-word-fill, .js .intro .intro-word-line { opacity: 0; }
+  .js .intro .intro-word-solid { opacity: 1; }
   .intro.is-playing * { animation: none !important; }
-  .intro-replay { display: none; }
 }
+
+/* X-ray: inside the cursor spot the solid word is cut away (video shows through)
+   and its checkered skeleton is drawn: outline at guide-line width + grey blocks. */
+.intro-xray {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, transparent);
+          mask-image: linear-gradient(transparent, transparent);
+}
+.xray-outline path { fill: none; stroke: var(--grey); stroke-opacity: .85; stroke-width: calc(.8 / var(--k, 1)); }
+.xray-blocks path { fill: var(--grey); fill-opacity: .6; }
+/* Solid word: its own layer so the cursor can cut holes in it (js/intro.js). */
+.intro-solid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 
 /* ---- Feature: two panels ---- */
 .hero {
@@ -305,6 +374,7 @@ svg {
 
 /* ---- Footer ---- */
 .footer {
+  position: relative; overflow: hidden;
   background: var(--bg);
   color: var(--fg);
   border-top: 1px solid var(--line);
@@ -349,12 +419,51 @@ svg {
 }
 .footer-mark { width: 10px; height: 10px; background: var(--red); }
 
+/* ---- Cursor: thin cross everywhere ---- */
+html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 12, crosshair; }
+
+/* ---- Image links: the whole image opens the product page; ↗ marks it ---- */
+.product-link { position: absolute; inset: 0; z-index: 1; color: var(--fg); }
+.product-link svg {
+  position: absolute; top: 16px; right: 16px;
+  width: 28px; height: 28px; stroke-width: 1;
+  mix-blend-mode: difference;   /* reads on light and dark photos */
+  opacity: .6;                  /* light grey, not white */
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1), color .2s;
+}
+.media:hover .product-link svg { transform: translate(4px, -4px); }
+.media > img { transition: transform .9s cubic-bezier(.16, 1, .3, 1); }
+.media:hover > img { transform: scale(1.04); }
+.hero-copy, .slide-label { pointer-events: none; z-index: 2; }
+.slide-arrow, .hero-slider .btn { z-index: 2; }
+.hero-slider .product-link svg { top: 16px; }
+
+/* ---- Scroll reveal (js/reveal.js adds .reveal, then .is-in on enter) ---- */
+.reveal { --ease-out: cubic-bezier(.16, 1, .3, 1); }
+.js .reveal--text {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 1s var(--ease-out) var(--rd, 0s), transform 1.2s var(--ease-out) var(--rd, 0s);
+}
+.js .reveal--img {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.3s cubic-bezier(.77, 0, .18, 1) var(--rd, 0s);
+}
+.js .reveal--img > img {
+  transform: scale(1.12);
+  transition: transform 1.8s var(--ease-out) var(--rd, 0s);
+}
+.js .reveal.is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+.js .reveal.is-in > img { transform: none; }
+.js .reveal.is-in:hover > img { transform: scale(1.04); transition-duration: .9s; }
+
+
 /* ---- Small screens ---- */
 @media (max-width: 820px) {
   :root { --pad: 16px; --gap: 12px; --fs-subtitle: 28px; }
-  .header { grid-template-columns: auto 1fr; height: 72px; }
+  .header { grid-template-columns: auto 1fr; height: 64px; }
   .logo img { height: 22px; }
   .nav { display: none; }
+  .nav-slot { display: none; }
   .hero { grid-template-columns: 1fr; }
   .grid { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
   .card--a, .card--b, .interior-photo, .note--best, .note--interior { grid-column: 1 / -1; grid-row: auto; margin: 0; }
@@ -362,3 +471,139 @@ svg {
   .footer-news { grid-column: 1 / -1; }
   .footer-logo { margin-top: 96px; }
 }
+
+/* Korean copy: keep words whole when wrapping. */
+[lang="ko"] { word-break: keep-all; letter-spacing: 0; }
+
+/* ---- Page grid + side rulers (js/grid.js): fixed behind the content, below the hero only ---- */
+.page-grid, .page-ruler { position: fixed; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .6s; }
+.nav-on .page-grid, .nav-on .page-ruler { opacity: 1; }
+.page, .footer { position: relative; z-index: 1; }
+.page-grid {
+  inset: 0;
+  --gc: #0d0d0d;
+  background-image:
+    linear-gradient(to right, var(--gc) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--gc) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: var(--pad) 0;
+}
+/* The grid only exists around the cursor: no always-on layer. */
+.page-grid:not(.page-grid--hot) { display: none; }
+.page-grid--hot {
+  --gc: #262626;
+  -webkit-mask-image: linear-gradient(transparent, transparent);   /* js/grid.js draws the cursor trail here */
+          mask-image: linear-gradient(transparent, transparent);
+}
+/* Ruler ticks down both sides: spine, minor tick every 10px, major every 100px. */
+.page-ruler {
+  top: 0; bottom: 0; width: 16px;
+  --rc: #333333;
+  background:
+    linear-gradient(var(--rc), var(--rc)) left top / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--rc) 0 1px, transparent 1px 100px) left top / 16px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--rc) 0 1px, transparent 1px 10px) left top / 7px 100% no-repeat;
+}
+.page-ruler--l { left: 12px; }
+.page-ruler--r { right: 12px; transform: scaleX(-1); }
+.header { z-index: 20; }
+
+/* ---- About page (remix of the reference grid: mirrored, on the 8-column grid) ---- */
+.ho-static { display: flex; align-items: center; justify-content: center; }
+.ho-static svg { width: auto; height: 40px; overflow: visible; }
+.ho-static rect, .ho-static path { vector-effect: non-scaling-stroke; }
+.ho-static .ho-joint { fill: #670303; }
+
+.about { padding-top: 80px; }
+.about-index { font-size: var(--fs-label); color: var(--label); }
+
+/* 1. Statement */
+.about-head { padding: 120px 0 96px; align-items: start; }
+.about-head .about-index { grid-column: 1 / span 2; padding-top: 12px; }
+.about-title { grid-column: 3 / span 6; text-align: right; font-size: var(--fs-hero); }
+
+/* 2. Copy left, photo bleeds to the right edge */
+.about-split { align-items: end; row-gap: 40px; }
+.about-copy { grid-column: 1 / span 3; display: grid; gap: 20px; max-width: 420px; padding-bottom: 8px; }
+.about-copy .body { font-size: var(--fs-body); }
+.about-slogan[lang="ko"] { text-transform: none; line-height: 1.1; margin-bottom: 24px; }
+.about-photo {
+  grid-column: 4 / span 5;
+  margin-right: calc(-1 * max(var(--pad), (100vw - var(--page-w)) / 2 + var(--pad)));
+  aspect-ratio: 16 / 10;
+  overflow: visible;
+}
+.about-photo > img { overflow: hidden; }
+.about-corner { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; background: var(--red); }
+
+/* 3. The two lights: staggered pair */
+.about-pair { padding: 200px 0 0; align-items: start; }
+.about-light { display: grid; gap: 14px; }
+.about-light--a { grid-column: 1 / span 4; }
+.about-light--b { grid-column: 6 / span 3; margin-top: 240px; }
+.about-light--a .about-light-img { aspect-ratio: 4 / 5; }
+.about-light--b .about-light-img { aspect-ratio: 3 / 4; }
+.about-light-no { font-size: var(--fs-label); color: var(--label); padding-top: 6px; }
+.about-light-line[lang="ko"] { text-transform: none; line-height: 1.1; }
+
+/* 4. Principles: ruled rows */
+.about-rows { padding: 200px 0 40px; align-items: start; }
+.about-rows .about-index { grid-column: 1 / span 2; padding-top: 18px; }
+.about-list { grid-column: 3 / span 6; list-style: none; }
+.about-list li {
+  display: grid; grid-template-columns: 1fr 3fr 2fr; column-gap: var(--gap); align-items: baseline;
+  padding: 22px 0; border-top: 1px solid var(--line);
+}
+.about-list li:last-child { border-bottom: 1px solid var(--line); }
+.about-list .caption { font-size: var(--fs-label); color: var(--label); }
+.about-list .body { font-size: var(--fs-small); }
+
+@media (max-width: 900px) {
+  .about-head .about-index, .about-title, .about-copy, .about-photo,
+  .about-light--a, .about-light--b, .about-rows .about-index, .about-list { grid-column: 1 / -1; }
+  .about-title { text-align: left; }
+  .about-photo { margin-right: calc(-1 * var(--pad)); }
+  .about-light--b { margin-top: 64px; }
+  .about-list li { grid-template-columns: 1fr 3fr; }
+  .about-list li .body { grid-column: 2; }
+}
+.about-photo:hover > img, .js .about-photo > img.reveal.is-in { transform: none; }
+
+/* Cursor hover tag (js/grid.js): a labelled rectangle off the cross's lower-right corner. */
+.cursor-tag { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; }
+.cursor-tag { mix-blend-mode: hard-light; }   /* tints what is under it red, like a blend layer */
+.cursor-tag > span {
+  position: absolute; left: 1px; top: 1px;   /* tucked into the cross's lower-right corner */
+  padding: 8px 12px;
+  font-size: var(--fs-label); line-height: 1; white-space: nowrap;
+  color: var(--white);
+  background: rgba(220, 38, 38, .85);    /* --red */
+  clip-path: inset(0 100% 100% 0);
+  transition: clip-path .28s cubic-bezier(.16, 1, .3, 1);
+}
+.cursor-tag.is-on > span { clip-path: inset(0 0 0 0); }
+
+/* Slogan on the first panel below the hero, top-left over the photo. */
+.hero-slogan {
+  position: absolute; left: 20px; top: 24px; z-index: 2; pointer-events: none;
+  color: var(--black); text-transform: none; line-height: 1.1;
+}
+
+/* Filled intro shapes: no stroke (the global svg rule would give them a 1.5px outline). */
+.intro-word-fill path, .intro-word-solid path, .xray-blocks path, .intro-nodes rect { stroke: none; }
+
+/* ---- Footer artwork (Figma 110:1300): glow + two ring sets, each ring turning slowly ---- */
+.footer-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.footer-art svg { width: 100%; height: auto; aspect-ratio: 2064 / 899; display: block; overflow: hidden; stroke: none; fill: none; }
+.footer-art .fg { opacity: .79; mix-blend-mode: screen; }   /* only the glow adds light; its dark edge never covers anything */
+.footer-art .fl { fill: none; stroke: #7d6767;   /* grey with a slight red tint */ stroke-width: 1.08; stroke-dasharray: 3.2 3.2; }
+.footer-art .fr { transform-box: view-box; animation: footer-spin var(--dur, 120s) linear infinite; }
+@keyframes footer-spin { to { transform: rotate(calc(360deg * var(--dir, 1))); } }
+.footer > :not(.footer-art) { position: relative; z-index: 1; }
+.footer-col:first-of-type { grid-column-start: 5; }
+.footer-top { padding-top: 120px; }
+@media (prefers-reduced-motion: reduce) { .footer-art .fr { animation: none; } }
+/* Without the big logo, the footer keeps the artwork's full height and puts the bottom row at the base. */
+.footer { min-height: calc(100vw * 899 / 2064); display: flex; flex-direction: column; }
+.footer-bottom { margin-top: auto; }
+.footer-art .fr image { opacity: .82; }   /* red rings: the slightest transparency */
