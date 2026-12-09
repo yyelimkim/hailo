@@ -55,7 +55,7 @@
   set(hero, '--h', 3.7);
 
   // 6. Checkered settles, then fades into the solid Default word.
-  set(hero, '--s', 4.4);
+  set(hero, '--s', 5.8);   // after the slower fill has settled
 
   function play() {
     hero.classList.remove('is-playing');

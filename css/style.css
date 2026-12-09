@@ -219,6 +219,8 @@ svg {
 
 /* Cursor layer: high contrast + Screen blend, so only the bright parts (stars,
    nebula) light up under the cursor while the dark sky stays dark. */
+/* Revealed video gets the red filter too (recoloured inside the layer, before the Screen blend). */
+.intro-space::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: color; opacity: .75; }
 .intro-space {
   mix-blend-mode: screen;
   filter: brightness(.6) contrast(1.45) saturate(1.9);
@@ -229,19 +231,18 @@ svg {
 .intro-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .intro-guides path { fill: none; stroke: #797979; stroke-width: calc(.8 / var(--k, 1)); }
 .intro-nodes rect { fill: #797979; transform-box: fill-box; transform-origin: center; }
-.intro-word-fill path { fill: var(--white); }
+.intro-word-fill path { fill: var(--grey); }
 /* Final state: solid word. The checkered layers only show during the intro. */
-.intro-word-solid path { fill: var(--white); }
+.intro-word-solid path { fill: var(--grey); }   /* off-white */
 .intro-word-fill, .intro-word-line { opacity: 0; }
 .js .intro .intro-word-fill, .js .intro .intro-word-line { opacity: 1; }
 .js .intro .intro-word-solid { opacity: 0; }
-.intro.is-playing .intro-word-fill,
 .intro.is-playing .intro-word-line,
-.intro.is-playing .intro-word-fill { animation: intro-op-out calc(1.1s * var(--t, 1)) var(--s, 3s) var(--ease-out) forwards; }
-.intro.is-playing .intro-word-solid { animation: intro-op-in calc(1.1s * var(--t, 1)) var(--s, 3s) var(--ease-out) forwards; }
+.intro.is-playing .intro-word-fill { animation: intro-op-out calc(2s * var(--t, 1)) var(--s, 3s) var(--ease-out) forwards; }
+.intro.is-playing .intro-word-solid { animation: intro-op-in calc(2s * var(--t, 1)) var(--s, 3s) var(--ease-out) forwards; }
 @keyframes intro-op-in  { to { opacity: 1; } }
 @keyframes intro-op-out { to { opacity: 0; } }
-.intro-word-line path { fill: none; stroke: var(--white); stroke-width: calc(.8 / var(--k, 1)); stroke-opacity: 0; }
+.intro-word-line path { fill: none; stroke: var(--grey); stroke-width: calc(.8 / var(--k, 1)); stroke-opacity: 0; }
 
 .js .intro .intro-guides path,
 .js .intro .intro-word-line path { stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -256,13 +257,13 @@ svg {
 }
 .intro.is-playing .intro-word-fill path {
   animation: intro-mask calc(.5s * var(--t, 1)) var(--d, 0s) var(--ease-out) forwards,
-             intro-white calc(1s * var(--t, 1)) var(--f, 0s) var(--ease-out) forwards;
+             intro-white calc(2.2s * var(--t, 1)) var(--f, 0s) cubic-bezier(.45, 0, .25, 1) forwards;   /* slow, gradual fill */
 }
 
 @keyframes intro-draw   { to { stroke-dashoffset: 0; } }
 @keyframes intro-pop    { to { transform: scale(1); opacity: 1; } }
 @keyframes intro-mask   { to { fill-opacity: 1; } }
-@keyframes intro-white  { from { fill: var(--black); } to { fill: var(--white); } }
+@keyframes intro-white  { from { fill: var(--black); } to { fill: var(--grey); } }
 @keyframes intro-unline { to { stroke-opacity: 0; } }
 @keyframes intro-in     { to { opacity: 1; transform: none; } }
 
@@ -281,7 +282,7 @@ svg {
 @media (prefers-reduced-motion: reduce) {
   .js .intro .intro-guides path, .js .intro .intro-word-line path { stroke-dashoffset: 0; }
   .js .intro .intro-word-line path { stroke-opacity: 0; }
-  .js .intro .intro-word-fill path { fill: var(--white); fill-opacity: 1; }
+  .js .intro .intro-word-fill path { fill: var(--grey); fill-opacity: 1; }
   .js .intro .intro-nodes rect { transform: none; opacity: 1; }
   .js .intro .intro-cta { opacity: 1; transform: none; }
   .js .intro .intro-word-fill, .js .intro .intro-word-line { opacity: 0; }
