@@ -1,0 +1,233 @@
+"""Builds the inner pages (MVP) from about.html's header and footer.
+
+    python3 scripts/build_pages.py
+
+Each page is a <main> body dropped into the shared shell, so header, footer,
+cursor, grid and reveal behave exactly as on the about page. Edit the copy here
+and rebuild; about.html itself is not touched.
+"""
+import pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+about = (ROOT / 'about.html').read_text()
+head, rest = about.split('<main class="page about">', 1)
+foot = rest.split('</main>', 1)[1]
+foot = foot.replace('<script src="js/grid.js', '<script src="js/store.js?v=1"></script>\n  <script src="js/grid.js', 1)
+
+ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+CORNER = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
+
+
+def page(name, title, main_class, body):
+    h = re.sub(r'<title>.*?</title>', '<title>%s — Hailo</title>' % title, head)
+    (ROOT / name).write_text(h + '<main class="page about inner %s">\n' % main_class + body + '\n  </main>' + foot)
+
+
+def header(index, title, data_text=None):
+    dt = (data_text or title).replace('<br>', '&#10;')
+    return ('    <section class="grid about-head">\n'
+            '      <p class="caption about-index">%s</p>\n'
+            '      <h1 class="title title--checkered about-title" data-text="%s">%s</h1>\n'
+            '    </section>\n') % (index, dt, title)
+
+
+def rows(index, items, ko=False):
+    """Ruled rows: number, heading, text (the about page's two-modes list, with room for prose)."""
+    li = ''.join('        <li><span class="caption">%02d</span><h2 class="doc-h">%s</h2><p class="body">%s</p></li>\n'
+                 % (i + 1, h, t) for i, (h, t) in enumerate(items))
+    return ('    <section class="grid doc">\n      <p class="caption about-index">%s</p>\n'
+            '      <ol class="doc-list">\n%s      </ol>\n    </section>\n') % (index, li)
+
+
+# ---- Lamps ---------------------------------------------------------------
+LAMPS = {
+    'lamp-01': dict(no='01', img='lamp-red.png', pos=' pos-bottom', img2='parts-metal.png', other='lamp-02', other_img='lamp-blue.png'),
+    'lamp-02': dict(no='02', img='lamp-blue.png', pos='', img2='space.jpg', other='lamp-01', other_img='lamp-red.png'),
+}
+for slug, L in LAMPS.items():
+    o = L['other'][-2:]
+    body = f'''    <section class="grid pdp">
+      <div class="pdp-gallery">
+        <div class="media pdp-media"><img src="assets/{L['img']}" alt="Lamp — {L['no']}"></div>
+        <div class="media pdp-media pdp-media--detail"><img src="assets/{L['img2']}" alt=""></div>
+      </div>
+      <div class="pdp-info">
+        <p class="caption about-index">({L['no']}) — Lamp</p>
+        <h1 class="title title--checkered pdp-title" data-text="LAMP — {L['no']}">LAMP — {L['no']}</h1>
+        <p class="caption pdp-price">000 000</p>
+        <p class="subtitle pdp-slogan" lang="ko">하나의 에너지에서<br>빛과 온기로</p>
+        <p class="body pdp-copy">One source of energy, two kinds of light: a glow you see, and a warmth you feel across the room.</p>
+        <dl class="pdp-specs">
+          <div><dt class="label">Materials</dt><dd class="caption">—</dd></div>
+          <div><dt class="label">Dimensions</dt><dd class="caption">000 × 000 × 000 mm</dd></div>
+          <div><dt class="label">Weight</dt><dd class="caption">0.0 kg</dd></div>
+          <div><dt class="label">Power</dt><dd class="caption">00 W</dd></div>
+          <div><dt class="label">Cable</dt><dd class="caption">0.0 m</dd></div>
+        </dl>
+        <div class="pdp-actions">
+          <button class="btn" type="button" data-add="{slug}">Add to bag {ARROW}</button>
+          <button class="btn btn--outline" type="button" data-fav="{slug}" aria-pressed="false">Favourite</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid about-rows">
+      <p class="caption about-index">(02) — Two modes</p>
+      <ol class="about-list">
+        <li><span class="caption">01</span><span class="subtitle">Light</span><p class="body" lang="ko">보이는 빛으로 밝히고,</p></li>
+        <li><span class="caption">02</span><span class="subtitle">Warmth</span><p class="body" lang="ko">보이지 않는 빛은 온기를 전한다.</p></li>
+      </ol>
+    </section>
+
+    <section class="grid pdp-other">
+      <p class="caption about-index">(03) — The other lamp</p>
+      <article class="card pdp-other-card">
+        <div class="media card-img"><img src="assets/{L['other_img']}" alt="Lamp — {o}"><a class="product-link" href="{L['other']}.html" aria-label="View lamp — {o}" data-cursor="View lamp — {o}">{CORNER}</a></div>
+        <div class="card-meta">
+          <div><p class="card-name">Lamp — {o}</p><p class="card-price caption">000 000</p></div>
+          <svg class="card-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </div>
+      </article>
+    </section>'''
+    page(slug + '.html', 'Lamp — ' + L['no'], 'product', body)
+
+# ---- Journal -------------------------------------------------------------
+entries = [
+    ('space.jpg', '00.00.2026', 'One energy, two lights', 'Where the idea for Hailo started: a single source, split into what you see and what you feel.'),
+    ('parts-metal.png', '00.00.2026', 'Inside Lamp — 01', 'The parts, the finishes, and the hours of testing behind the first lamp.'),
+    ('lamp-blue.png', '00.00.2026', 'Evenings with Lamp — 02', 'How a room changes once the light settles in it.'),
+]
+ent = ''.join(f'''      <article class="entry entry--{i + 1}">
+        <div class="media entry-media"><img src="assets/{img}" alt=""></div>
+        <div class="entry-meta">
+          <p class="caption entry-date">{d} · Coming soon</p>
+          <h2 class="doc-h">{t}</h2>
+          <p class="body">{x}</p>
+        </div>
+      </article>
+''' for i, (img, d, t, x) in enumerate(entries))
+page('journal.html', 'Journal', 'journal',
+     header('(01) — Journal', 'JOURNAL') + '    <section class="grid entries">\n' + ent + '    </section>')
+
+# ---- Showroom ------------------------------------------------------------
+page('showroom.html', 'Showroom', 'showroom', header('(01) — Showroom', 'SEE IT<br>IN PERSON') + f'''
+    <section class="grid about-split">
+      <div class="about-copy">
+        <p class="body">Both lamps are on in the showroom, so you can see the glow and feel the warmth before you choose.</p>
+        <dl class="pdp-specs">
+          <div><dt class="label">Address</dt><dd class="caption">00, Street name, Seoul</dd></div>
+          <div><dt class="label">Hours</dt><dd class="caption">Tue–Sun · 00:00–00:00</dd></div>
+          <div><dt class="label">Visits</dt><dd class="caption">By appointment</dd></div>
+        </dl>
+        <div class="pdp-actions"><a class="btn" href="contact.html">Book a visit {ARROW}</a></div>
+      </div>
+      <div class="media about-photo">
+        <img class="pos-bottom" src="assets/lamp-red.png" alt="Lamp — 01 in the showroom">
+        <span class="about-corner" aria-hidden="true"></span>
+      </div>
+    </section>''')
+
+# ---- Contact -------------------------------------------------------------
+page('contact.html', 'Contact', 'contact', header('(01) — Contact', 'WRITE TO US') + '''
+    <section class="grid form-row">
+      <p class="caption about-index">(02) — Message</p>
+      <form class="form" data-mvp>
+        <label class="field"><span class="label">Name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span class="label">Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span class="label">Order number (optional)</span><input name="order"></label>
+        <label class="field"><span class="label">Message</span><textarea name="message" rows="5" required></textarea></label>
+        <div class="pdp-actions"><button class="btn" type="submit">Send ''' + ARROW + '''</button></div>
+        <p class="caption form-note" data-note hidden>Thank you. We'll write back soon.</p>
+      </form>
+      <dl class="pdp-specs form-aside">
+        <div><dt class="label">Email</dt><dd class="caption">hello@—</dd></div>
+        <div><dt class="label">Showroom</dt><dd class="caption"><a href="showroom.html">00, Street name, Seoul</a></dd></div>
+        <div><dt class="label">Help</dt><dd class="caption"><a href="faq.html">FAQ</a> · <a href="shipping.html">Shipping</a> · <a href="returns.html">Returns</a></dd></div>
+      </dl>
+    </section>''')
+
+# ---- Help and legal (ruled rows) -----------------------------------------
+page('shipping.html', 'Shipping', 'help', header('(01) — Help', 'SHIPPING') + rows('(02) — Delivery', [
+    ('Where we ship', 'Both lamps ship across Korea, and to most countries in Asia, Europe and North America.'),
+    ('Delivery time', 'Each lamp is assembled and tested by hand. Allow 00 working days in Korea, 00 elsewhere.'),
+    ('Cost', 'Rates are shown at checkout, before you pay.'),
+    ('Tracking', 'A tracking link is sent by email the day your lamp leaves the studio.'),
+]))
+page('returns.html', 'Returns', 'help', header('(01) — Help', 'RETURNS') + rows('(02) — Returns', [
+    ('Window', 'Return an unused lamp within 00 days of delivery, in its original packaging.'),
+    ('How to return', 'Write to us from the <a href="contact.html">contact page</a> with your order number, and we’ll send a label.'),
+    ('Refunds', 'Refunds go to the original payment method within 00 working days of the lamp reaching us.'),
+    ('Damage in transit', 'If a lamp arrives damaged, tell us within 00 hours and we’ll replace it.'),
+]))
+page('care.html', 'Care guide', 'help', header('(01) — Help', 'CARE GUIDE', 'CARE GUIDE') + rows('(02) — Care', [
+    ('Cleaning', 'Switch off and let the lamp cool, then wipe it with a dry, soft cloth. No sprays or solvents.'),
+    ('Warmth', 'The warm side is meant to be felt, not touched. Keep fabric and paper at least 00 cm away.'),
+    ('Placement', 'Indoors only, on a flat, stable surface, away from water.'),
+    ('Service', 'The light source is not user-replaceable. <a href="contact.html">Contact us</a> and we’ll service it.'),
+]))
+page('faq.html', 'FAQ', 'help', header('(01) — Help', 'FAQ') + rows('(02) — Questions', [
+    ('How are the two lamps different?', 'Both turn one source of energy into light and warmth. They differ in form and finish: see <a href="lamp-01.html">Lamp — 01</a> and <a href="lamp-02.html">Lamp — 02</a>.'),
+    ('Does the lamp get warm?', 'Yes. Warmth is the light you can’t see, and half of what the lamp is for. See the <a href="care.html">care guide</a>.'),
+    ('Can I see one in person?', 'Yes, at the <a href="showroom.html">showroom</a>, by appointment.'),
+    ('Do you ship internationally?', 'To most countries. See <a href="shipping.html">shipping</a>.'),
+    ('Can I return a lamp?', 'Yes, unused and within the return window. See <a href="returns.html">returns</a>.'),
+]))
+page('privacy.html', 'Privacy', 'legal', header('(01) — Legal · Draft', 'PRIVACY') + rows('(02) — Policy', [
+    ('What we collect', 'What you give us at checkout or in a message: name, email, address, order details.'),
+    ('Why', 'To deliver your lamp, answer you, and keep the records the law requires.'),
+    ('Sharing', 'Only with the services that process payment and delivery. We don’t sell your data.'),
+    ('Your rights', 'Ask to see, correct or delete your data through the <a href="contact.html">contact page</a>.'),
+]))
+page('terms.html', 'Terms', 'legal', header('(01) — Legal · Draft', 'TERMS') + rows('(02) — Terms', [
+    ('Orders', 'An order is confirmed once payment goes through and you receive a confirmation email.'),
+    ('Prices', 'Prices are shown at checkout, including tax where it applies.'),
+    ('Warranty', 'Each lamp carries a 00-year warranty against defects in materials and workmanship.'),
+    ('Contact', 'Questions about these terms go through the <a href="contact.html">contact page</a>.'),
+]))
+
+# ---- Bag, favourites, search, account (filled by js/store.js) -------------
+def items_page(name, title, kind, empty, extra=''):
+    page(name, title, kind, header('(01) — ' + title, title.upper()) + f'''
+    <section class="grid items-row">
+      <p class="caption about-index">(02) — Items</p>
+      <div class="items-wrap">
+        <ul class="items" data-list="{kind}"></ul>
+        <div class="items-empty" data-empty hidden>
+          <p class="body">{empty}</p>
+          <div class="pdp-actions"><a class="btn" href="index.html#lamps">See the lamps {ARROW}</a></div>
+        </div>
+{extra}      </div>
+    </section>''')
+
+items_page('bag.html', 'Bag', 'bag', 'Your bag is empty.', f'''        <div class="items-total" data-total hidden>
+          <p class="caption"><span class="label">Total</span> 000 000</p>
+          <button class="btn" type="button" data-mvp-click="Checkout is coming soon.">Checkout {ARROW}</button>
+          <p class="caption form-note" data-note hidden></p>
+        </div>
+''')
+items_page('favourites.html', 'Favourites', 'fav', 'Nothing saved yet. Tap Favourite on a lamp to keep it here.')
+
+page('search.html', 'Search', 'search', header('(01) — Search', 'SEARCH') + '''
+    <section class="grid form-row">
+      <p class="caption about-index">(02) — Find</p>
+      <div class="form">
+        <label class="field"><span class="label">Search Hailo</span><input type="search" data-search placeholder="Lamp, shipping, showroom…"></label>
+        <ul class="search-results" data-results></ul>
+      </div>
+    </section>''')
+
+page('account.html', 'Account', 'account', header('(01) — Account', 'SIGN IN') + '''
+    <section class="grid form-row">
+      <p class="caption about-index">(02) — Account</p>
+      <form class="form" data-mvp>
+        <label class="field"><span class="label">Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span class="label">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <div class="pdp-actions">
+          <button class="btn" type="submit">Sign in ''' + ARROW + '''</button>
+          <button class="btn btn--outline" type="button" data-mvp-click="Accounts are coming soon.">Create account</button>
+        </div>
+        <p class="caption form-note" data-note hidden>Accounts are coming soon.</p>
+      </form>
+    </section>''')
+
+print('built')

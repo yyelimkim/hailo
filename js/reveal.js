@@ -11,6 +11,9 @@
     ['.about-light-no, .about-light-line', 'text'],
     ['.bestsellers .card-img, .interior-photo', 'img'],
     ['.card-meta, .note', 'text'],
+    ['.doc .about-index, .doc-list li, .form-row .about-index, .form > *, .form-aside, .items-row .about-index', 'text'],
+    ['.pdp-info > *, .pdp-other .about-index, .entry-meta', 'text'],
+    ['.pdp-media, .entry-media', 'img'],
     ['.footer-news, .footer-col', 'text'],
     ['.footer-logo', 'text'],
     ['.footer-bottom', 'text', true],   // last row: watch the footer, it never gets far enough up

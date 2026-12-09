@@ -65,8 +65,8 @@
   document.addEventListener('pointerleave', function () { inside = false; target = 0; start(); });
 })();
 
-// Cursor hover: over anything clickable, a translucent red tag opens off the
-// cross's lower-right corner, naming where the click goes (data-cursor wins).
+// Cursor hover: over a lamp card, a translucent red tag opens off the cross's
+// lower-right corner, naming where the click goes (the card link's data-cursor).
 (function () {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   var tag = document.createElement('div');
@@ -75,18 +75,18 @@
   var txt = document.createElement('span');
   tag.appendChild(txt);
   document.body.appendChild(tag);
-  var HOT = 'a, button, [role="button"]';
+  var HOT = '.card';   // the tag is only for the lamp cards
   function label(el) {
+    var link = el.querySelector('[data-cursor]');
+    if (link) el = link;
     var t = el.getAttribute('data-cursor') || el.getAttribute('aria-label') || el.textContent;
-    t = (t || '').replace(/\s+/g, ' ').replace(/[→↗]/g, '').trim().toLowerCase();
+    t = (t || '').replace(/\s+/g, ' ').replace(/[→↗]/g, '').trim();   // keep the label's own capitalisation
     return t.length > 28 ? t.slice(0, 27) + '…' : t;
   }
   var last = null;
   window.addEventListener('pointermove', function (e) {
     tag.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
     var on = e.target.closest && e.target.closest(HOT);
-    // No tag on labelled buttons or anything in the nav bar.
-    if (on && (on.matches('.btn, .ho-mark') || on.closest('.header'))) on = null;
     if (on !== last) {
       last = on;
       if (on) txt.textContent = label(on);
