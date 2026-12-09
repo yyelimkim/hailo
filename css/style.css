@@ -596,7 +596,7 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 .footer-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .footer-art svg { width: 100%; height: auto; aspect-ratio: 2064 / 899; display: block; overflow: hidden; stroke: none; fill: none; }
 .footer-art .fg { opacity: .79; mix-blend-mode: screen; }   /* only the glow adds light; its dark edge never covers anything */
-.footer-art .fl { fill: none; stroke: #7d6767;   /* grey with a slight red tint */ stroke-width: 1.08; stroke-dasharray: 3.2 3.2; }
+.footer-art .fl { fill: none; stroke: #7d6767;   /* grey with a slight red tint */ stroke-opacity: .45; stroke-width: 1.08; stroke-dasharray: 3.2 3.2; }
 .footer-art .fr { transform-box: view-box; animation: footer-spin var(--dur, 120s) linear infinite; }
 @keyframes footer-spin { to { transform: rotate(calc(360deg * var(--dir, 1))); } }
 .footer > :not(.footer-art) { position: relative; z-index: 1; }
