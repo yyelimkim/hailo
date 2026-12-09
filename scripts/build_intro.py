@@ -24,7 +24,7 @@ FW, FH = 1618, 899                 # Figma frame
 SIZE, TRACK = 332.483, -13.2993    # font size, letter-spacing (-4%)
 BAND = 25.928                      # guide band width = node size
 REACH = 900                        # how far guides run past the frame
-K = 1.0                            # overall size of the composition (1 = Figma size)
+K = 0.85                            # overall size of the composition (1 = Figma size)
 CENTER = True                      # True: centre the word; False: use LEFT/BOTTOM
 LEFT, BOTTOM = 150, 150             # word position: left edge / baseline gap, frame units (frame pinned bottom-left)
 

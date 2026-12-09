@@ -229,8 +229,8 @@ svg {
           mask-image: linear-gradient(transparent, transparent);
 }
 .intro-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.intro-guides path { fill: none; stroke: #797979; stroke-width: calc(.8 / var(--k, 1)); }
-.intro-nodes rect { fill: #797979; transform-box: fill-box; transform-origin: center; }
+.intro-guides path { fill: none; stroke: #797979; stroke-opacity: .6; stroke-width: calc(.8 / var(--k, 1)); }
+.intro-nodes rect { fill: #797979; fill-opacity: .6; transform-box: fill-box; transform-origin: center; }
 .intro-word-fill path { fill: var(--grey); }
 /* Final state: solid word. The checkered layers only show during the intro. */
 .intro-word-solid path { fill: var(--grey); }   /* off-white */
@@ -608,3 +608,5 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 .footer { min-height: calc(100vw * 899 / 2064); display: flex; flex-direction: column; }
 .footer-bottom { margin-top: auto; }
 .footer-art .fr image { opacity: .82; }   /* red rings: the slightest transparency */
+/* Cards already have an arrow under the image: keep the image clickable, drop its corner arrow. */
+.card .product-link svg { display: none; }

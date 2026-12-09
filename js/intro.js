@@ -203,10 +203,22 @@
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-  // How far H and O travel to meet (in SVG units), from their untransformed boxes.
+  // Where H and O end up (SVG units): exactly on the HO mark's H and O outlines (Figma 78:291),
+  // so the crossfade swaps identical silhouettes. Mark viewBox: x 1459…1837, y 718…950.
   var hb = sl.H.getBBox(), ob = sl.O.getBBox();
-  var target = hb.x + hb.width * (146 / 173);          // O's left edge on H's right stem (Figma)
-  var gap = ob.x - target;
+  var k = hb.height / 230;                               // mark H is 230 tall
+  var cx = (hb.x + ob.x + ob.width) / 2;                 // keep the pair centred where H…O was
+  var mx = cx - 378 * k / 2, my = hb.y - 1 * k;          // mark origin (viewBox 1459, 718)
+  var hT = { x: mx + (1460 - 1459) * k, y: my + (719 - 718) * k, w: 173 * k, h: 230 * k };
+  var oT = { x: mx + (1606.01 - 1459) * k, y: my + (719.88 - 718) * k, w: 231.29 * k, h: 229.9 * k };
+  [sl.H, sl.O].forEach(function (p) { p.style.transformBox = 'view-box'; p.style.transformOrigin = '0 0'; });
+  // Map box b onto box t, eased by e.
+  function fit(b, t, e) {
+    var w = b.width + (t.w - b.width) * e, h = b.height + (t.h - b.height) * e;
+    var x = b.x + (t.x - b.x) * e, y = b.y + (t.y - b.y) * e;
+    return 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + (w / b.width).toFixed(4) + ',' +
+      (h / b.height).toFixed(4) + ') translate(' + (-b.x).toFixed(2) + 'px,' + (-b.y).toFixed(2) + 'px)';
+  }
 
   var ticking = false;
   function update() {
@@ -222,8 +234,8 @@
     var P = pin > 0 ? (y < pin ? p1 * 0.5 : 0.5 + 0.5 * e2) : e2;
 
     fades.forEach(function (p) { p.style.opacity = 1 - e1; });
-    sl.H.style.transform = 'translateX(' + (gap / 2 * e1).toFixed(2) + 'px)';
-    sl.O.style.transform = 'translateX(' + (-gap / 2 * e1).toFixed(2) + 'px)';
+    sl.H.style.transform = fit(hb, hT, e1);
+    sl.O.style.transform = fit(ob, oT, e1);
     sl.H.style.opacity = sl.O.style.opacity = 1 - swap;
     guides.forEach(function (g) { g.style.opacity = 1 - e1; });
     if (xray) xray.style.opacity = 1 - e1;
