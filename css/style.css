@@ -145,7 +145,12 @@ svg {
   height: 112px;
   padding: 0 var(--pad);
 }
-.logo img { display: block; height: 44px; width: auto; }
+.header::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 180px;
+  background: linear-gradient(to bottom, var(--black) 0%, rgba(0, 0, 0, .85) 45%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+}
+.logo img { display: block; height: 30px; width: auto; }
 .nav { display: flex; gap: 40px; font-size: var(--fs-small); font-weight: 400; }
 .nav a, .actions button { transition: color .2s; }
 .nav a:hover, .actions button:hover { color: var(--red); }
@@ -160,31 +165,56 @@ svg {
 
 /* ---- Intro hero motion (Figma 79:333) ----
    Static styles = final frame. With JS, .is-playing runs the sequence:
-   guides draw (trim path) → nodes land → HAILO skeleton draws → fills white → header fades in. */
-.intro { position: relative; overflow: hidden; background: var(--black); }
+   nodes land → guides grow out of them (trim path) → HAILO outline draws over a
+   black mask (no guides show through the squares) → fills white → header eases in. */
+.intro {
+  position: relative; overflow: hidden; background: var(--black);
+  --ease-draw: cubic-bezier(.77, 0, .18, 1);     /* slow in, fast middle, soft landing */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);       /* expo out */
+  --ease-pop: cubic-bezier(.34, 1.36, .64, 1);   /* small overshoot */
+}
+/* Cursor reveal: the space image shows through a soft spot that trails the cursor.
+   Image: NGC 456/460, NASA, ESA, CSA, STScI (Hubble + Webb). */
+.intro-space {
+  position: absolute; inset: 0;
+  background: url("../assets/space.jpg") center / cover no-repeat;
+  --mx: 50%; --my: 50%; --r: 0px;
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, .45) 45%, transparent 100%);
+          mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, .45) 45%, transparent 100%);
+  opacity: .7;
+  pointer-events: none;
+}
 .intro-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .intro-guides path { fill: none; stroke: #797979; stroke-width: 1.08; }
 .intro-nodes rect { fill: #797979; transform-box: fill-box; transform-origin: center; }
-.intro-word path { fill: var(--white); stroke: var(--white); stroke-width: 1.2; stroke-opacity: 0; }
+.intro-word-fill path { fill: var(--white); }
+.intro-word-line path { fill: none; stroke: var(--white); stroke-width: 1.2; stroke-opacity: 0; }
 
 .js .intro .intro-guides path,
-.js .intro .intro-word path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.js .intro .intro-word path { fill-opacity: 0; stroke-opacity: 1; }
-.js .intro .intro-nodes rect { transform: scale(0); }
-.js .intro .header { opacity: 0; }
+.js .intro .intro-word-line path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .intro .intro-word-line path { stroke-opacity: 1; }
+.js .intro .intro-word-fill path { fill: var(--black); fill-opacity: 0; }
+.js .intro .intro-nodes rect { transform: scale(0); opacity: 0; }
+.js .intro .header { opacity: 0; transform: translateY(-12px); }
 
-.intro.is-playing .intro-guides path { animation: intro-draw var(--dur, 1.2s) var(--d, 0s) cubic-bezier(.65, 0, .35, 1) forwards; }
-.intro.is-playing .intro-nodes rect { animation: intro-pop .45s var(--d, 0s) cubic-bezier(.34, 1.56, .64, 1) forwards; }
-.intro.is-playing .intro-word path {
-  animation: intro-draw .9s var(--d, 0s) cubic-bezier(.45, 0, .2, 1) forwards,
-             intro-fill .5s var(--f, 0s) ease forwards;
+.intro.is-playing .intro-guides path { animation: intro-draw var(--dur, 1.6s) var(--d, 0s) var(--ease-draw) forwards; }
+.intro.is-playing .intro-nodes rect { animation: intro-pop .7s var(--d, 0s) var(--ease-pop) forwards; }
+.intro.is-playing .intro-word-line path {
+  animation: intro-draw 1.3s var(--d, 0s) var(--ease-draw) forwards,
+             intro-unline 1s var(--f, 0s) var(--ease-out) forwards;
 }
-.intro.is-playing .header { animation: intro-fade .6s var(--h, 3.4s) ease forwards; }
+.intro.is-playing .intro-word-fill path {
+  animation: intro-mask .5s var(--d, 0s) var(--ease-out) forwards,
+             intro-white 1s var(--f, 0s) var(--ease-out) forwards;
+}
+.intro.is-playing .header { animation: intro-in 1s var(--h, 3.6s) var(--ease-out) forwards; }
 
-@keyframes intro-draw { to { stroke-dashoffset: 0; } }
-@keyframes intro-pop  { to { transform: scale(1); } }
-@keyframes intro-fill { to { fill-opacity: 1; stroke-opacity: 0; } }
-@keyframes intro-fade { to { opacity: 1; } }
+@keyframes intro-draw   { to { stroke-dashoffset: 0; } }
+@keyframes intro-pop    { to { transform: scale(1); opacity: 1; } }
+@keyframes intro-mask   { to { fill-opacity: 1; } }
+@keyframes intro-white  { from { fill: var(--black); } to { fill: var(--white); } }
+@keyframes intro-unline { to { stroke-opacity: 0; } }
+@keyframes intro-in     { to { opacity: 1; transform: none; } }
 
 .intro-replay {
   position: absolute; z-index: 2; right: var(--pad); bottom: 32px;
@@ -194,10 +224,11 @@ svg {
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .intro .intro-guides path, .js .intro .intro-word path { stroke-dashoffset: 0; }
-  .js .intro .intro-word path { fill-opacity: 1; stroke-opacity: 0; }
-  .js .intro .intro-nodes rect { transform: none; }
-  .js .intro .header { opacity: 1; }
+  .js .intro .intro-guides path, .js .intro .intro-word-line path { stroke-dashoffset: 0; }
+  .js .intro .intro-word-line path { stroke-opacity: 0; }
+  .js .intro .intro-word-fill path { fill: var(--white); fill-opacity: 1; }
+  .js .intro .intro-nodes rect { transform: none; opacity: 1; }
+  .js .intro .header { opacity: 1; transform: none; }
   .intro.is-playing * { animation: none !important; }
   .intro-replay { display: none; }
 }
@@ -322,7 +353,7 @@ svg {
 @media (max-width: 820px) {
   :root { --pad: 16px; --gap: 12px; --fs-subtitle: 28px; }
   .header { grid-template-columns: auto 1fr; height: 72px; }
-  .logo img { height: 30px; }
+  .logo img { height: 22px; }
   .nav { display: none; }
   .hero { grid-template-columns: 1fr; }
   .grid { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
