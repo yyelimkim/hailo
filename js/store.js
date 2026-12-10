@@ -2,11 +2,12 @@
 // site search, and forms that confirm without sending anything.
 (function () {
   var LAMPS = {
-    'lamp-01': { name: 'Lamp — 01', img: 'assets/lamp-red.png', href: 'lamp-01.html', price: '000 000' },
-    'lamp-02': { name: 'Lamp — 02', img: 'assets/lamp-blue.png', href: 'lamp-02.html', price: '000 000' }
+    'lamp-01': { name: 'Lamp — 01', img: 'assets/lamp-red.png', href: 'lamp-01.html', price: 189000 },
+    'lamp-02': { name: 'Lamp — 02', img: 'assets/lamp-blue.png', href: 'lamp-02.html', price: 249000 }
   };
   var KEY = { bag: 'hailo-bag', fav: 'hailo-fav' };
 
+  function won(n) { return '₩' + n.toLocaleString('en-US'); }
   function get(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
   function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
@@ -51,7 +52,7 @@
         var li = document.createElement('li');
         li.innerHTML = '<a class="media items-img" href="' + L.href + '"><img src="' + L.img + '" alt=""></a>' +
           '<a class="items-name" href="' + L.href + '">' + L.name + '</a>' +
-          '<span class="caption">' + L.price + '</span>' +
+          '<span class="caption">' + won(L.price) + '</span>' +
           '<button class="caption items-remove" type="button">Remove</button>';
         li.querySelector('button').addEventListener('click', function () {
           var cur = get(KEY[kind]); cur.splice(i, 1); set(KEY[kind], cur); render(); badge();
@@ -61,7 +62,11 @@
       var empty = !ul.children.length;
       wrap.querySelector('[data-empty]').hidden = !empty;
       var total = wrap.querySelector('[data-total]');
-      if (total) total.hidden = empty;
+      if (total) {
+        total.hidden = empty;
+        var sum = ids.reduce(function (a, id) { return a + (LAMPS[id] ? LAMPS[id].price : 0); }, 0);
+        total.querySelector('[data-sum]').textContent = won(sum);
+      }
     }
     render();
   });

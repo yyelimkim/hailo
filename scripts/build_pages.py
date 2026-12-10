@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 about = (ROOT / 'about.html').read_text()
 head, rest = about.split('<main class="page about">', 1)
 foot = rest.split('</main>', 1)[1]
-foot = foot.replace('<script src="js/grid.js', '<script src="js/store.js?v=1"></script>\n  <script src="js/grid.js', 1)
+foot = foot.replace('<script src="js/grid.js', '<script src="js/store.js?v=3"></script>\n  <script src="js/grid.js', 1)
 
 ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
 CORNER = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
@@ -41,8 +41,8 @@ def rows(index, items, ko=False):
 
 # ---- Lamps ---------------------------------------------------------------
 LAMPS = {
-    'lamp-01': dict(no='01', img='lamp-red.png', pos=' pos-bottom', img2='parts-metal.png', other='lamp-02', other_img='lamp-blue.png'),
-    'lamp-02': dict(no='02', img='lamp-blue.png', pos='', img2='space.jpg', other='lamp-01', other_img='lamp-red.png'),
+    'lamp-01': dict(price='₩189,000', dims='180 × 180 × 420 mm', kg='2.4 kg', w='40 W', no='01', img='lamp-red.png', pos=' pos-bottom', img2='parts-metal.png', other='lamp-02', other_img='lamp-blue.png'),
+    'lamp-02': dict(price='₩249,000', dims='260 × 260 × 340 mm', kg='3.1 kg', w='60 W', no='02', img='lamp-blue.png', pos='', img2='space.jpg', other='lamp-01', other_img='lamp-red.png'),
 }
 for slug, L in LAMPS.items():
     o = L['other'][-2:]
@@ -54,15 +54,15 @@ for slug, L in LAMPS.items():
       <div class="pdp-info">
         <p class="caption about-index">({L['no']}) — Lamp</p>
         <h1 class="title title--checkered pdp-title" data-text="LAMP — {L['no']}">LAMP — {L['no']}</h1>
-        <p class="caption pdp-price">000 000</p>
+        <p class="caption pdp-price">{L['price']}</p>
         <p class="subtitle pdp-slogan" lang="ko">하나의 에너지에서<br>빛과 온기로</p>
         <p class="body pdp-copy">One source of energy, two kinds of light: a glow you see, and a warmth you feel across the room.</p>
         <dl class="pdp-specs">
           <div><dt class="label">Materials</dt><dd class="caption">—</dd></div>
-          <div><dt class="label">Dimensions</dt><dd class="caption">000 × 000 × 000 mm</dd></div>
-          <div><dt class="label">Weight</dt><dd class="caption">0.0 kg</dd></div>
-          <div><dt class="label">Power</dt><dd class="caption">00 W</dd></div>
-          <div><dt class="label">Cable</dt><dd class="caption">0.0 m</dd></div>
+          <div><dt class="label">Dimensions</dt><dd class="caption">{L['dims']}</dd></div>
+          <div><dt class="label">Weight</dt><dd class="caption">{L['kg']}</dd></div>
+          <div><dt class="label">Power</dt><dd class="caption">{L['w']}</dd></div>
+          <div><dt class="label">Cable</dt><dd class="caption">2.0 m, fabric</dd></div>
         </dl>
         <div class="pdp-actions">
           <button class="btn" type="button" data-add="{slug}">Add to bag {ARROW}</button>
@@ -84,7 +84,7 @@ for slug, L in LAMPS.items():
       <article class="card pdp-other-card">
         <div class="media card-img"><img src="assets/{L['other_img']}" alt="Lamp — {o}"><a class="product-link" href="{L['other']}.html" aria-label="View lamp — {o}" data-cursor="View lamp — {o}">{CORNER}</a></div>
         <div class="card-meta">
-          <div><p class="card-name">Lamp — {o}</p><p class="card-price caption">000 000</p></div>
+          <div><p class="card-name">Lamp — {o}</p><p class="card-price caption">{LAMPS[L['other']]['price']}</p></div>
           <svg class="card-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </div>
       </article>
@@ -93,9 +93,9 @@ for slug, L in LAMPS.items():
 
 # ---- Journal -------------------------------------------------------------
 entries = [
-    ('space.jpg', '00.00.2026', 'One energy, two lights', 'Where the idea for Hailo started: a single source, split into what you see and what you feel.'),
-    ('parts-metal.png', '00.00.2026', 'Inside Lamp — 01', 'The parts, the finishes, and the hours of testing behind the first lamp.'),
-    ('lamp-blue.png', '00.00.2026', 'Evenings with Lamp — 02', 'How a room changes once the light settles in it.'),
+    ('space.jpg', '14.11.2026', 'One energy, two lights', 'Where the idea for Hailo started: a single source, split into what you see and what you feel.'),
+    ('parts-metal.png', '28.10.2026', 'Inside Lamp — 01', 'The parts, the finishes, and the hours of testing behind the first lamp.'),
+    ('lamp-blue.png', '09.10.2026', 'Evenings with Lamp — 02', 'How a room changes once the light settles in it.'),
 ]
 ent = ''.join(f'''      <article class="entry entry--{i + 1}">
         <div class="media entry-media"><img src="assets/{img}" alt=""></div>
@@ -116,7 +116,7 @@ page('showroom.html', 'Showroom', 'showroom', header('(01) — Showroom', 'SEE I
         <p class="body">Both lamps are on in the showroom, so you can see the glow and feel the warmth before you choose.</p>
         <dl class="pdp-specs">
           <div><dt class="label">Address</dt><dd class="caption">00, Street name, Seoul</dd></div>
-          <div><dt class="label">Hours</dt><dd class="caption">Tue–Sun · 00:00–00:00</dd></div>
+          <div><dt class="label">Hours</dt><dd class="caption">Tue–Sun · 12:00–19:00</dd></div>
           <div><dt class="label">Visits</dt><dd class="caption">By appointment</dd></div>
         </dl>
         <div class="pdp-actions"><a class="btn" href="contact.html">Book a visit {ARROW}</a></div>
@@ -149,19 +149,19 @@ page('contact.html', 'Contact', 'contact', header('(01) — Contact', 'WRITE TO 
 # ---- Help and legal (ruled rows) -----------------------------------------
 page('shipping.html', 'Shipping', 'help', header('(01) — Help', 'SHIPPING') + rows('(02) — Delivery', [
     ('Where we ship', 'Both lamps ship across Korea, and to most countries in Asia, Europe and North America.'),
-    ('Delivery time', 'Each lamp is assembled and tested by hand. Allow 00 working days in Korea, 00 elsewhere.'),
-    ('Cost', 'Rates are shown at checkout, before you pay.'),
+    ('Delivery time', 'Each lamp is assembled and tested by hand. Allow 3–5 working days in Korea, 7–14 elsewhere.'),
+    ('Cost', 'Free within Korea. International delivery from ₩25,000, shown at checkout before you pay.'),
     ('Tracking', 'A tracking link is sent by email the day your lamp leaves the studio.'),
 ]))
 page('returns.html', 'Returns', 'help', header('(01) — Help', 'RETURNS') + rows('(02) — Returns', [
-    ('Window', 'Return an unused lamp within 00 days of delivery, in its original packaging.'),
+    ('Window', 'Return an unused lamp within 14 days of delivery, in its original packaging.'),
     ('How to return', 'Write to us from the <a href="contact.html">contact page</a> with your order number, and we’ll send a label.'),
-    ('Refunds', 'Refunds go to the original payment method within 00 working days of the lamp reaching us.'),
-    ('Damage in transit', 'If a lamp arrives damaged, tell us within 00 hours and we’ll replace it.'),
+    ('Refunds', 'Refunds go to the original payment method within 5 working days of the lamp reaching us.'),
+    ('Damage in transit', 'If a lamp arrives damaged, tell us within 48 hours and we’ll replace it.'),
 ]))
 page('care.html', 'Care guide', 'help', header('(01) — Help', 'CARE GUIDE', 'CARE GUIDE') + rows('(02) — Care', [
     ('Cleaning', 'Switch off and let the lamp cool, then wipe it with a dry, soft cloth. No sprays or solvents.'),
-    ('Warmth', 'The warm side is meant to be felt, not touched. Keep fabric and paper at least 00 cm away.'),
+    ('Warmth', 'The warm side is meant to be felt, not touched. Keep fabric and paper at least 30 cm away.'),
     ('Placement', 'Indoors only, on a flat, stable surface, away from water.'),
     ('Service', 'The light source is not user-replaceable. <a href="contact.html">Contact us</a> and we’ll service it.'),
 ]))
@@ -181,7 +181,7 @@ page('privacy.html', 'Privacy', 'legal', header('(01) — Legal · Draft', 'PRIV
 page('terms.html', 'Terms', 'legal', header('(01) — Legal · Draft', 'TERMS') + rows('(02) — Terms', [
     ('Orders', 'An order is confirmed once payment goes through and you receive a confirmation email.'),
     ('Prices', 'Prices are shown at checkout, including tax where it applies.'),
-    ('Warranty', 'Each lamp carries a 00-year warranty against defects in materials and workmanship.'),
+    ('Warranty', 'Each lamp carries a 2-year warranty against defects in materials and workmanship.'),
     ('Contact', 'Questions about these terms go through the <a href="contact.html">contact page</a>.'),
 ]))
 
@@ -200,7 +200,7 @@ def items_page(name, title, kind, empty, extra=''):
     </section>''')
 
 items_page('bag.html', 'Bag', 'bag', 'Your bag is empty.', f'''        <div class="items-total" data-total hidden>
-          <p class="caption"><span class="label">Total</span> 000 000</p>
+          <p class="caption"><span class="label">Total</span> <span data-sum>₩0</span></p>
           <button class="btn" type="button" data-mvp-click="Checkout is coming soon.">Checkout {ARROW}</button>
           <p class="caption form-note" data-note hidden></p>
         </div>

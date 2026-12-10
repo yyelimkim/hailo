@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=77">
+  <link rel="stylesheet" href="css/style.css?v=95">
   <script>document.documentElement.classList.add("js", "nav-on")</script>
 </head>
 <body>
@@ -62,36 +62,124 @@
 
   <main class="page about">
 
-    <!-- 1. Statement: index on the left, headline set right -->
-    <section class="grid about-head">
-      <p class="caption about-index">(01) — About Hailo</p>
-      <h1 class="title title--checkered about-title" data-text="ONE ENERGY&#10;LIGHT AND WARMTH">ONE ENERGY<br>LIGHT AND WARMTH</h1>
+    <!-- 0. Statement: headline top-left, the Sun dimming bleeds off the left edge, copy bottom-right -->
+    <section class="grid ab-hero">
+      <h1 class="title title--checkered ab-hero-title" data-text="ONE ENERGY&#10;LIGHT AND WARMTH">ONE ENERGY<br>LIGHT AND WARMTH</h1>
+      <div class="media ab-hero-media">
+        <video src="assets/about/sun-dimming.mp4" autoplay muted loop playsinline preload="auto" aria-label="The Sun, partly covered as something passes in front of it"></video>
+      </div>
+      <div class="ab-hero-copy">
+        <p class="body" lang="ko">태양이 어두워졌던 시간이 있었다.</p>
+        <p class="body" lang="ko">그 원인이었던 아스트로파지는, 이제 헤일로 안에서 빛과 온기가 된다.</p>
+      </div>
     </section>
 
-    <!-- 2. Text column left, image bleeding off the right edge -->
-    <section class="grid about-split">
-      <div class="about-copy">
-        <p class="subtitle about-slogan" lang="ko">하나의 에너지에서<br>빛과 온기로</p>
-        <p class="body">Hailo makes two lamps. Each one turns a single source of energy into two kinds of light: the light you see, and the light you feel.</p>
-        <p class="body">We started from the glow itself — how a room gathers around it, how it slows the evening down — and drew everything else from that.</p>
-        <p class="body">No collections, no seasons. Two objects, made to stay.</p>
+    <!-- 1. Material: Astrophage. Title row, full-bleed band, then figure left / copy right -->
+    <section class="grid ab-sec ab-material">
+      <p class="caption about-index">(01) — Astrophage</p>
+      <figure class="ab-fig ab-material-fig">
+        <div class="media"><img src="assets/about/phm-astronaut.jpg" alt="An astronaut floating among glowing red Astrophage cells"></div>
+      </figure>
+      <div class="ab-copy ab-material-copy">
+        <p class="subtitle ab-lead" lang="ko">‘별을 먹는 존재’</p>
+        <p class="body" lang="ko">태양을 먹는 미생물, <strong>아스트로파지</strong>. 인류를 끝낼 뻔했고, 결국 인류를 구했다.</p>
+        <dl class="pdp-specs">
+          <div><dt class="label">위협</dt><dd class="body" lang="ko">태양이 어두워지고, 지구가 얼어붙었다.</dd></div>
+          <div><dt class="label">구원</dt><dd class="body" lang="ko">그 에너지로 헤일메리호가 날았다.</dd></div>
+        </dl>
       </div>
-      <div class="media about-photo">
+    </section>
+
+    <!-- 2. Science: statement, steps beside a tall image, then the spectrum across the page -->
+    <section class="grid ab-sec ab-science">
+      <p class="caption about-index">(02) — What we learned</p>
+      <h2 class="title title--checkered ab-statement" data-text="LIGHT YOU&#10;CAN’T SEE">LIGHT YOU<br>CAN’T SEE</h2>
+      <ol class="ab-steps">
+        <li><span class="caption">01</span><p class="body" lang="ko">각 세포는 먹은 햇빛을 저장했다가 <strong>적외선</strong>으로 내보낸다.</p></li>
+        <li><span class="caption">02</span><p class="body" lang="ko">적외선은 <strong>눈에 보이지 않는다</strong>. 가시광선 바로 옆의 근적외선만 희미하게 빛나는데, 페트로바 선도 그렇게 처음 발견되었다.</p></li>
+        <li><span class="caption">03</span><p class="body" lang="ko">적외선이 물체에 닿으면 <strong>열</strong>이 된다.</p></li>
+        <li><span class="caption">=</span><p class="body" lang="ko">지구를 얼어붙게 할 뻔한 에너지는 우주선을 몇 광년 너머로 보낼 수도, 방 하나를 데울 수도 있었다.</p></li>
+      </ol>
+      <figure class="ab-fig ab-science-fig">
+        <div class="media"><img src="assets/about/phm-swirl.jpg" alt="An astronaut on a ship above a swirling green and orange sea of microbes"></div>
+      </figure>
+      <div class="spec" data-spec>
+        <div class="spec-row spec-bar">
+          <span tabindex="0" data-k="xray">X-ray</span><span tabindex="0" data-k="uv">UV</span><span tabindex="0" class="spec-vis" data-k="vis">Visible</span><span tabindex="0" class="spec-ir" data-k="ir">Infrared</span><span tabindex="0" data-k="micro">Microwave</span><span tabindex="0" data-k="radio">Radio</span>
+          <i class="spec-hair" aria-hidden="true"></i>
+        </div>
+        <div class="spec-row spec-sub">
+          <div class="spec-ir-sub">
+            <span tabindex="0" class="spec-near" data-k="near">Near</span><span tabindex="0" class="spec-mid" data-k="mid">Mid</span><span tabindex="0" class="spec-far" data-k="far">Far</span>
+            <i style="left:0">0.7 µm</i><i style="left:16%">2.5 µm</i><i style="left:36%">4.0 µm</i><i style="left:100%">1000 µm</i>
+          </div>
+        </div>
+        <div class="spec-read" aria-live="polite">
+          <p class="caption spec-read-range" data-r>0.7–1000 µm</p>
+          <p class="subtitle spec-read-name" lang="ko" data-n>적외선</p>
+          <p class="body spec-read-text" lang="ko" data-t>파장 위에 커서를 올려 보세요. 아스트로파지의 빛은 눈에 보이는 빛 바로 너머에 있다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Brand: full-bleed night Earth, text set over it -->
+    <section class="ab-brand">
+    <img class="ab-brand-img" src="assets/about/phm-waves.jpg" alt="Streams of red light flowing through space around a tiny ship">
+    <div class="ab-brand-inner grid">
+      <p class="caption about-index">(03) — Why Hailo</p>
+      <div class="ab-brand-copy">
+        <p class="subtitle ab-lead" lang="ko">보이는 빛으로 밝히고,<br>보이지 않는 빛은 온기를 전한다.</p>
+        <p class="body ab-brand-ko" lang="ko">지구를 어둠으로 내몰던 아스트로파지를 다시 지구를 비추는 빛으로,<br>지구를 얼어붙게 하던 아스트로파지로 다시 지구를 따뜻하게.</p>
+        <p class="body ab-brand-en" lang="ko">태양이 돌아온 뒤에도 아스트로파지는 여기 남아 있었다. 연구실에, 연료 저장고에, 돌아온 우주선 안에. 헤일로는 그 에너지에 더 다정한 일을 맡기기 위해 시작되었다.</p>
+      </div>
+    </div>
+  </section>
+
+    <!-- 4. Two modes: one source branching into two columns -->
+    <section class="grid ab-sec ab-modes">
+      <p class="caption about-index">(04) — How it works</p>
+      <svg class="ab-orbit" viewBox="0 0 600 330" role="img" aria-label="One energy branching into visible light and invisible heat">
+        <text class="ab-orbit-t" x="300" y="22" text-anchor="middle">아스트로파지 · ENERGY</text>
+        <circle class="ab-orbit-src" cx="300" cy="62" r="20"/>
+        <path class="ab-orbit-line" d="M300 82V112L190 150M300 112L410 150"/>
+        <circle class="ab-orbit-light" cx="150" cy="210" r="56"/>
+        <g class="ab-orbit-heat"><circle cx="450" cy="210" r="18"/><circle cx="450" cy="210" r="30"/><circle cx="450" cy="210" r="43"/><circle cx="450" cy="210" r="56"/></g>
+        <text class="ab-orbit-t ab-orbit-t--big" x="150" y="312" text-anchor="middle">VISIBLE LIGHT</text>
+        <text class="ab-orbit-t ab-orbit-t--big" x="450" y="312" text-anchor="middle">INVISIBLE HEAT</text>
+      </svg>
+      <article class="ab-mode ab-mode--light">
+        <div class="ab-mode-head"><p class="caption">Mode 1 — Light</p></div>
+        <p class="body" lang="ko">적외선을 전기로 바꿔, 눈에 보이는 빛을 낸다.</p>
+        <p class="ab-tags" lang="ko"><span>공부·작업</span><span>저녁 식사</span></p>
+      </article>
+      <article class="ab-mode ab-mode--heat">
+        <div class="ab-mode-head"><p class="caption">Mode 2 — Heat</p></div>
+        <p class="body" lang="ko">적외선을 그대로 내보내, 보이지 않는 빛으로 방을 데운다.</p>
+        <p class="ab-tags" lang="ko"><span>잠들기 전</span><span>영화 볼 때</span><span>추운 밤</span></p>
+      </article>
+    </section>
+
+    <!-- 5. The capsule: photo bleeds left, statement right -->
+    <section class="grid ab-sec ab-capsule">
+      <div class="media about-photo ab-capsule-photo">
         <img src="assets/lamp-blue.png" alt="Lamp — 02, lit">
         <span class="about-corner" aria-hidden="true"></span>
       </div>
+      <div class="ab-copy ab-capsule-copy">
+        <p class="caption about-index">(05) — The capsule</p>
+        <h2 class="title title--checkered ab-statement" data-text="ONE CAPSULE">ONE CAPSULE</h2>
+        <p class="body" lang="ko">모든 헤일로 램프는 배양하고 안정화한 아스트로파지를 밀봉한 캡슐로 작동한다. 먹이가 될 만한 것과는 완전히 차단된 채로. 캡슐 안의 에너지는 전기가 되거나, 열이 되어 빠져나간다. 캡슐 하나에 오랜 햇빛이 담겨 있다. 빛과 온기를, 그때그때 필요한 대로.</p>
+        <div class="pdp-actions"><a class="btn" href="index.html#lamps">See the lamps <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      </div>
     </section>
 
-    <!-- 3. The two modes: visible light, invisible warmth -->
-    <section class="grid about-rows">
-      <p class="caption about-index">(02) — Two modes</p>
-      <ol class="about-list">
-        <li><span class="caption">01</span><span class="subtitle">Light</span><p class="body" lang="ko">보이는 빛으로 밝히고,</p></li>
-        <li><span class="caption">02</span><span class="subtitle">Warmth</span><p class="body" lang="ko">보이지 않는 빛은 온기를 전한다.</p></li>
-      </ol>
+    <!-- 6. Credits -->
+    <section class="grid ab-credits">
+      <p class="caption about-index">(06) — Concept note</p>
+      <p class="caption ab-credits-text" lang="ko">헤일로는 앤디 위어의 『프로젝트 헤일메리』 세계관을 배경으로, 이야기가 끝난 뒤의 시간을 상상한 컨셉 브랜드입니다. 아스트로파지, 타우메바, 페트로바 선, 헤일메리호는 원작의 설정이며, 영화 스틸은 컨셉 참고용으로 사용했습니다. 태양 영상: NASA/GSFC/SDO.</p>
     </section>
 
-  </main>
+</main>
 
   <footer class="footer">
     <div class="footer-art" aria-hidden="true">
@@ -125,9 +213,10 @@
     </div>
   </footer>
 
-  <script src="js/store.js?v=1"></script>
+  <script src="js/spectrum.js?v=1"></script>
+  <script src="js/store.js?v=3"></script>
   <script src="js/grid.js?v=8"></script>
-  <script src="js/reveal.js?v=5"></script>
-  <script src="js/scramble.js?v=5"></script>
+  <script src="js/reveal.js?v=8"></script>
+  <script src="js/scramble.js?v=6"></script>
 </body>
 </html>

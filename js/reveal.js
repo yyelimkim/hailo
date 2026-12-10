@@ -14,6 +14,9 @@
     ['.doc .about-index, .doc-list li, .form-row .about-index, .form > *, .form-aside, .items-row .about-index', 'text'],
     ['.pdp-info > *, .pdp-other .about-index, .entry-meta', 'text'],
     ['.pdp-media, .entry-media', 'img'],
+    ['.ab-hero > .about-index, .ab-hero-title, .ab-hero-copy > *, .ab-sec > .about-index, .ab-h, .ab-statement, .ab-copy > *, .ab-steps li, .ab-mode > *, .ab-orbit, .ab-brand-inner > *, .ab-credits > *', 'text'],
+    ['.ab-fig .media, .ab-band, .ab-capsule-photo > img', 'img'],
+    ['.spec-row', 'text'],
     ['.footer-news, .footer-col', 'text'],
     ['.footer-logo', 'text'],
     ['.footer-bottom', 'text', true],   // last row: watch the footer, it never gets far enough up

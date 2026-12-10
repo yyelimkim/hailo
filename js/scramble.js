@@ -65,31 +65,51 @@
   });
 })();
 
-// Hover fill on checkered titles: the solid copy (::after) shows in a spot that
-// eases after the cursor and grows in, then shrinks away on leave.
+// Checkered titles, like the hero word: a comet trail follows the cursor (same
+// follow and fade as the hero), showing the checkered copy (::after, --spot) and
+// cutting the solid copy (::before, --hole) away under it.
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var N = 9, HEAD = 0.07, CHAIN = 0.24;
   document.querySelectorAll('.title--checkered[data-text]').forEach(function (el) {
-    var x = 0, y = 0, tx = 0, ty = 0, r = 0, tr = 0, running = false;
+    var pts = [], tx = 0, ty = 0, grow = 0, target = 0, inside = false, running = false;
+    for (var i = 0; i < N; i++) pts.push({ x: 0, y: 0 });
     function frame() {
-      x += (tx - x) * 0.14; y += (ty - y) * 0.14; r += (tr - r) * 0.12;
-      el.style.setProperty('--mx', x.toFixed(1) + 'px');
-      el.style.setProperty('--my', y.toFixed(1) + 'px');
-      el.style.setProperty('--r', r.toFixed(1) + 'px');
-      if (tr === 0 && r < 0.5) { running = false; el.style.setProperty('--r', '0px'); return; }
+      grow += (target - grow) * 0.06;
+      var R = Math.min(170, el.getBoundingClientRect().height * 0.55);
+      pts[0].x += (tx - pts[0].x) * HEAD; pts[0].y += (ty - pts[0].y) * HEAD;
+      for (var i = 1; i < N; i++) {
+        pts[i].x += (pts[i - 1].x - pts[i].x) * CHAIN;
+        pts[i].y += (pts[i - 1].y - pts[i].y) * CHAIN;
+      }
+      var spot = [], hole = [];
+      for (var j = 0; j < N; j++) {
+        var r = R * grow * (1 - (j / (N - 1)) * 0.78);
+        if (r < 1 || grow < 0.05) continue;
+        var at = 'circle ' + r.toFixed(1) + 'px at ' + pts[j].x.toFixed(1) + 'px ' + pts[j].y.toFixed(1) + 'px';
+        spot.push('radial-gradient(' + at + ', #000 0%, #000 88%, transparent 100%)');
+        hole.push('radial-gradient(' + at + ', transparent 0%, transparent 88%, #000 100%)');
+      }
+      if (spot.length) {
+        el.style.setProperty('--spot', spot.join(','));
+        el.style.setProperty('--hole', hole.join(','));
+        el.style.setProperty('--hole-c', hole.map(function () { return 'intersect'; }).join(','));
+        el.style.setProperty('--hole-wc', hole.map(function () { return 'source-in'; }).join(','));
+      } else {
+        ['--spot', '--hole', '--hole-c', '--hole-wc'].forEach(function (v) { el.style.removeProperty(v); });
+      }
+      if (!inside && grow < 0.01) { running = false; return; }
       requestAnimationFrame(frame);
     }
     function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
+    function at(e) { var b = el.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; }
     el.addEventListener('pointerenter', function (e) {
-      var b = el.getBoundingClientRect();
-      x = tx = e.clientX - b.left; y = ty = e.clientY - b.top;
-      tr = Math.max(120, b.height * 1.4); start();
+      at(e); inside = true; target = 1;
+      if (grow < 0.02) pts.forEach(function (p) { p.x = tx; p.y = ty; });
+      start();
     });
-    el.addEventListener('pointermove', function (e) {
-      var b = el.getBoundingClientRect();
-      tx = e.clientX - b.left; ty = e.clientY - b.top; start();
-    });
-    el.addEventListener('pointerleave', function () { tr = 0; start(); });
+    el.addEventListener('pointermove', function (e) { at(e); start(); });
+    el.addEventListener('pointerleave', function () { inside = false; target = 0; start(); });
   });
 })();

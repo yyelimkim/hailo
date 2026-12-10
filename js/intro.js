@@ -164,12 +164,14 @@
   hero.addEventListener('pointerleave', function () { inside = false; target = 0; start(); });
 })();
 
-// Keep the two background videos (dim base + cursor layer) on the same frame.
+// Keep the background videos (dim base, stars, cursor layer) on the same frame.
 (function () {
   var v = document.querySelectorAll('.intro video');
   if (v.length < 2) return;
-  var lead = v[0], follow = v[1];
-  function sync() { if (Math.abs(follow.currentTime - lead.currentTime) > 0.08) follow.currentTime = lead.currentTime; }
+  var lead = v[0], rest = Array.prototype.slice.call(v, 1);
+  function sync() {
+    rest.forEach(function (f) { if (Math.abs(f.currentTime - lead.currentTime) > 0.08) f.currentTime = lead.currentTime; });
+  }
   lead.addEventListener('seeked', sync);
   lead.addEventListener('playing', sync);
   setInterval(sync, 1000);
