@@ -101,7 +101,7 @@ body = f'''    <section class="grid pdp">
       <div class="pdp-shot-note">
         <p class="body" lang="ko">갓은 빛을 방 안 가득 고르게 퍼뜨린다. 상단의 링은 Warmth 모드에서만 은은하게 붉어진다.</p>
       </div>
-      <div class="media pdp-shot pdp-shot--wide"><span class="pdp-shot-tag caption">Shot 03</span></div>
+      <div class="media pdp-shot pdp-shot--wide"><img src="assets/lamp-held.jpg" alt="Hailo Lamp in Warmth mode, held in both hands, its shade glowing red to pale" loading="lazy"></div>
       <div class="media pdp-shot pdp-shot--c"><span class="pdp-shot-tag caption">Shot 04</span></div>
       <div class="media pdp-shot pdp-shot--d"><span class="pdp-shot-tag caption">Shot 05</span></div>
     </section>'''

@@ -993,7 +993,8 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 .pdp-shot--b { grid-column: 5 / span 4; grid-row: 2; aspect-ratio: 273 / 170; align-self: start; }
 .pdp-shot--c { grid-column: 1 / span 3; height: clamp(240px, 26vw, 420px); }
 .pdp-shot--d { grid-column: 4 / span 5; height: clamp(240px, 26vw, 420px); }   /* last row: two frames side by side, no empty columns */
-.pdp-shot--wide { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+.pdp-shot--wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.pdp-shot > img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Caption + short explanation in the empty columns between Shot 01 and Shot 02 (like the note between the home cards) */
 .pdp-shot-note { grid-column: 3 / span 2; grid-row: 2; align-self: end; display: grid; gap: 12px; padding-bottom: 4px; }
 .pdp-shot-note .caption { color: var(--label); }
