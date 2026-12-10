@@ -104,7 +104,7 @@ body = f'''    <section class="grid pdp">
       </div>
       <div class="media pdp-shot pdp-shot--wide"><img src="assets/lamp-bedside-reach.jpg" alt="A hand reaching for the Hailo Lamp in Warmth mode on a bedside table" loading="lazy"></div>
       <div class="media pdp-shot pdp-shot--c"><img src="assets/lamp-shelf.jpg" alt="A hand setting the Hailo Lamp, in Warmth mode, on a wooden shelf" loading="lazy" style="object-position: 50% 50%"></div>
-      <div class="media pdp-shot pdp-shot--d"><img src="assets/lamp-held.jpg" alt="Hailo Lamp in Warmth mode, held in both hands, its shade glowing red to pale" loading="lazy" style="object-position: 60% 40%"></div>
+      <div class="media pdp-shot pdp-shot--d"><img src="assets/lamp-red-glow.jpg" alt="Hailo Lamp in Warmth mode in the dark, the top ring glowing red" loading="lazy" style="object-position: 50% 10%"></div>
     </section>'''
 body += '''
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
