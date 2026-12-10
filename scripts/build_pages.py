@@ -83,10 +83,11 @@ body = f'''    <section class="grid pdp">
     <!-- Product shots: empty frames for now; drop an <img> or <video> into each .media -->
     <section class="grid pdp-shots">
       <p class="caption about-index">(03) — Product shots</p>
-      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 01</span></div>
-      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 02</span></div>
-      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 03</span></div>
-      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 04</span></div>
+      <div class="media pdp-shot pdp-shot--a"><span class="pdp-shot-tag caption">Shot 01</span></div>
+      <div class="media pdp-shot pdp-shot--b"><span class="pdp-shot-tag caption">Shot 02</span></div>
+      <div class="media pdp-shot pdp-shot--wide"><span class="pdp-shot-tag caption">Shot 03</span></div>
+      <div class="media pdp-shot pdp-shot--c"><span class="pdp-shot-tag caption">Shot 04</span></div>
+      <div class="media pdp-shot pdp-shot--d"><span class="pdp-shot-tag caption">Shot 05</span></div>
     </section>'''
 page('lamp.html', 'Hailo Lamp', 'product', body)
 

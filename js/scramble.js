@@ -45,7 +45,11 @@
     requestAnimationFrame(frame);
   }
 
-  var els = document.querySelectorAll('.caption, .btn');
+  // Short labels only: no Korean text and no long passages (e.g. the credits note).
+  var els = Array.prototype.filter.call(document.querySelectorAll('.caption, .btn'), function (el) {
+    var t = el.textContent.trim();
+    return !el.closest('[lang="ko"]') && !/[\uac00-\ud7a3]/.test(t) && t.length <= 60;
+  });
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
