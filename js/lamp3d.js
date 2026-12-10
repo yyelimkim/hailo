@@ -55,10 +55,11 @@ if (root) {
   composer.addPass(new OutputPass());
 
   let shade, ring, mode = 'light';
+  const warmU = { value: 0 };
   // Per-mode targets; the scene eases toward them each frame
   const T = {
-    light:  { body: SHADE_ON, shade: 0.5, shadeCol: WARM, ring: 0, inner: 2.4, innerCol: WARM, bloom: 0.16 },
-    warmth: { body: SHADE_OFF, shade: 0.04, shadeCol: RED,  ring: 6.0, inner: 0.9, innerCol: RED, bloom: 0.35 },   // a faint red glow in the shade, the ring lit
+    light:  { body: SHADE_ON, shade: 0.68, shadeCol: WARM, ring: 0, inner: 2.8, innerCol: WARM, bloom: 0.32 },
+    warmth: { body: SHADE_ON, shade: 0.5, shadeCol: WARM, ring: 6.0, inner: 0.9, innerCol: RED, bloom: 0.3 },   // shade becomes a red-to-pale gradient (shader), the ring lit
   };
   const cur = { shade: 0, ring: 0, inner: 0, bloom: 0.3, shadeCol: WARM.clone(), innerCol: WARM.clone() };
 
@@ -72,7 +73,28 @@ if (root) {
       if (/light\.?rd/.test(n)) shade = o;
       else if (/heat/.test(n)) ring = o;
     });
-    if (shade) { shade.material.emissive = WARM.clone(); shade.material.color = new THREE.Color(0xEEEFF1); }
+    if (shade) {
+      const m = shade.material;
+      m.emissive = WARM.clone(); m.color = new THREE.Color(0xEEEFF1);
+      // Warmth mode: the shade glows as a vertical gradient, red at the top fading to pale at the bottom.
+      // uWarm (0 → 1) blends from the even Light glow to that gradient.
+      shade.geometry.computeBoundingBox();
+      const bb = shade.geometry.boundingBox;
+      m.onBeforeCompile = (sh) => {
+        sh.uniforms.uWarm = warmU; sh.uniforms.uY0 = { value: bb.min.y }; sh.uniforms.uY1 = { value: bb.max.y };
+        sh.vertexShader = sh.vertexShader
+          .replace('#include <common>', '#include <common>\nvarying float vH;\nuniform float uY0, uY1;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvH = clamp((position.y - uY0) / (uY1 - uY0), 0.0, 1.0);');
+        sh.fragmentShader = sh.fragmentShader
+          .replace('#include <common>', '#include <common>\nvarying float vH;\nuniform float uWarm;')
+          .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+            float tt = smoothstep(0.0, 1.0, vH);
+            vec3 grad = mix(vec3(0.55, 0.45, 0.45) * 0.06, vec3(0.86, 0.15, 0.15) * 0.5, tt);
+            totalEmissiveRadiance = mix(totalEmissiveRadiance, grad, uWarm);
+            diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.3, 0.27, 0.27), vec3(0.5, 0.1, 0.1), tt), uWarm);   // bottom stays dim, not white`);
+      };
+      m.needsUpdate = true;
+    }
     if (ring) {
       // The ring's red pattern only exists as light: off in Light mode (plain grey), glowing red in Warmth
       const m = ring.material;
@@ -131,6 +153,7 @@ if (root) {
     cur.ring += (g.ring - cur.ring) * k;
     cur.inner += (g.inner - cur.inner) * k;
     cur.bloom += (g.bloom - cur.bloom) * k;
+    warmU.value += ((mode === 'warmth' ? 1 : 0) - warmU.value) * k;
     cur.shadeCol.lerp(g.shadeCol, k);
     cur.innerCol.lerp(g.innerCol, k);
     const breathe = mode === 'warmth' ? 1 + 0.12 * Math.sin(t * 1.6) : 1;   // warmth wavers softly
