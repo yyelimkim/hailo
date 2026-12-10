@@ -294,6 +294,16 @@ svg {
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* Scrolled before the intro finished (e.g. a refresh restores the scroll position):
+   jump straight to the final frame so the outline word can't sit over the scroll morph. */
+.js .intro.is-done .intro-guides path, .js .intro.is-done .intro-word-line path { stroke-dashoffset: 0; }
+.js .intro.is-done .intro-word-fill, .js .intro.is-done .intro-word-line { opacity: 0; }
+.js .intro.is-done .intro-word-solid { opacity: 1; }
+.js .intro.is-done .intro-nodes rect { transform: none; opacity: 1; }
+.js .intro.is-done .intro-cta { opacity: 1; transform: none; }
+.intro.is-done, .intro.is-done * { animation: none !important; }
+.js .intro.is-done .intro-tagline { opacity: 1; }
+
 @media (prefers-reduced-motion: reduce) {
   .js .intro .intro-guides path, .js .intro .intro-word-line path { stroke-dashoffset: 0; }
   .js .intro .intro-word-line path { stroke-opacity: 0; }
@@ -517,7 +527,7 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 /* The grid only exists around the cursor: no always-on layer. */
 .page-grid:not(.page-grid--hot) { display: none; }
 .page-grid--hot {
-  --gc: #262626;
+  --gc: #1a1a1a;   /* was #262626: a touch more subtle */
   -webkit-mask-image: linear-gradient(transparent, transparent);   /* js/grid.js draws the cursor trail here */
           mask-image: linear-gradient(transparent, transparent);
 }
@@ -862,7 +872,7 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 
 /* 5. Capsule: photo bleeds off the left edge this time */
 .ab-capsule { align-items: end; }
-.ab-capsule-photo { grid-column: 1 / span 4; margin-right: 0; margin-left: var(--bleed); aspect-ratio: 1; }
+.ab-capsule-photo { grid-column: 1 / span 4; margin-right: 0; margin-left: var(--bleed); aspect-ratio: 16 / 9; max-height: 70vh; }   /* the photo is 16:9 */
 .ab-capsule-photo .about-corner { left: auto; right: -5px; }
 .ab-capsule-copy { grid-column: 6 / span 3; padding-bottom: 8px; }
 .ab-capsule-copy .ab-statement { font-size: var(--fs-title); }
@@ -970,3 +980,80 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 /* Lamp render videos: hairline frame, same as the about video */
 .media:has(> video[src*="lamp-01"])::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   border: 1px solid var(--line); }
+
+/* Lamp page: frames for product shots to come */
+.pdp-shots { margin-top: 120px; row-gap: 16px; }
+.pdp-shots > .about-index { grid-column: 1 / -1; margin-bottom: 8px; }
+.pdp-shot { grid-column: span 2; aspect-ratio: 1;   /* four in one row, no taller than a quarter of the width */ outline: 1px solid var(--line); outline-offset: -1px; }
+.pdp-shot-tag { position: absolute; left: 16px; bottom: 14px; color: var(--grey-2, rgba(238, 239, 241, .4)); }
+@media (max-width: 900px) { .pdp-shot { grid-column: span 4; } }
+
+/* Warmth mode in the diagram: a faint infrared glow inside the rings, breathing slowly */
+
+/* (02) How it began: fits one desktop screen — title and story left, image right, no extra height */
+.ab-origin { padding-top: 160px; min-height: calc(100vh - 80px); align-content: center; row-gap: 32px; }
+.ab-origin .ab-statement { grid-column: 3 / span 3; grid-row: 1; align-self: start; }
+.ab-origin .ab-steps { grid-column: 3 / span 3; grid-row: 2; align-self: end; }
+.ab-origin .ab-steps li { grid-template-columns: 120px 1fr; padding: 16px 0; }
+.ab-origin .ab-steps li:last-child .caption { color: var(--red); }
+.ab-origin .ab-science-fig { grid-column: 6 / span 3; grid-row: 1 / span 2; align-self: stretch; }
+.ab-origin .ab-science-fig .media { aspect-ratio: auto; height: 100%; max-height: calc(100vh - 200px); min-height: 420px; }
+.ab-origin > .about-index { grid-row: 1; }
+.ab-modes .spec { margin-top: 96px; }
+@media (max-width: 900px) {
+  .ab-origin .ab-statement, .ab-origin .ab-steps, .ab-origin .ab-science-fig { grid-column: 1 / -1; grid-row: auto; }
+}
+
+/* (04) How it works — one desktop screen; the diagram moves on its own and answers the pointer. */
+.ab-modes { padding-top: 140px; min-height: calc(100vh - 80px); align-content: center; }
+.ab-modes .ab-orbit { max-height: 46vh; margin: 40px 0 24px; }
+.ab-mode-head { margin-top: 0; }
+.ab-mode-head .subtitle { font-size: var(--fs-subtitle); color: var(--fg); }
+.ab-mode { cursor: default; transition: opacity .5s; outline: none; }
+.ab-orbit-pulse { fill: none; stroke: var(--grey); stroke-width: 1; vector-effect: non-scaling-stroke;
+  transform-box: fill-box; transform-origin: center; animation: ab-pulse 2.4s ease-out infinite; }
+@keyframes ab-pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.4); opacity: 0; } }
+.ab-orbit-flow--l circle { fill: var(--grey); }
+.ab-orbit-flow--r circle { fill: var(--red); }
+.ab-orbit-side { cursor: pointer; outline: none; transition: opacity .5s; }
+.ab-orbit-halo { transform-box: fill-box; transform-origin: center; animation: ab-breathe 3.2s ease-in-out infinite alternate; transition: opacity .5s; }
+.ab-orbit-light { transform-box: fill-box; transform-origin: center; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+@keyframes ab-breathe { from { transform: scale(.85); opacity: .5; } to { transform: scale(1.05); opacity: 1; } }
+/* Warmth: rings ripple out from the centre and fade, like heat leaving the lamp */
+.ab-orbit-heat circle { transform-box: fill-box; transform-origin: center; animation: ab-ripple 4s linear infinite; opacity: 0; }
+.ab-orbit-heat circle:nth-child(2) { animation-delay: -1s; }
+.ab-orbit-heat circle:nth-child(3) { animation-delay: -2s; }
+.ab-orbit-heat circle:nth-child(4) { animation-delay: -3s; }
+@keyframes ab-ripple { 0% { transform: scale(.15); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.15); opacity: 0; } }
+.ab-orbit-glow { transform-box: fill-box; transform-origin: center; animation: ab-ir 2.6s ease-in-out infinite alternate; }
+@keyframes ab-ir { from { opacity: .45; transform: scale(.9); } to { opacity: 1; transform: scale(1.08); } }
+/* Focus one side (hover the circle or its text): it intensifies, the other side recedes */
+.ab-modes[data-focus="light"] .ab-orbit-light { transform: scale(1.18); }
+.ab-modes[data-focus="light"] .ab-orbit-halo { animation-duration: 1.2s; }
+.ab-modes[data-focus="heat"] .ab-orbit-heat circle { animation-duration: 1.8s; }
+.ab-modes[data-focus="heat"] .ab-orbit-glow { animation-duration: 1s; }
+.ab-modes[data-focus="light"] .ab-orbit-side--heat, .ab-modes[data-focus="light"] .ab-orbit-flow--r, .ab-modes[data-focus="light"] .ab-mode--heat,
+.ab-modes[data-focus="heat"] .ab-orbit-side--light, .ab-modes[data-focus="heat"] .ab-orbit-flow--l, .ab-modes[data-focus="heat"] .ab-mode--light { opacity: .2; }
+.ab-orbit-flow { transition: opacity .5s; }
+@media (prefers-reduced-motion: reduce) {
+  .ab-orbit-pulse, .ab-orbit-halo, .ab-orbit-heat circle, .ab-orbit-glow { animation: none; }
+  .ab-orbit-heat circle { opacity: 1; }
+  .ab-orbit-flow { display: none; }
+}
+/* Spectrum gets its own short section */
+.ab-spectrum { padding-top: 120px; }
+.ab-spectrum .spec { margin-top: 0; }
+
+/* The source as Astrophage: a cluster of tiny black cells (they absorb all light) with red membranes,
+   each drifting slightly on its own rhythm, over a faint infrared glow. */
+.ab-orbit-src { fill: none; }
+/* One Astrophage cell: a single dark circle with a deep-red rim, and a very faint red glow pulsing behind it. */
+.ab-cell-wall { fill: #1c1c1e; stroke: var(--grey); stroke-width: 1; vector-effect: non-scaling-stroke;
+  transform-box: fill-box; transform-origin: center; animation: ab-cell 3.6s ease-in-out infinite alternate; }
+.ab-cell-body { transform-box: fill-box; transform-origin: center; animation: ab-cell 3s ease-in-out infinite alternate; }
+.ab-cell-glow { transform-box: fill-box; transform-origin: center; animation: ab-cell-glow 3s ease-in-out infinite alternate; }
+@keyframes ab-cell-glow { from { opacity: .12; transform: scale(.9); } to { opacity: .4; transform: scale(1.05); } }
+@keyframes ab-cell { from { transform: scale(.97); } to { transform: scale(1.03); } }
+@keyframes ab-spin { to { transform: rotate(360deg); } }
+.ab-orbit-pulse { stroke: var(--label); }
+@media (prefers-reduced-motion: reduce) { .ab-cell-body, .ab-cell-glow { animation: none; } }

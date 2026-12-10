@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 about = (ROOT / 'about.html').read_text()
 head, rest = about.split('<main class="page about">', 1)
 foot = rest.split('</main>', 1)[1]
-foot = foot.replace('<script src="js/grid.js', '<script src="js/store.js?v=5"></script>\n  <script src="js/grid.js', 1)
+foot = foot.replace('<script src="js/grid.js', '<script src="js/store.js?v=6"></script>\n  <script src="js/grid.js', 1)
 
 ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
 CORNER = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
@@ -50,14 +50,14 @@ def media(f, label):
 body = f'''    <section class="grid pdp">
       <div class="pdp-gallery">
         <div class="media pdp-media">{media('lamp-01.mp4', 'Hailo Lamp')}</div>
-        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-02.jpg" alt="Hailo Lamp, lit on a nightstand"></div>
+        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-warmth.jpg" alt="Hailo Lamp in Warmth mode: a soft red ring of infrared light on a nightstand"></div>
       </div>
       <div class="pdp-info">
         <p class="caption about-index">(01) — Lamp</p>
         <h1 class="title title--checkered pdp-title" data-text="HAILO LAMP">HAILO LAMP</h1>
         <p class="caption pdp-price">₩189,000</p>
         <p class="subtitle pdp-slogan" lang="ko">하나의 에너지에서<br>빛과 온기로</p>
-        <p class="body pdp-copy">One source of energy, two kinds of light: a glow you see, and a warmth you feel across the room.</p>
+        <p class="body pdp-copy">One source of energy, two kinds of light. Light mode fills the room with light you see. Warmth mode dims to a soft infrared glow, light you barely see but feel as warmth.</p>
         <dl class="pdp-specs">
           <div><dt class="label">Materials</dt><dd class="caption">—</dd></div>
           <div><dt class="label">Dimensions</dt><dd class="caption">180 × 180 × 420 mm</dd></div>
@@ -78,6 +78,15 @@ body = f'''    <section class="grid pdp">
         <li><span class="caption">01</span><span class="subtitle">Light</span><p class="body" lang="ko">보이는 빛으로 밝히고,</p></li>
         <li><span class="caption">02</span><span class="subtitle">Warmth</span><p class="body" lang="ko">보이지 않는 빛은 온기를 전한다.</p></li>
       </ol>
+    </section>
+
+    <!-- Product shots: empty frames for now; drop an <img> or <video> into each .media -->
+    <section class="grid pdp-shots">
+      <p class="caption about-index">(03) — Product shots</p>
+      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 01</span></div>
+      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 02</span></div>
+      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 03</span></div>
+      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 04</span></div>
     </section>'''
 page('lamp.html', 'Hailo Lamp', 'product', body)
 
@@ -85,7 +94,7 @@ page('lamp.html', 'Hailo Lamp', 'product', body)
 entries = [
     ('space.jpg', '14.11.2026', 'One energy, two lights', 'Where the idea for Hailo started: a single source, split into what you see and what you feel.'),
     ('parts-metal.png', '28.10.2026', 'Inside the Hailo Lamp', 'The parts, the finishes, and the hours of testing behind the lamp.'),
-    ('lamp-02.jpg', '09.10.2026', 'Evenings with the Hailo Lamp', 'How a room changes once the light settles in it.'),
+    ('lamp-warmth.jpg', '09.10.2026', 'Evenings with the Hailo Lamp', 'How a room changes once the light settles in it.'),
 ]
 ent = ''.join(f'''      <article class="entry entry--{i + 1}">
         <div class="media entry-media"><img src="assets/{img}" alt=""></div>
@@ -112,7 +121,7 @@ page('showroom.html', 'Showroom', 'showroom', header('(01) — Showroom', 'SEE I
         <div class="pdp-actions"><a class="btn" href="contact.html">Book a visit {ARROW}</a></div>
       </div>
       <div class="media about-photo">
-        <img src="assets/lamp-02.jpg" alt="Hailo Lamp in the showroom">
+        <img src="assets/lamp-warmth.jpg" alt="Hailo Lamp in the showroom">
         <span class="about-corner" aria-hidden="true"></span>
       </div>
     </section>''')

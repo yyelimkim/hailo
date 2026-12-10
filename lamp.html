@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=99">
+  <link rel="stylesheet" href="css/style.css?v=114">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add("js", "nav-on")</script>
 </head>
 <body>
@@ -64,14 +65,14 @@
     <section class="grid pdp">
       <div class="pdp-gallery">
         <div class="media pdp-media"><video src="assets/lamp-01.mp4" autoplay muted loop playsinline preload="auto" aria-label="Hailo Lamp"></video></div>
-        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-02.jpg" alt="Hailo Lamp, lit on a nightstand"></div>
+        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-warmth.jpg" alt="Hailo Lamp in Warmth mode: a soft red ring of infrared light on a nightstand"></div>
       </div>
       <div class="pdp-info">
         <p class="caption about-index">(01) — Lamp</p>
         <h1 class="title title--checkered pdp-title" data-text="HAILO LAMP">HAILO LAMP</h1>
         <p class="caption pdp-price">₩189,000</p>
         <p class="subtitle pdp-slogan" lang="ko">하나의 에너지에서<br>빛과 온기로</p>
-        <p class="body pdp-copy">One source of energy, two kinds of light: a glow you see, and a warmth you feel across the room.</p>
+        <p class="body pdp-copy">One source of energy, two kinds of light. Light mode fills the room with light you see. Warmth mode dims to a soft infrared glow, light you barely see but feel as warmth.</p>
         <dl class="pdp-specs">
           <div><dt class="label">Materials</dt><dd class="caption">—</dd></div>
           <div><dt class="label">Dimensions</dt><dd class="caption">180 × 180 × 420 mm</dd></div>
@@ -92,6 +93,15 @@
         <li><span class="caption">01</span><span class="subtitle">Light</span><p class="body" lang="ko">보이는 빛으로 밝히고,</p></li>
         <li><span class="caption">02</span><span class="subtitle">Warmth</span><p class="body" lang="ko">보이지 않는 빛은 온기를 전한다.</p></li>
       </ol>
+    </section>
+
+    <!-- Product shots: empty frames for now; drop an <img> or <video> into each .media -->
+    <section class="grid pdp-shots">
+      <p class="caption about-index">(03) — Product shots</p>
+      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 01</span></div>
+      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 02</span></div>
+      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 03</span></div>
+      <div class="media pdp-shot"><span class="pdp-shot-tag caption">Shot 04</span></div>
     </section>
   </main>
 
@@ -127,9 +137,10 @@
     </div>
   </footer>
 
-  <script src="js/spectrum.js?v=1"></script>
-  <script src="js/store.js?v=5"></script>
-  <script src="js/store.js?v=5"></script>
+  <script src="js/spectrum.js?v=2"></script>
+  <script src="js/modes.js?v=1"></script>
+  <script src="js/store.js?v=6"></script>
+  <script src="js/store.js?v=6"></script>
   <script src="js/grid.js?v=8"></script>
   <script src="js/reveal.js?v=8"></script>
   <script src="js/scramble.js?v=6"></script>

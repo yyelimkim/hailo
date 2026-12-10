@@ -64,6 +64,14 @@
   }
   play();
 
+  // Any scroll while the intro plays (or a refresh that lands scrolled) skips to the final frame.
+  var END = (5.8 + 2) * T * 1000;
+  function finish() { if (window.scrollY > 0) { hero.classList.add('is-done'); off(); } }
+  function off() { window.removeEventListener('scroll', finish); }
+  window.addEventListener('scroll', finish, { passive: true });
+  setTimeout(off, END);
+  finish();
+
 })();
 
 // Cursor reveal of the space image, with a comet-like trail.
