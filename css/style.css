@@ -998,6 +998,7 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 /* Caption + short explanation in the empty columns between Shot 01 and Shot 02 (like the note between the home cards) */
 .pdp-shot-note { grid-column: 3 / span 2; grid-row: 2; align-self: end; display: grid; gap: 12px; padding-bottom: 4px; }
 .pdp-shot-note .caption { color: var(--label); }
+.pdp-shot-note--heat { grid-column: 1 / span 3; grid-row: auto; padding: 0; }   /* a line under the wide shot, introducing the Warmth shots below */
 .pdp-shot-note .body { font-size: var(--fs-small); line-height: 1.6; }   /* one huge frame across the page */
 @media (max-width: 900px) { .pdp-shot, .pdp-shot-note { grid-column: 1 / -1 !important; grid-row: auto !important; } .pdp-shot { height: 240px; } }
 
