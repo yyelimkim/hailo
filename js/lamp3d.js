@@ -58,7 +58,7 @@ if (root) {
   // Per-mode targets; the scene eases toward them each frame
   const T = {
     light:  { body: SHADE_ON, shade: 0.5, shadeCol: WARM, ring: 0, inner: 2.4, innerCol: WARM, bloom: 0.16 },
-    warmth: { body: SHADE_OFF, shade: 0.06, shadeCol: RED,  ring: 13.0, inner: 1.2, innerCol: RED, bloom: 0.65 },   // a faint red glow in the shade, the ring lit
+    warmth: { body: SHADE_OFF, shade: 0.04, shadeCol: RED,  ring: 6.0, inner: 0.9, innerCol: RED, bloom: 0.35 },   // a faint red glow in the shade, the ring lit
   };
   const cur = { shade: 0, ring: 0, inner: 0, bloom: 0.3, shadeCol: WARM.clone(), innerCol: WARM.clone() };
 
