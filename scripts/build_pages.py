@@ -51,6 +51,7 @@ body = f'''    <section class="grid pdp">
       <div class="pdp-gallery">
         <div class="media pdp-media">{media('lamp-render.mp4', 'Hailo Lamp')}</div>
         <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-warmth.jpg" alt="Hailo Lamp in Warmth mode: a soft red ring of infrared light on a nightstand"></div>
+        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-hands.jpg" alt="Hailo Lamp in Light mode, held in both hands" loading="lazy"></div>
       </div>
       <div class="pdp-info">
         <p class="caption about-index">(01) — Lamp</p>
@@ -96,14 +97,14 @@ body = f'''    <section class="grid pdp">
     <!-- Product shots: empty frames for now; drop an <img> or <video> into each .media -->
     <section class="grid pdp-shots">
       <p class="caption about-index">(04) — Product shots</p>
-      <div class="media pdp-shot pdp-shot--a"><span class="pdp-shot-tag caption">Shot 01</span></div>
-      <div class="media pdp-shot pdp-shot--b"><span class="pdp-shot-tag caption">Shot 02</span></div>
+      <div class="media pdp-shot pdp-shot--a"><img src="assets/lamp-plinth.jpg" alt="Hailo Lamp in Light mode on a concrete plinth" loading="lazy" style="object-position: 48% 50%"></div>
+      <div class="media pdp-shot pdp-shot--b"><img src="assets/lamp-hands.jpg" alt="Hailo Lamp in Light mode, held in both hands" loading="lazy"></div>
       <div class="pdp-shot-note">
         <p class="body" lang="ko">갓은 빛을 방 안 가득 고르게 퍼뜨린다. 상단의 링은 Warmth 모드에서만 은은하게 붉어진다.</p>
       </div>
-      <div class="media pdp-shot pdp-shot--wide"><img src="assets/lamp-held.jpg" alt="Hailo Lamp in Warmth mode, held in both hands, its shade glowing red to pale" loading="lazy"></div>
-      <div class="media pdp-shot pdp-shot--c"><span class="pdp-shot-tag caption">Shot 04</span></div>
-      <div class="media pdp-shot pdp-shot--d"><span class="pdp-shot-tag caption">Shot 05</span></div>
+      <div class="media pdp-shot pdp-shot--wide"><img src="assets/lamp-bedside-reach.jpg" alt="A hand reaching for the Hailo Lamp in Warmth mode on a bedside table" loading="lazy"></div>
+      <div class="media pdp-shot pdp-shot--c"><img src="assets/lamp-shelf.jpg" alt="A hand setting the Hailo Lamp, in Warmth mode, on a wooden shelf" loading="lazy" style="object-position: 50% 50%"></div>
+      <div class="media pdp-shot pdp-shot--d"><img src="assets/lamp-held.jpg" alt="Hailo Lamp in Warmth mode, held in both hands, its shade glowing red to pale" loading="lazy" style="object-position: 60% 40%"></div>
     </section>'''
 body += '''
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
