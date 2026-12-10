@@ -989,12 +989,16 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 .pdp-shots > .about-index { margin-bottom: 8px; }
 .pdp-shot { outline: 1px solid var(--line); outline-offset: -1px; }
 .pdp-shot-tag { position: absolute; left: 16px; bottom: 14px; color: rgba(238, 239, 241, .4); }
-.pdp-shot--a { grid-column: 1 / span 2; aspect-ratio: 133 / 170; }
-.pdp-shot--b { grid-column: 5 / span 4; aspect-ratio: 273 / 170; align-self: start; }
+.pdp-shot--a { grid-column: 1 / span 2; grid-row: 2; aspect-ratio: 133 / 170; }
+.pdp-shot--b { grid-column: 5 / span 4; grid-row: 2; aspect-ratio: 273 / 170; align-self: start; }
 .pdp-shot--c { grid-column: 1 / span 3; height: clamp(240px, 26vw, 420px); }
 .pdp-shot--d { grid-column: 4 / span 5; height: clamp(240px, 26vw, 420px); }   /* last row: two frames side by side, no empty columns */
-.pdp-shot--wide { grid-column: 1 / -1; aspect-ratio: 21 / 9; }   /* one huge frame across the page */
-@media (max-width: 900px) { .pdp-shot { grid-column: 1 / -1 !important; height: 240px; } }
+.pdp-shot--wide { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+/* Caption + short explanation in the empty columns between Shot 01 and Shot 02 (like the note between the home cards) */
+.pdp-shot-note { grid-column: 3 / span 2; grid-row: 2; align-self: end; display: grid; gap: 12px; padding-bottom: 4px; }
+.pdp-shot-note .caption { color: var(--label); }
+.pdp-shot-note .body { font-size: var(--fs-small); line-height: 1.6; }   /* one huge frame across the page */
+@media (max-width: 900px) { .pdp-shot, .pdp-shot-note { grid-column: 1 / -1 !important; grid-row: auto !important; } .pdp-shot { height: 240px; } }
 
 /* Warmth mode in the diagram: a faint infrared glow inside the rings, breathing slowly */
 

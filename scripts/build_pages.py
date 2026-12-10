@@ -85,6 +85,10 @@ body = f'''    <section class="grid pdp">
       <p class="caption about-index">(03) — Product shots</p>
       <div class="media pdp-shot pdp-shot--a"><span class="pdp-shot-tag caption">Shot 01</span></div>
       <div class="media pdp-shot pdp-shot--b"><span class="pdp-shot-tag caption">Shot 02</span></div>
+      <div class="pdp-shot-note">
+        <p class="caption">01 — The shade &nbsp;·&nbsp; 02 — The ring</p>
+        <p class="body" lang="ko">갓은 빛을 방 안 가득 고르게 퍼뜨린다. 상단의 링은 Warmth 모드에서만 은은하게 붉어진다.</p>
+      </div>
       <div class="media pdp-shot pdp-shot--wide"><span class="pdp-shot-tag caption">Shot 03</span></div>
       <div class="media pdp-shot pdp-shot--c"><span class="pdp-shot-tag caption">Shot 04</span></div>
       <div class="media pdp-shot pdp-shot--d"><span class="pdp-shot-tag caption">Shot 05</span></div>
