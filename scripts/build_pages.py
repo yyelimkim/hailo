@@ -49,7 +49,7 @@ def media(f, label):
 # One design: the Hailo Lamp.
 body = f'''    <section class="grid pdp">
       <div class="pdp-gallery">
-        <div class="media pdp-media">{media('lamp-01.mp4', 'Hailo Lamp')}</div>
+        <div class="media pdp-media">{media('lamp-render.mp4', 'Hailo Lamp')}</div>
         <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-warmth.jpg" alt="Hailo Lamp in Warmth mode: a soft red ring of infrared light on a nightstand"></div>
       </div>
       <div class="pdp-info">

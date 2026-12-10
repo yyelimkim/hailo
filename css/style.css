@@ -978,7 +978,7 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 @media (prefers-reduced-motion: reduce) { .page.about::before { animation: none; opacity: .85; } }
 
 /* Lamp render videos: hairline frame, same as the about video */
-.media:has(> video[src*="lamp-01"])::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+.media:has(> video[src*="lamp-render"])::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   border: 1px solid var(--line); }
 
 /* Lamp page: frames for product shots to come */
