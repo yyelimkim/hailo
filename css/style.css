@@ -7,10 +7,10 @@
 
 :root {
   /* Colours */
-  --black: #000000;
+  --black: #151515;
   --red: #DC2626;
   --grey: #EEEFF1;
-  --white: #ffffff;
+  --white: #FAFAFA;
   --label: #8A8F99;          /* small label grey, from the type sheet */
 
   /* Dark mode roles */
@@ -336,7 +336,7 @@ svg {
   margin-top: var(--gap);
 }
 .hero > .media { aspect-ratio: 668 / 650; }
-.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0) 40%); }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(21, 21, 21, .6), rgba(21, 21, 21, 0) 40%); }
 .hero-copy { z-index: 1; }
 
 .hero-copy {
@@ -404,7 +404,7 @@ svg {
   background: var(--red); mix-blend-mode: color; opacity: .6; }
 .interior-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   border: 1px solid var(--line);
-  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .55) 0 2px, transparent 2px 6px); }
+  background: repeating-linear-gradient(90deg, rgba(21, 21, 21, .55) 0 2px, transparent 2px 6px); }
 .interior-photo > video { object-position: center 45%; }
 .interior-photo .product-link { z-index: 2; }
 
@@ -527,7 +527,7 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 /* The grid only exists around the cursor: no always-on layer. */
 .page-grid:not(.page-grid--hot) { display: none; }
 .page-grid--hot {
-  --gc: #1a1a1a;   /* was #262626: a touch more subtle */
+  --gc: #242424;   /* subtle against the #151515 background */
   -webkit-mask-image: linear-gradient(transparent, transparent);   /* js/grid.js draws the cursor trail here */
           mask-image: linear-gradient(transparent, transparent);
 }
@@ -659,7 +659,7 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 /* Footer: a soft black band behind the bottom row so it stays legible over the rings. */
 .footer-art::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 160px;
-  background: linear-gradient(to top, rgba(0, 0, 0, .5) 55%, transparent);
+  background: linear-gradient(to top, rgba(21, 21, 21, .5) 55%, transparent);
 }
 
 /* ---- Inner pages (MVP): built by scripts/build_pages.py on the about page's grid ---- */
@@ -836,7 +836,7 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 /* 3. Brand: full-bleed night Earth */
 .ab-brand { position: relative; margin: 200px var(--bleed) 0; min-height: 88vh; overflow: hidden; display: flex; align-items: center; }
 .ab-brand-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.45); }   /* darker, so the text leads */
-.ab-brand::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,.1) 100%); }
+.ab-brand::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(21, 21, 21, .92) 0%, rgba(21, 21, 21, .6) 45%, rgba(21, 21, 21, .1) 100%); }
 .ab-brand::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--red); mix-blend-mode: color; opacity: .25; }   /* the still is red already: just pull it toward the brand red */
 .ab-brand-inner { position: relative; z-index: 2; width: 100%; max-width: var(--page-w); margin: 0 auto; padding: 120px var(--pad); align-items: start; row-gap: 40px; }
 .ab-brand-inner > .about-index { grid-column: 1 / span 2; color: var(--grey); padding-top: 12px; }
@@ -933,13 +933,13 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 .ab-hero { padding-top: 96px; align-items: end; row-gap: 48px; }
 .ab-hero > .about-index { grid-column: 1 / -1; }
 .ab-hero-title { grid-column: 1 / span 7; font-size: var(--fs-hero); text-align: left; }
-.ab-hero-media { grid-column: 1 / span 5; margin-left: var(--bleed); aspect-ratio: 16 / 9; overflow: hidden; background: #000;
+.ab-hero-media { grid-column: 1 / span 5; margin-left: var(--bleed); aspect-ratio: 16 / 9; overflow: hidden; background: var(--black);
   border: 1px solid var(--line); border-left: 0; }   /* hairline frame; open on the bleeding edge */
 .ab-hero-media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
 .ab-hero-media::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;   /* pull it to the brand red */
   background: var(--red); mix-blend-mode: color; opacity: .6; }
 .ab-hero-media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;   /* vertical line screen */
-  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .55) 0 2px, transparent 2px 6px); }
+  background: repeating-linear-gradient(90deg, rgba(21, 21, 21, .55) 0 2px, transparent 2px 6px); }
 .ab-mark { position: absolute; right: -5px; z-index: 2; width: 10px; height: 10px; background: var(--red); }
 .ab-mark--t { top: -5px; }
 .ab-mark--b { bottom: -5px; }
@@ -1069,3 +1069,17 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 @keyframes ab-spin { to { transform: rotate(360deg); } }
 .ab-orbit-pulse { stroke: var(--label); }
 @media (prefers-reduced-motion: reduce) { .ab-cell-body, .ab-cell-glow { animation: none; } }
+
+/* Lamp page: 3D model panel */
+.pdp-3d-sec { margin-top: 120px; row-gap: 24px; }
+.pdp-3d-sec > .about-index { grid-column: 1 / -1; }
+.pdp-3d { grid-column: 1 / -1; position: relative; height: clamp(420px, 70vh, 760px); background: #000;
+  outline: 1px solid var(--line); outline-offset: -1px; overflow: hidden; cursor: grab; }
+.pdp-3d:active { cursor: grabbing; }
+.pdp-3d canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; }
+.pdp-3d.is-ready canvas { opacity: 1; }
+.pdp-3d-hint { position: absolute; left: 20px; bottom: 20px; color: var(--label); pointer-events: none; }
+.pdp-3d-modes { position: absolute; right: 20px; bottom: 20px; display: flex; gap: 8px; }
+.pdp-3d-modes .btn--outline { min-width: 0; padding: 0 20px; }
+.pdp-3d-modes .btn--outline[aria-pressed="true"] { background: var(--fg); color: var(--black); }
+.pdp-3d[data-mode="warmth"] .pdp-3d-modes [data-mode3d="warmth"][aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--white); }

@@ -80,9 +80,22 @@ body = f'''    <section class="grid pdp">
       </ol>
     </section>
 
+    <!-- 3D: the model from Blender (assets/hailo-lamp.glb), turnable, with both modes -->
+    <section class="grid pdp-3d-sec">
+      <p class="caption about-index">(03) — In 3D</p>
+      <div class="pdp-3d" data-lamp3d data-mode="light">
+        <canvas aria-label="Hailo Lamp, 3D model. Drag to turn it."></canvas>
+        <p class="caption pdp-3d-hint">Drag to turn · Scroll to zoom</p>
+        <div class="pdp-3d-modes" role="group" aria-label="Mode">
+          <button class="btn btn--outline" type="button" data-mode3d="light" aria-pressed="true">Light</button>
+          <button class="btn btn--outline" type="button" data-mode3d="warmth" aria-pressed="false">Warmth</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Product shots: empty frames for now; drop an <img> or <video> into each .media -->
     <section class="grid pdp-shots">
-      <p class="caption about-index">(03) — Product shots</p>
+      <p class="caption about-index">(04) — Product shots</p>
       <div class="media pdp-shot pdp-shot--a"><span class="pdp-shot-tag caption">Shot 01</span></div>
       <div class="media pdp-shot pdp-shot--b"><span class="pdp-shot-tag caption">Shot 02</span></div>
       <div class="pdp-shot-note">
@@ -92,6 +105,9 @@ body = f'''    <section class="grid pdp">
       <div class="media pdp-shot pdp-shot--c"><span class="pdp-shot-tag caption">Shot 04</span></div>
       <div class="media pdp-shot pdp-shot--d"><span class="pdp-shot-tag caption">Shot 05</span></div>
     </section>'''
+body += '''
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+    <script type="module" src="js/lamp3d.js?v=16"></script>'''
 page('lamp.html', 'Hailo Lamp', 'product', body)
 
 # ---- Journal -------------------------------------------------------------
