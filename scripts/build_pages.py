@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 about = (ROOT / 'about.html').read_text()
 head, rest = about.split('<main class="page about">', 1)
 foot = rest.split('</main>', 1)[1]
-foot = foot.replace('<script src="js/grid.js', '<script src="js/store.js?v=3"></script>\n  <script src="js/grid.js', 1)
+foot = foot.replace('<script src="js/grid.js', '<script src="js/store.js?v=5"></script>\n  <script src="js/grid.js', 1)
 
 ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
 CORNER = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
@@ -40,33 +40,34 @@ def rows(index, items, ko=False):
 
 
 # ---- Lamps ---------------------------------------------------------------
-LAMPS = {
-    'lamp-01': dict(price='₩189,000', dims='180 × 180 × 420 mm', kg='2.4 kg', w='40 W', no='01', img='lamp-red.png', pos=' pos-bottom', img2='parts-metal.png', other='lamp-02', other_img='lamp-blue.png'),
-    'lamp-02': dict(price='₩249,000', dims='260 × 260 × 340 mm', kg='3.1 kg', w='60 W', no='02', img='lamp-blue.png', pos='', img2='space.jpg', other='lamp-01', other_img='lamp-red.png'),
-}
-for slug, L in LAMPS.items():
-    o = L['other'][-2:]
-    body = f'''    <section class="grid pdp">
+def media(f, label):
+    """The lamp's main media: the render video where there is one, else the photo."""
+    if f.endswith('.mp4'):
+        return f'<video src="assets/{f}" autoplay muted loop playsinline preload="auto" aria-label="{label}"></video>'
+    return f'<img src="assets/{f}" alt="{label}">'
+
+# One design: the Hailo Lamp.
+body = f'''    <section class="grid pdp">
       <div class="pdp-gallery">
-        <div class="media pdp-media"><img src="assets/{L['img']}" alt="Lamp — {L['no']}"></div>
-        <div class="media pdp-media pdp-media--detail"><img src="assets/{L['img2']}" alt=""></div>
+        <div class="media pdp-media">{media('lamp-01.mp4', 'Hailo Lamp')}</div>
+        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-02.jpg" alt="Hailo Lamp, lit on a nightstand"></div>
       </div>
       <div class="pdp-info">
-        <p class="caption about-index">({L['no']}) — Lamp</p>
-        <h1 class="title title--checkered pdp-title" data-text="LAMP — {L['no']}">LAMP — {L['no']}</h1>
-        <p class="caption pdp-price">{L['price']}</p>
+        <p class="caption about-index">(01) — Lamp</p>
+        <h1 class="title title--checkered pdp-title" data-text="HAILO LAMP">HAILO LAMP</h1>
+        <p class="caption pdp-price">₩189,000</p>
         <p class="subtitle pdp-slogan" lang="ko">하나의 에너지에서<br>빛과 온기로</p>
         <p class="body pdp-copy">One source of energy, two kinds of light: a glow you see, and a warmth you feel across the room.</p>
         <dl class="pdp-specs">
           <div><dt class="label">Materials</dt><dd class="caption">—</dd></div>
-          <div><dt class="label">Dimensions</dt><dd class="caption">{L['dims']}</dd></div>
-          <div><dt class="label">Weight</dt><dd class="caption">{L['kg']}</dd></div>
-          <div><dt class="label">Power</dt><dd class="caption">{L['w']}</dd></div>
+          <div><dt class="label">Dimensions</dt><dd class="caption">180 × 180 × 420 mm</dd></div>
+          <div><dt class="label">Weight</dt><dd class="caption">2.4 kg</dd></div>
+          <div><dt class="label">Power</dt><dd class="caption">40 W</dd></div>
           <div><dt class="label">Cable</dt><dd class="caption">2.0 m, fabric</dd></div>
         </dl>
         <div class="pdp-actions">
-          <button class="btn" type="button" data-add="{slug}">Add to bag {ARROW}</button>
-          <button class="btn btn--outline" type="button" data-fav="{slug}" aria-pressed="false">Favourite</button>
+          <button class="btn" type="button" data-add="hailo-lamp">Add to bag {ARROW}</button>
+          <button class="btn btn--outline" type="button" data-fav="hailo-lamp" aria-pressed="false">Favourite</button>
         </div>
       </div>
     </section>
@@ -77,25 +78,14 @@ for slug, L in LAMPS.items():
         <li><span class="caption">01</span><span class="subtitle">Light</span><p class="body" lang="ko">보이는 빛으로 밝히고,</p></li>
         <li><span class="caption">02</span><span class="subtitle">Warmth</span><p class="body" lang="ko">보이지 않는 빛은 온기를 전한다.</p></li>
       </ol>
-    </section>
-
-    <section class="grid pdp-other">
-      <p class="caption about-index">(03) — The other lamp</p>
-      <article class="card pdp-other-card">
-        <div class="media card-img"><img src="assets/{L['other_img']}" alt="Lamp — {o}"><a class="product-link" href="{L['other']}.html" aria-label="View lamp — {o}" data-cursor="View lamp — {o}">{CORNER}</a></div>
-        <div class="card-meta">
-          <div><p class="card-name">Lamp — {o}</p><p class="card-price caption">{LAMPS[L['other']]['price']}</p></div>
-          <svg class="card-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-        </div>
-      </article>
     </section>'''
-    page(slug + '.html', 'Lamp — ' + L['no'], 'product', body)
+page('lamp.html', 'Hailo Lamp', 'product', body)
 
 # ---- Journal -------------------------------------------------------------
 entries = [
     ('space.jpg', '14.11.2026', 'One energy, two lights', 'Where the idea for Hailo started: a single source, split into what you see and what you feel.'),
-    ('parts-metal.png', '28.10.2026', 'Inside Lamp — 01', 'The parts, the finishes, and the hours of testing behind the first lamp.'),
-    ('lamp-blue.png', '09.10.2026', 'Evenings with Lamp — 02', 'How a room changes once the light settles in it.'),
+    ('parts-metal.png', '28.10.2026', 'Inside the Hailo Lamp', 'The parts, the finishes, and the hours of testing behind the lamp.'),
+    ('lamp-02.jpg', '09.10.2026', 'Evenings with the Hailo Lamp', 'How a room changes once the light settles in it.'),
 ]
 ent = ''.join(f'''      <article class="entry entry--{i + 1}">
         <div class="media entry-media"><img src="assets/{img}" alt=""></div>
@@ -113,7 +103,7 @@ page('journal.html', 'Journal', 'journal',
 page('showroom.html', 'Showroom', 'showroom', header('(01) — Showroom', 'SEE IT<br>IN PERSON') + f'''
     <section class="grid about-split">
       <div class="about-copy">
-        <p class="body">Both lamps are on in the showroom, so you can see the glow and feel the warmth before you choose.</p>
+        <p class="body">The lamp is on in the showroom, so you can see the glow and feel the warmth before you buy.</p>
         <dl class="pdp-specs">
           <div><dt class="label">Address</dt><dd class="caption">00, Street name, Seoul</dd></div>
           <div><dt class="label">Hours</dt><dd class="caption">Tue–Sun · 12:00–19:00</dd></div>
@@ -122,7 +112,7 @@ page('showroom.html', 'Showroom', 'showroom', header('(01) — Showroom', 'SEE I
         <div class="pdp-actions"><a class="btn" href="contact.html">Book a visit {ARROW}</a></div>
       </div>
       <div class="media about-photo">
-        <img class="pos-bottom" src="assets/lamp-red.png" alt="Lamp — 01 in the showroom">
+        <img src="assets/lamp-02.jpg" alt="Hailo Lamp in the showroom">
         <span class="about-corner" aria-hidden="true"></span>
       </div>
     </section>''')
@@ -148,7 +138,7 @@ page('contact.html', 'Contact', 'contact', header('(01) — Contact', 'WRITE TO 
 
 # ---- Help and legal (ruled rows) -----------------------------------------
 page('shipping.html', 'Shipping', 'help', header('(01) — Help', 'SHIPPING') + rows('(02) — Delivery', [
-    ('Where we ship', 'Both lamps ship across Korea, and to most countries in Asia, Europe and North America.'),
+    ('Where we ship', 'The lamp ships across Korea, and to most countries in Asia, Europe and North America.'),
     ('Delivery time', 'Each lamp is assembled and tested by hand. Allow 3–5 working days in Korea, 7–14 elsewhere.'),
     ('Cost', 'Free within Korea. International delivery from ₩25,000, shown at checkout before you pay.'),
     ('Tracking', 'A tracking link is sent by email the day your lamp leaves the studio.'),
@@ -166,7 +156,7 @@ page('care.html', 'Care guide', 'help', header('(01) — Help', 'CARE GUIDE', 'C
     ('Service', 'The light source is not user-replaceable. <a href="contact.html">Contact us</a> and we’ll service it.'),
 ]))
 page('faq.html', 'FAQ', 'help', header('(01) — Help', 'FAQ') + rows('(02) — Questions', [
-    ('How are the two lamps different?', 'Both turn one source of energy into light and warmth. They differ in form and finish: see <a href="lamp-01.html">Lamp — 01</a> and <a href="lamp-02.html">Lamp — 02</a>.'),
+    ('What does the lamp do?', 'It turns one source of energy into two kinds of light: a glow you see and a warmth you feel. See the <a href="lamp.html">Hailo Lamp</a>.'),
     ('Does the lamp get warm?', 'Yes. Warmth is the light you can’t see, and half of what the lamp is for. See the <a href="care.html">care guide</a>.'),
     ('Can I see one in person?', 'Yes, at the <a href="showroom.html">showroom</a>, by appointment.'),
     ('Do you ship internationally?', 'To most countries. See <a href="shipping.html">shipping</a>.'),
@@ -194,7 +184,7 @@ def items_page(name, title, kind, empty, extra=''):
         <ul class="items" data-list="{kind}"></ul>
         <div class="items-empty" data-empty hidden>
           <p class="body">{empty}</p>
-          <div class="pdp-actions"><a class="btn" href="index.html#lamps">See the lamps {ARROW}</a></div>
+          <div class="pdp-actions"><a class="btn" href="index.html#lamps">See the lamp {ARROW}</a></div>
         </div>
 {extra}      </div>
     </section>''')

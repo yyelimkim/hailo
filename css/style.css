@@ -386,7 +386,17 @@ svg {
 /* ---- Interior ---- */
 .interior { margin-top: 120px; row-gap: 30px; }
 .interior-photo { grid-column: 1 / span 5; grid-row: 1; aspect-ratio: 344 / 190; }
-.note--interior { grid-column: 7 / span 2; grid-row: 1; align-self: end; }
+.note--interior { grid-column: 7 / span 2; grid-row: 1; align-self: end; display: grid; gap: 20px; justify-items: start; }
+.note--interior .btn--outline { min-width: 0; margin-top: 8px; }
+/* Teaser into the about page: the same red, line-screened Sun as the about header, hairline frame */
+.interior-photo { display: block; }
+.interior-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: var(--red); mix-blend-mode: color; opacity: .6; }
+.interior-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  border: 1px solid var(--line);
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .55) 0 2px, transparent 2px 6px); }
+.interior-photo > video { object-position: center 45%; }
+.interior-photo .product-link { z-index: 2; }
 
 /* ---- Footer ---- */
 .footer {
@@ -956,3 +966,7 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
   100% { opacity: .75; }
 }
 @media (prefers-reduced-motion: reduce) { .page.about::before { animation: none; opacity: .85; } }
+
+/* Lamp render videos: hairline frame, same as the about video */
+.media:has(> video[src*="lamp-01"])::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  border: 1px solid var(--line); }

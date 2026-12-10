@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=97">
+  <link rel="stylesheet" href="css/style.css?v=99">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -17,7 +17,7 @@
   <!-- Nav: hidden over the hero, slides in once the hero is scrolled past (js/intro.js) -->
   <header class="header">
     <nav class="nav">
-      <a href="index.html#lamps" data-cursor="See the lamps">Lamps</a>
+      <a href="index.html#lamps" data-cursor="See the lamp">Lamp</a>
       <a href="about.html" data-cursor="Our story">About</a>
     </nav>
     <span class="nav-slot" aria-hidden="true"></span>
@@ -98,7 +98,7 @@
     <p class="intro-tagline caption">From one energy, to light and warmth.</p>
     <div class="intro-cta">
       <div class="intro-cta-row">
-        <a class="btn" href="#lamps">Explore the lamps <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn" href="#lamps">Explore the lamp <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         <a class="btn btn--outline" href="about.html" data-cursor="Our story">Our story</a>
       </div>
     </div>
@@ -107,36 +107,41 @@
 
   <div class="page">
 
-    <!-- Bestsellers -->
-    <h2 class="section-title title title--checkered" id="lamps" data-text="THE LAMPS">THE LAMPS</h2>
+    <!-- The lamp: one design, shown as the render and lit at night -->
+    <h2 class="section-title title title--checkered" id="lamps" data-text="HAILO LAMP">HAILO LAMP</h2>
 
     <section class="bestsellers grid">
       <article class="card card--a">
-        <div class="media card-img"><img class="pos-bottom" src="assets/lamp-red.png" alt="Lamp — 01"><a class="product-link" href="lamp-01.html" aria-label="View lamp — 01" data-cursor="View lamp — 01"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
+        <div class="media card-img"><video src="assets/lamp-01.mp4" autoplay muted loop playsinline preload="auto" aria-label="Hailo Lamp"></video><a class="product-link" href="lamp.html" aria-label="View the Hailo Lamp" data-cursor="View the lamp"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
         <div class="card-meta">
-          <div><p class="card-name">Lamp — 01</p><p class="card-price caption">₩189,000</p></div>
+          <div><p class="card-name">Hailo Lamp</p><p class="card-price caption">₩189,000</p></div>
           <svg class="card-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </div>
       </article>
 
       <article class="card card--b">
-        <div class="media card-img"><img src="assets/lamp-blue.png" alt="Lamp — 02"><a class="product-link" href="lamp-02.html" aria-label="View lamp — 02" data-cursor="View lamp — 02"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
+        <div class="media card-img"><img src="assets/lamp-02.jpg" alt="Hailo Lamp, lit on a nightstand"><a class="product-link" href="lamp.html" aria-label="View the Hailo Lamp" data-cursor="View the lamp"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
         <div class="card-meta">
-          <div><p class="card-name">Lamp — 02</p><p class="card-price caption">₩249,000</p></div>
+          <div><p class="card-name">At night</p><p class="card-price caption">Light and warmth</p></div>
           <svg class="card-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </div>
       </article>
 
 
-      <p class="note note--best body">Two lamps. Each one of a kind, just like you.</p>
+      <p class="note note--best body">One lamp. Two kinds of light: one you see, one you feel.</p>
     </section>
 
-    <!-- Interior -->
+    <!-- Into the about page: the Dimming, then the lamp -->
     <section class="interior grid">
-      <div class="media interior-photo"><img src="assets/parts-metal.png" alt=""><a class="product-link" href="lamp-01.html" aria-label="View lamp — 01" data-cursor="View lamp — 01"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
-
-
-      <p class="note note--interior body" lang="ko">보이는 빛으로 밝히고,<br>보이지 않는 빛은 온기를 전한다.</p>
+      <a class="media interior-photo" href="about.html" aria-label="Read the story: About Hailo" data-cursor="Read the story">
+        <video src="assets/about/sun-dimming.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <span class="product-link" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+      </a>
+      <div class="note--interior">
+        <p class="caption">(02) — After the Dimming</p>
+        <p class="body" lang="ko">태양이 어두워졌던 시간이 있었다.<br>그 원인은 이제 헤일로 안에서 빛과 온기가 된다.</p>
+        <a class="btn btn--outline" href="about.html">Read the story <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
     </section>
 
   </div>
@@ -151,7 +156,7 @@
     <div class="footer-top">
       <nav class="footer-col">
         <p class="label">Shop</p>
-        <a href="lamp-01.html">Lamp — 01</a><a href="lamp-02.html">Lamp — 02</a>
+        <a href="lamp.html">Hailo Lamp</a>
       </nav>
       <nav class="footer-col">
         <p class="label">Hailo</p>
@@ -175,7 +180,7 @@
   </footer>
 
   <script src="js/intro.js?v=28"></script>
-  <script src="js/store.js?v=3"></script>
+  <script src="js/store.js?v=5"></script>
   <script src="js/grid.js?v=8"></script>
   <script src="js/reveal.js?v=8"></script>
   <script src="js/scramble.js?v=6"></script>

@@ -2,13 +2,14 @@
 // site search, and forms that confirm without sending anything.
 (function () {
   var LAMPS = {
-    'lamp-01': { name: 'Lamp — 01', img: 'assets/lamp-red.png', href: 'lamp-01.html', price: 189000 },
-    'lamp-02': { name: 'Lamp — 02', img: 'assets/lamp-blue.png', href: 'lamp-02.html', price: 249000 }
+    'hailo-lamp': { name: 'Hailo Lamp', img: 'assets/lamp-02.jpg', href: 'lamp.html', price: 189000 }
   };
   var KEY = { bag: 'hailo-bag', fav: 'hailo-fav' };
 
   function won(n) { return '₩' + n.toLocaleString('en-US'); }
-  function get(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+  // Ids from when there were two lamps map to the one lamp.
+  function norm(id) { return /^lamp-0\d$/.test(id) ? 'hailo-lamp' : id; }
+  function get(k) { try { return (JSON.parse(localStorage.getItem(k)) || []).map(norm); } catch (e) { return []; } }
   function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   // Bag count on the header icon.
@@ -73,8 +74,7 @@
 
   // Search across the lamps and pages.
   var PAGES = [
-    ['Lamp — 01', 'lamp-01.html', 'lamp light warmth red buy'],
-    ['Lamp — 02', 'lamp-02.html', 'lamp light warmth blue buy'],
+    ['Hailo Lamp', 'lamp.html', 'hailo lamp light warmth buy'],
     ['About', 'about.html', 'story energy light warmth two modes'],
     ['Journal', 'journal.html', 'stories news'],
     ['Showroom', 'showroom.html', 'visit address hours seoul appointment'],
