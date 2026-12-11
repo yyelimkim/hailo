@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 about = (ROOT / 'about.html').read_text()
 head, rest = about.split('<main class="page about">', 1)
 foot = rest.split('</main>', 1)[1]
-foot = foot.replace('<script src="js/grid.js', '<script src="js/store.js?v=6"></script>\n  <script src="js/grid.js', 1)
+foot = foot.replace('<script src="js/grid.js', '<script src="js/store.js?v=7"></script>\n  <script src="js/grid.js', 1)
 
 ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
 CORNER = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
@@ -50,15 +50,15 @@ def media(f, label):
 body = f'''    <section class="grid pdp">
       <div class="pdp-gallery">
         <div class="media pdp-media">{media('lamp-render.mp4', 'Hailo Lamp')}</div>
-        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-warmth.jpg" alt="Hailo Lamp in Warmth mode: a soft red ring of infrared light on a nightstand"></div>
-        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-hands.jpg" alt="Hailo Lamp in Light mode, held in both hands" loading="lazy"></div>
+        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-warmth.jpg" alt="Hailo Lamp in H mode: a soft red ring of infrared light on a nightstand"></div>
+        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp-hands.jpg" alt="Hailo Lamp in O mode, held in both hands" loading="lazy"></div>
       </div>
       <div class="pdp-info">
         <p class="caption about-index">(01) — Lamp</p>
         <h1 class="title title--checkered pdp-title" data-text="HAILO LAMP">HAILO LAMP</h1>
         <p class="caption pdp-price">₩189,000</p>
         <p class="subtitle pdp-slogan" lang="ko">하나의 에너지에서<br>빛과 온기로</p>
-        <p class="body pdp-copy">One source of energy, two kinds of light. Light mode fills the room with light you see. Warmth mode dims to a soft infrared glow, light you barely see but feel as warmth.</p>
+        <p class="body pdp-copy">One source of energy, two kinds of light. O mode (on) fills the room with light you see. H mode (heat) dims to a soft infrared glow, light you barely see but feel as warmth.</p>
         <dl class="pdp-specs">
           <div><dt class="label">Materials</dt><dd class="caption">—</dd></div>
           <div><dt class="label">Dimensions</dt><dd class="caption">180 × 180 × 420 mm</dd></div>
@@ -76,8 +76,8 @@ body = f'''    <section class="grid pdp">
     <section class="grid about-rows">
       <p class="caption about-index">(02) — Two modes</p>
       <ol class="about-list">
-        <li><span class="caption">01</span><span class="subtitle">Light</span><p class="body" lang="ko">보이는 빛으로 밝히고,</p></li>
-        <li><span class="caption">02</span><span class="subtitle">Warmth</span><p class="body" lang="ko">보이지 않는 빛은 온기를 전한다.</p></li>
+        <li><span class="caption">01</span><span class="subtitle">O mode</span><p class="body" lang="ko">보이는 빛으로 밝히고,</p></li>
+        <li><span class="caption">02</span><span class="subtitle">H mode</span><p class="body" lang="ko">보이지 않는 빛은 온기를 전한다.</p></li>
       </ol>
     </section>
 
@@ -88,8 +88,8 @@ body = f'''    <section class="grid pdp">
         <canvas aria-label="Hailo Lamp, 3D model. Drag to turn it."></canvas>
         <p class="caption pdp-3d-hint">Drag to turn</p>
         <div class="pdp-3d-modes" role="group" aria-label="Mode">
-          <button class="btn btn--outline" type="button" data-mode3d="light" aria-pressed="true">Light</button>
-          <button class="btn btn--outline" type="button" data-mode3d="warmth" aria-pressed="false">Warmth</button>
+          <button class="btn btn--outline" type="button" data-mode3d="light" aria-pressed="true">O mode</button>
+          <button class="btn btn--outline" type="button" data-mode3d="warmth" aria-pressed="false">H mode</button>
         </div>
       </div>
     </section>
@@ -97,17 +97,17 @@ body = f'''    <section class="grid pdp">
     <!-- Product shots -->
     <section class="grid pdp-shots">
       <p class="caption about-index">(04) — Product shots</p>
-      <div class="media pdp-shot pdp-shot--a"><img src="assets/lamp-plinth.jpg" alt="Hailo Lamp in Light mode on a concrete plinth" loading="lazy" style="object-position: 48% 50%"></div>
-      <div class="media pdp-shot pdp-shot--b"><img src="assets/lamp-hands.jpg" alt="Hailo Lamp in Light mode, held in both hands" loading="lazy"></div>
+      <div class="media pdp-shot pdp-shot--a"><img src="assets/lamp-plinth.jpg" alt="Hailo Lamp in O mode on a concrete plinth" loading="lazy" style="object-position: 48% 50%"></div>
+      <div class="media pdp-shot pdp-shot--b"><img src="assets/lamp-hands.jpg" alt="Hailo Lamp in O mode, held in both hands" loading="lazy"></div>
       <div class="pdp-shot-note">
-        <p class="body" lang="ko">Light Mode 는 방을 고르게 밝히는 무드등으로 사용된다.</p>
+        <p class="body" lang="ko">O Mode 는 방을 고르게 밝히는 무드등으로 사용된다.</p>
       </div>
-      <div class="media pdp-shot pdp-shot--wide"><img src="assets/lamp-bedside-reach.jpg" alt="A hand reaching for the Hailo Lamp in Warmth mode on a bedside table" loading="lazy"></div>
+      <div class="media pdp-shot pdp-shot--wide"><img src="assets/lamp-bedside-reach.jpg" alt="A hand reaching for the Hailo Lamp in H mode on a bedside table" loading="lazy"></div>
       <div class="pdp-shot-note pdp-shot-note--heat">
-        <p class="body" lang="ko">Heat Mode 는 상단의 링이 붉게 빛나며, 눈에 보이지 않는 적외선으로 곁에 온기를 전한다.</p>
+        <p class="body" lang="ko">H Mode 는 상단의 링이 붉게 빛나며, 눈에 보이지 않는 적외선으로 곁에 온기를 전한다.</p>
       </div>
-      <div class="media pdp-shot pdp-shot--c"><img src="assets/lamp-shelf.jpg" alt="A hand setting the Hailo Lamp, in Warmth mode, on a wooden shelf" loading="lazy" style="object-position: 50% 50%"></div>
-      <div class="media pdp-shot pdp-shot--d"><img src="assets/lamp-red-glow.jpg?v=2" alt="Hailo Lamp in Warmth mode in the dark, the top ring glowing red" loading="lazy" style="object-position: 50% 10%"></div>
+      <div class="media pdp-shot pdp-shot--c"><img src="assets/lamp-shelf.jpg" alt="A hand setting the Hailo Lamp, in H mode, on a wooden shelf" loading="lazy" style="object-position: 50% 50%"></div>
+      <div class="media pdp-shot pdp-shot--d"><img src="assets/lamp-red-glow.jpg?v=2" alt="Hailo Lamp in H mode in the dark, the top ring glowing red" loading="lazy" style="object-position: 50% 10%"></div>
     </section>'''
 body += '''
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -184,13 +184,13 @@ page('returns.html', 'Returns', 'help', header('(01) — Help', 'RETURNS') + row
 ]))
 page('care.html', 'Care guide', 'help', header('(01) — Help', 'CARE GUIDE', 'CARE GUIDE') + rows('(02) — Care', [
     ('Cleaning', 'Switch off and let the lamp cool, then wipe it with a dry, soft cloth. No sprays or solvents.'),
-    ('Warmth', 'The warm side is meant to be felt, not touched. Keep fabric and paper at least 30 cm away.'),
+    ('H mode', 'The warm side is meant to be felt, not touched. Keep fabric and paper at least 30 cm away.'),
     ('Placement', 'Indoors only, on a flat, stable surface, away from water.'),
     ('Service', 'The light source is not user-replaceable. <a href="contact.html">Contact us</a> and we’ll service it.'),
 ]))
 page('faq.html', 'FAQ', 'help', header('(01) — Help', 'FAQ') + rows('(02) — Questions', [
     ('What does the lamp do?', 'It turns one source of energy into two kinds of light: a glow you see and a warmth you feel. See the <a href="lamp.html">Hailo Lamp</a>.'),
-    ('Does the lamp get warm?', 'Yes. Warmth is the light you can’t see, and half of what the lamp is for. See the <a href="care.html">care guide</a>.'),
+    ('Does the lamp get warm?', 'Yes. H mode (heat) is light you can’t see, and half of what the lamp is for. See the <a href="care.html">care guide</a>.'),
     ('Can I see one in person?', 'Yes, at the <a href="showroom.html">showroom</a>, by appointment.'),
     ('Do you ship internationally?', 'To most countries. See <a href="shipping.html">shipping</a>.'),
     ('Can I return a lamp?', 'Yes, unused and within the return window. See <a href="returns.html">returns</a>.'),

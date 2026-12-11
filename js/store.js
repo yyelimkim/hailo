@@ -75,7 +75,7 @@
   // Search across the lamps and pages.
   var PAGES = [
     ['Hailo Lamp', 'lamp.html', 'hailo lamp light warmth buy'],
-    ['About', 'about.html', 'story energy light warmth two modes'],
+    ['About', 'about.html', 'story energy light warmth two modes o mode h mode on heat'],
     ['Journal', 'journal.html', 'stories news'],
     ['Showroom', 'showroom.html', 'visit address hours seoul appointment'],
     ['Contact', 'contact.html', 'email message write help'],
