@@ -510,6 +510,7 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 
 /* Korean copy: keep words whole when wrapping. */
 [lang="ko"] { word-break: keep-all; letter-spacing: 0; }
+p, li { text-wrap: pretty; }   /* no one-word last lines (orphans) */
 
 /* ---- Page grid + side rulers (js/grid.js): fixed behind the content, below the hero only ---- */
 .page-grid, .page-ruler { position: fixed; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .6s; }
@@ -835,15 +836,15 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 
 /* 3. Brand: full-bleed night Earth */
 .ab-brand { position: relative; margin: 200px var(--bleed) 0; min-height: 88vh; overflow: hidden; display: flex; align-items: center; }
-.ab-brand-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.45); }   /* darker, so the text leads */
+.ab-brand-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.45) saturate(1.35); }   /* darker, so the text leads */
 .ab-brand::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(21, 21, 21, .92) 0%, rgba(21, 21, 21, .6) 45%, rgba(21, 21, 21, .1) 100%); }
-.ab-brand::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--red); mix-blend-mode: color; opacity: .25; }   /* the still is red already: just pull it toward the brand red */
+.ab-brand::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--red); mix-blend-mode: color; opacity: .42; }   /* the still is red already: pull it a little further toward the brand red */
 .ab-brand-inner { position: relative; z-index: 2; width: 100%; max-width: var(--page-w); margin: 0 auto; padding: 120px var(--pad); align-items: start; row-gap: 40px; }
 .ab-brand-inner > .about-index { grid-column: 1 / span 2; color: var(--grey); padding-top: 12px; }
 .ab-brand-copy { grid-column: 3 / span 4; display: grid; gap: 24px; }
 .ab-brand-copy .ab-lead { font-size: var(--fs-subtitle); }
 .ab-brand-ko { font-size: 18px; line-height: 1.6; }
-.ab-brand-en { font-size: var(--fs-small); line-height: 1.5; color: var(--label); max-width: 440px; }
+.ab-brand-en { font-size: var(--fs-small); line-height: 1.5; color: #C4C7CE; max-width: 440px; }   /* lighter than --label: over the red photo it needs this to pass WCAG AA */
 .ab-brand-key { font-size: 18px; font-weight: 500; color: var(--white); padding-top: 20px; border-top: 1px solid var(--line); }
 .ab-brand-credit { position: absolute; left: var(--pad); bottom: 28px; margin: 0; color: var(--grey); opacity: .7; }
 
@@ -1085,3 +1086,9 @@ html, a, button, [role="button"] { cursor: url("../assets/cursor-cross.svg") 12 
 .pdp-3d-modes .btn--outline { min-width: 0; padding: 0 20px; }
 .pdp-3d-modes .btn--outline[aria-pressed="true"] { background: var(--fg); color: var(--black); }
 .pdp-3d[data-mode="warmth"] .pdp-3d-modes [data-mode3d="warmth"][aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--white); }
+
+/* About page photos and videos keep their own colours; on hover the titles' comet trail runs over them
+   and tints the picture red inside its spots (js/redlight.js sets the mask). */
+.redlight { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(220, 38, 38, .7); mix-blend-mode: color;
+  -webkit-mask-image: linear-gradient(transparent, transparent); mask-image: linear-gradient(transparent, transparent); }
+.page.about .media:hover > img, .page.about .js .reveal.is-in:hover > img, .js .page.about .reveal.is-in:hover > img { transform: scale(1.012); }   /* barely-there zoom on the about page */
