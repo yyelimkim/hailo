@@ -241,7 +241,7 @@ svg {
           mask-image: var(--holes, none); mask-composite: var(--holes-comp, add);
 }
 /* H mode at rest: a stronger, redder base than O mode. */
-.intro.is-heat .intro-space-base { opacity: .52; filter: brightness(.4) contrast(6) saturate(1.3); }
+.intro.is-heat .intro-space-base { opacity: .45; filter: brightness(.46) contrast(6) saturate(1.3); }   /* darker via opacity: lower brightness crushes the red to black under contrast(6) */
 .intro.is-heat .intro-space-base::after { opacity: .88; }
 /* H mode word: skeleton at rest, filled under the cursor (the O mode word, inverted). */
 .intro.is-heat .intro-solid {
