@@ -67,8 +67,9 @@
   var skel = hero.querySelector('.intro-xray');
   var word = hero.querySelector('.intro-word-solid');
 
-  // O mode load: the word starts as its skeleton, sizes up, and a quick wipe fills it left → right.
-  // After that the skeleton and guide grid only show under the cursor.
+  // Word wipe: the edge runs left → right across the word's box.
+  //  toSkeleton false: skeleton → filled (load, H → O). true: filled → skeleton (O → H).
+  //  grow: also size the word up from S0 (load only).
   var HOLD = 200, WIPE = 420, GROW = 700, S0 = 0.92, wipeId = 0;
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function easeOut3(t) { return 1 - Math.pow(1 - t, 3); }
@@ -76,64 +77,63 @@
     if (!solid || !skel) return;
     [solid, skel].forEach(function (el) { el.style.transform = el.style.clipPath = ''; });
     skel.style.webkitMaskImage = skel.style.maskImage = '';
-    hero.classList.remove('is-loading');
+    hero.classList.remove('is-loading', 'is-wordwipe');
   }
-  function wipe() {
+  function wipe(toSkeleton, grow, hold) {
     hero.classList.add('is-done');
+    wipeId++; clearWipe();
     if (!solid || !skel || !word || reduce) return;
-    hero.classList.add('is-loading');
+    if (grow) hero.classList.add('is-loading');
+    hero.classList.add('is-wordwipe');
     skel.style.webkitMaskImage = skel.style.maskImage = 'none';
-    var id = ++wipeId, t0 = performance.now();
+    var id = wipeId, t0 = performance.now(), H = hold == null ? HOLD : hold;
+    var end = Math.max(grow ? GROW : 0, H + WIPE);
     function tick(now) {
       if (id !== wipeId) return;
       var t = now - t0;
-      var s = S0 + (1 - S0) * easeOut3(Math.min(1, t / GROW));
-      [solid, skel].forEach(function (el) { el.style.transform = 'scale(' + s.toFixed(4) + ')'; });
-      // Wipe edge runs across the word's own box (a little past each end), not the whole screen.
+      var s = grow ? S0 + (1 - S0) * easeOut3(Math.min(1, t / GROW)) : 1;
+      [solid, skel].forEach(function (el) { el.style.transform = s === 1 ? '' : 'scale(' + s.toFixed(4) + ')'; });
       var b = word.getBoundingClientRect(), hb = hero.getBoundingClientRect();
       var pad = 40, x0 = b.left - hb.left - pad, x1 = b.right - hb.left + pad;
-      var e = ease(Math.max(0, Math.min(1, (t - HOLD) / WIPE)));
+      var e = ease(Math.max(0, Math.min(1, (t - H) / WIPE)));
       var x = x0 + (x1 - x0) * e;
       // Transforms scale the clip too, so convert the edge back to unscaled px.
-      var cx = hb.width / 2, ux = cx + (x - cx) / s;
-      solid.style.clipPath = 'inset(0 ' + Math.max(0, hb.width - ux).toFixed(1) + 'px 0 0)';
-      skel.style.clipPath = 'inset(0 0 0 ' + Math.max(0, ux).toFixed(1) + 'px)';
-      if (t < Math.max(GROW, HOLD + WIPE)) { requestAnimationFrame(tick); return; }
+      var cx = hb.width / 2, ux = Math.max(0, cx + (x - cx) / s), rx = Math.max(0, hb.width - ux);
+      var left = 'inset(0 ' + rx.toFixed(1) + 'px 0 0)', right = 'inset(0 0 0 ' + ux.toFixed(1) + 'px)';
+      solid.style.clipPath = toSkeleton ? right : left;
+      skel.style.clipPath = toSkeleton ? left : right;
+      if (t < end) { requestAnimationFrame(tick); return; }
       clearWipe();
-      window.dispatchEvent(new Event('resize'));   // re-seat the tagline on the settled word
+      window.dispatchEvent(new Event('resize'));   // re-seat the toggle on the settled word
     }
     requestAnimationFrame(tick);
   }
 
-  // H mode: the original red hero, guides draw → nodes land → skeleton draws → fills white.
-  function heat() {
-    wipeId++; clearWipe();
-    hero.classList.remove('is-done');
-    if (reduce) { hero.classList.add('is-done'); return; }
-    play();
-  }
-
-  // Mode toggle (top right): O mode = plain hero, H mode = red hero with the build-up intro.
+  // Mode switch, all at once and without blanking the hero:
+  //  O → H: red fades in (CSS), the guide grid draws in as trim paths, the word wipes to its skeleton.
+  //  H → O: red fades out, the grid rewinds, the word wipes back to filled.
   var toggle = hero.querySelector('.intro-toggle');
-  var unwindT = 0;
+  var gridT = 0;
   function setMode(m) {
-    var wasHeat = hero.classList.contains('is-heat');
-    clearTimeout(unwindT);
-    hero.classList.remove('is-unwinding');
-    if (wasHeat && m !== 'heat' && !reduce) {
-      void hero.offsetWidth;   // restart the rewind
-      hero.classList.add('is-unwinding');
-      unwindT = setTimeout(function () { hero.classList.remove('is-unwinding'); }, 1300);
+    var heat = m === 'heat';
+    if (heat === hero.classList.contains('is-heat')) return;
+    clearTimeout(gridT);
+    hero.classList.remove('is-unwinding', 'is-winding');
+    if (!reduce) {
+      void hero.offsetWidth;   // restart the grid animation
+      hero.classList.add(heat ? 'is-winding' : 'is-unwinding');
+      gridT = setTimeout(function () { hero.classList.remove('is-unwinding', 'is-winding'); }, 1400);
     }
-    hero.classList.toggle('is-heat', m === 'heat');
-    hero.classList.remove('is-playing');
-    if (toggle) toggle.setAttribute('aria-checked', String(m === 'heat'));
-    if (m === 'heat') heat(); else wipe();
+    hero.classList.toggle('is-heat', heat);
+    var art = hero.querySelector('.intro-art');
+    if (art && heat) art.style.webkitMaskImage = art.style.maskImage = '';   // grid stays on in H mode
+    if (toggle) toggle.setAttribute('aria-checked', String(heat));
+    wipe(heat, false, 80);
   }
   if (toggle) toggle.addEventListener('click', function () {
     setMode(toggle.getAttribute('aria-checked') === 'true' ? 'on' : 'heat');
   });
-  wipe();
+  wipe(false, true);
 })();
 
 // Cursor reveal of the space image, with a comet-like trail.
@@ -160,7 +160,7 @@
   var inside = false, lastMove = 0, running = false;
 
   function frame(now) {
-    if (hero.classList.contains('is-loading')) { requestAnimationFrame(frame); return; }
+    if (hero.classList.contains('is-wordwipe')) { requestAnimationFrame(frame); return; }
     if (inside && now - lastMove > 700) target = 0.45;      // resting: soft small glow
     grow += (target - grow) * 0.04;                          // slow fade in / out
 
@@ -227,7 +227,13 @@
   }
   function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
+  // No trail over the hero's controls (mode toggle, buttons): the glow fades while the pointer is on one.
+  var CONTROLS = '.intro-toggle, .intro-cta a';
   hero.addEventListener('pointermove', function (e) {
+    if (e.target.closest(CONTROLS)) {
+      if (inside) { inside = false; target = 0; start(); }
+      return;
+    }
     var b = hero.getBoundingClientRect();
     tx = e.clientX - b.left;
     ty = e.clientY - b.top;

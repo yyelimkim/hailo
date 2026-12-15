@@ -230,9 +230,12 @@ svg {
 .intro-stars > video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Red filter over the always-on video: "color" blend recolours it red, keeping its light and dark. */
 /* Trial: no red filter on the always-on video (hover layer keeps its red). */
-.intro-space-base::after { content: none; }
+.intro-space-base::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: color; opacity: 0; transition: opacity .9s var(--ease-out); }
+.intro-space-base { transition: opacity .9s var(--ease-out), filter .9s var(--ease-out); }
+.intro-space { transition: opacity .9s var(--ease-out), filter .9s var(--ease-out); }
+.intro-space::after { transition: opacity .9s var(--ease-out); }
 /* H mode (hero toggle): the red hero from before, guides always on. */
-.intro.is-heat .intro-space-base::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: color; opacity: .9; }
+
 .intro.is-heat .intro-space-base::after {
   -webkit-mask-image: var(--holes, none); -webkit-mask-composite: var(--holes-wcomp, source-over);
           mask-image: var(--holes, none); mask-composite: var(--holes-comp, add);
@@ -250,18 +253,18 @@ svg {
           mask-image: var(--holes, none) !important; mask-composite: var(--holes-comp, add) !important;
 }
 /* H mode flips the hover: red everywhere at rest, black and white under the cursor. */
-.intro.is-heat .intro-space::after { content: none; }
+.intro.is-heat .intro-space::after { opacity: 0; }
 .intro.is-heat .intro-space { filter: grayscale(1) brightness(.38) contrast(1.6); opacity: .45; }
 
 
 /* Cursor layer: high contrast + Screen blend, so only the bright parts (stars,
    nebula) light up under the cursor while the dark sky stays dark. */
 /* Revealed video gets the red filter too (recoloured inside the layer, before the Screen blend). */
-.intro-space::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: color; opacity: .75; }
+.intro-space::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: color; opacity: 1; }
 .intro-space {
   mix-blend-mode: screen;
-  filter: brightness(.6) contrast(1.45) saturate(1.3);
-  opacity: .42;   /* softer red under the cursor */
+  filter: brightness(.42) contrast(1.5) saturate(1.6);
+  opacity: .5;   /* deep, dark red under the cursor */
   -webkit-mask-image: linear-gradient(transparent, transparent);   /* JS draws the cursor trail here */
           mask-image: linear-gradient(transparent, transparent);
 }
@@ -273,6 +276,15 @@ svg {
 .intro.is-heat .intro-nodes rect { fill: #797979; fill-opacity: .6; }
 .intro.is-heat .xray-outline path { stroke-opacity: .85; }
 .intro.is-heat .xray-blocks path { fill-opacity: .6; }
+/* O → H: the guide grid draws in as trim paths and the nodes pop in (js/intro.js). */
+.js .intro.is-winding .intro-art { -webkit-mask-image: none !important; mask-image: none !important; }
+.intro.is-done.is-winding .intro-guides path { animation: intro-redraw .9s calc(var(--d, 0s) * .3) var(--ease-draw) both !important; }
+.intro.is-done.is-winding .intro-nodes rect { animation: intro-repop .45s calc(.35s + var(--d, 0s) * .2) var(--ease-pop) both !important; }
+@keyframes intro-redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes intro-repop  { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+/* During a word wipe both word layers show in full; the clip paths split them. */
+.intro.is-wordwipe .intro-solid, .intro.is-heat.is-wordwipe .intro-solid,
+.intro.is-wordwipe .intro-xray, .intro.is-heat.is-wordwipe .intro-xray { -webkit-mask-image: none !important; mask-image: none !important; }
 /* H → O: the guide grid rewinds (trim paths run backwards) and the nodes shrink away (js/intro.js). */
 .js .intro.is-unwinding .intro-art { -webkit-mask-image: none !important; mask-image: none !important; }
 .intro.is-unwinding .intro-guides path { stroke: #797979; stroke-opacity: .6; }
@@ -290,6 +302,15 @@ svg {
 .intro-toggle[aria-checked="true"] .intro-toggle-h { opacity: 1; }
 .intro-toggle[aria-checked="true"] .intro-toggle-o { opacity: 0; }
 .intro-toggle:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
+/* Hover: grows a touch, brightens, and gets a white frame so it reads as a button. */
+.intro-toggle img { transition: transform .25s var(--ease-out), filter .25s var(--ease-out); }
+.intro-toggle::after { content: ""; position: absolute; inset: -4px; border: 1px solid var(--fg); opacity: 0; transform: scale(.96);
+  transition: opacity .25s var(--ease-out), transform .25s var(--ease-out); pointer-events: none; }
+@media (hover: hover) {
+  .intro-toggle:hover img { transform: scale(1.04); filter: brightness(1.35); }
+  .intro-toggle:hover::after { opacity: .7; transform: scale(1.04); }
+}
+.intro-toggle:active img { transform: scale(.97); }
 .js .intro .intro-toggle { transition: opacity .4s var(--ease-out); }
 .js .intro.is-loading .intro-toggle { opacity: 0; }
 .intro-guides path { fill: none; stroke: #FAFAFA; stroke-opacity: .55; stroke-width: calc(.8 / var(--k, 1)); }
