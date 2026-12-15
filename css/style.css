@@ -229,7 +229,8 @@ svg {
   opacity: .55; mix-blend-mode: screen; filter: grayscale(1) brightness(.6) contrast(8); }
 .intro-stars > video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Red filter over the always-on video: "color" blend recolours it red, keeping its light and dark. */
-.intro-space-base::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: color; opacity: .9; }
+/* Trial: no red filter on the always-on video (hover layer keeps its red). */
+.intro-space-base::after { content: none; }
 
 
 /* Cursor layer: high contrast + Screen blend, so only the bright parts (stars,
