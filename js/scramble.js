@@ -46,14 +46,14 @@
   }
 
   // Short labels only: no Korean text and no long passages (e.g. the credits note).
-  var els = Array.prototype.filter.call(document.querySelectorAll('.caption, .btn'), function (el) {
+  var els = Array.prototype.filter.call(document.querySelectorAll('.caption, .btn, .intro-note'), function (el) {
     var t = el.textContent.trim();
     return !el.closest('[lang="ko"]') && !/[\uac00-\ud7a3]/.test(t) && t.length <= 60;
   });
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
-      var t = e.target.matches('.intro-tagline') ? 3800 : e.target.closest('.intro') ? 2600 : 150;   // tagline: as it fades in
+      var t = e.target.matches('.intro-note') ? 650 : e.target.closest('.intro') ? 2600 : 150;   // hero notes: as they fade in after the load wipe
       setTimeout(function () { scramble(e.target); }, t);
       io.unobserve(e.target);
     });
@@ -61,7 +61,7 @@
 
   els.forEach(function (el) {
     io.observe(el);
-    if (el.matches('.btn')) el.addEventListener('mouseenter', function () { scramble(el); });
+    if (el.matches('.btn, .intro-note')) el.addEventListener('mouseenter', function () { scramble(el); });
   });
   document.querySelectorAll('.card').forEach(function (card) {
     var price = card.querySelector('.caption');

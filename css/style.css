@@ -330,7 +330,7 @@ svg {
 .js .intro.is-loading .intro-toggle { opacity: 0; }
 /* Hero notes (Figma 169:449): small mono captions placed on the 1512×769 frame by percentage. */
 .intro-note {
-  position: absolute; z-index: 2; margin: 0; pointer-events: none;
+  position: absolute; z-index: 2; margin: 0; cursor: default;   /* hover scrambles it (js/scramble.js) */
   font-family: var(--font-mono); font-weight: 400; font-size: 14px; line-height: 1.35; letter-spacing: -0.01em;
   color: #D9D9D9; text-wrap: balance;
 }
