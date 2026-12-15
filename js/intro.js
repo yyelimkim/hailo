@@ -157,7 +157,7 @@
   var N = 9;              // trail points
   var HEAD = 0.045;       // head follow rate (lower = more delay)
   var CHAIN = 0.22;       // how tightly each point follows the previous one
-  var R = 160;            // head radius, px
+  var R = 120;            // head radius, px
   var pts = [];
   for (var i = 0; i < N; i++) pts.push({ x: 0, y: 0 });
 
