@@ -114,7 +114,7 @@
   }
 
   // Mode toggle (top right): O mode = plain hero, H mode = red hero with the build-up intro.
-  var btns = hero.querySelectorAll('[data-hero-mode]');
+  var toggle = hero.querySelector('.intro-toggle');
   var unwindT = 0;
   function setMode(m) {
     var wasHeat = hero.classList.contains('is-heat');
@@ -127,14 +127,11 @@
     }
     hero.classList.toggle('is-heat', m === 'heat');
     hero.classList.remove('is-playing');
-    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.heroMode === m)); });
+    if (toggle) toggle.setAttribute('aria-checked', String(m === 'heat'));
     if (m === 'heat') heat(); else wipe();
   }
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (b.getAttribute('aria-pressed') === 'true') return;
-      setMode(b.dataset.heroMode);
-    });
+  if (toggle) toggle.addEventListener('click', function () {
+    setMode(toggle.getAttribute('aria-checked') === 'true' ? 'on' : 'heat');
   });
   wipe();
 })();
@@ -281,10 +278,13 @@
   var guides = hero.querySelectorAll('.intro-guides, .intro-nodes');
   var xray = hero.querySelector('.intro-xray');
   var tagline = hero.querySelector('.intro-tagline');
+  var modeToggle = hero.querySelector('.intro-toggle');
   // Sit the tagline just above the word: measured from the A, which never moves.
   function placeTagline() {
     if (!tagline) return;
     tagline.style.top = (sl.A.getBoundingClientRect().top - hero.getBoundingClientRect().top) + 'px';
+    // The toggle sits just above the slogan.
+    if (modeToggle) modeToggle.style.top = (tagline.offsetTop - tagline.offsetHeight - 28) + 'px';
   }
   placeTagline();
   window.addEventListener('resize', placeTagline);
@@ -327,6 +327,11 @@
     fades.forEach(function (p) { p.style.opacity = 1 - e1; });
     if (tagline) tagline.style.translate = '0 ' + (-40 * e1).toFixed(1) + 'px', tagline.style.opacity = '';
     if (tagline) tagline.style.filter = 'opacity(' + (1 - e1).toFixed(3) + ')';
+    if (modeToggle) {
+      modeToggle.style.translate = '0 ' + (-40 * e1).toFixed(1) + 'px';
+      modeToggle.style.filter = 'opacity(' + (1 - e1).toFixed(3) + ')';
+      modeToggle.style.visibility = e1 > 0.98 ? 'hidden' : '';
+    }
     sl.H.style.transform = fit(hb, hT, e1);
     sl.O.style.transform = fit(ob, oT, e1);
     sl.H.style.opacity = sl.O.style.opacity = 1 - swap;

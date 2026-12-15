@@ -260,8 +260,8 @@ svg {
 .intro-space::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: color; opacity: .75; }
 .intro-space {
   mix-blend-mode: screen;
-  filter: brightness(.6) contrast(1.45) saturate(1.9);
-  opacity: .6;
+  filter: brightness(.6) contrast(1.45) saturate(1.3);
+  opacity: .42;   /* softer red under the cursor */
   -webkit-mask-image: linear-gradient(transparent, transparent);   /* JS draws the cursor trail here */
           mask-image: linear-gradient(transparent, transparent);
 }
@@ -281,10 +281,16 @@ svg {
 .intro.is-done.is-unwinding .intro-nodes rect { animation: intro-unpop .35s calc(var(--d, 0s) * .2) var(--ease-out) both !important; }
 @keyframes intro-undraw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
 @keyframes intro-unpop  { from { transform: none; opacity: 1; } to { transform: scale(0); opacity: 0; } }
-/* O / H mode toggle, top right of the hero. Same buttons as the 3D panel's mode toggle. */
-.intro-modes { position: absolute; top: 20px; right: 20px; z-index: 5; display: flex; gap: 8px; }
-.intro-modes .btn--outline { min-width: 0; padding: 0 20px; }
-.intro.is-heat .intro-modes [data-hero-mode="heat"][aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--white); }
+/* O / H mode toggle (Figma 168:59 / 168:60): sits centred above the slogan; js/intro.js sets its top. */
+.intro-toggle { position: absolute; left: 50%; top: 30%; z-index: 5; width: 94px; height: 47px; padding: 0; border: 0; background: none; cursor: pointer;
+  transform: translate(-50%, calc(-100% - 20px)); }
+.intro-toggle img { position: absolute; inset: 0; display: block; width: 94px; height: 47px; }
+.intro-toggle .intro-toggle-h { opacity: 0; }
+.intro-toggle[aria-checked="true"] .intro-toggle-h { opacity: 1; }
+.intro-toggle[aria-checked="true"] .intro-toggle-o { opacity: 0; }
+.intro-toggle:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
+.js .intro .intro-toggle { transition: opacity .4s var(--ease-out); }
+.js .intro.is-loading .intro-toggle { opacity: 0; }
 .intro-guides path { fill: none; stroke: #FAFAFA; stroke-opacity: .55; stroke-width: calc(.8 / var(--k, 1)); }
 .intro-nodes rect { fill: #FAFAFA; fill-opacity: .55; transform-box: fill-box; transform-origin: center; }
 .intro-word-fill path { fill: var(--grey); }

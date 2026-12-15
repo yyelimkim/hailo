@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=146">
+  <link rel="stylesheet" href="css/style.css?v=148">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -95,10 +95,11 @@
       </g>
     </svg>
     <!-- intro:end -->
-    <div class="intro-modes" role="group" aria-label="Hero mode">
-      <button class="btn btn--outline" type="button" data-hero-mode="on" aria-pressed="true">O mode</button>
-      <button class="btn btn--outline" type="button" data-hero-mode="heat" aria-pressed="false">H mode</button>
-    </div>
+    <!-- O / H mode toggle (Figma 168:59 H on, 168:60 O on). The red half marks the active mode. -->
+    <button class="intro-toggle" type="button" role="switch" aria-checked="false" aria-label="H mode (heat)">
+      <img class="intro-toggle-o" src="assets/toggle-o.svg" width="94" height="47" alt="">
+      <img class="intro-toggle-h" src="assets/toggle-h.svg" width="94" height="47" alt="">
+    </button>
     <h1 class="visually-hidden">Hailo</h1>
     <p class="intro-tagline caption">From one energy, to light and warmth.</p>
     <div class="intro-cta">
@@ -180,7 +181,7 @@
     </div>
   </footer>
 
-  <script src="js/intro.js?v=38"></script>
+  <script src="js/intro.js?v=39"></script>
   <script src="js/store.js?v=7"></script>
   <script src="js/grid.js?v=8"></script>
   <script src="js/reveal.js?v=8"></script>
