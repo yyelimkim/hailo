@@ -338,7 +338,7 @@ svg {
   font-family: var(--font-mono); font-weight: 400; font-size: var(--fs-small); line-height: 1.35; letter-spacing: -0.01em;
   color: var(--label); text-wrap: balance;
 }
-.intro-note { text-box: trim-both cap alphabetic; translate: 0 60px; }   /* tops on the cap line, as in Figma; moved down with the word */
+.intro-note { text-box: trim-both cap alphabetic; }   /* tops on the cap line, as in Figma */
 .intro-note--label { left: 11.90%; top: 15.86%; white-space: nowrap; }
 .intro-note--a { left: 14.15%; top: 19.25%; width: 211px; }
 .intro-note--o { left: 81.75%; top: 20.55%; width: 173px; }
