@@ -62,7 +62,9 @@
     void hero.getBoundingClientRect(); // restart animations
     hero.classList.add('is-playing');
   }
-  play();
+  // Load straight to the final word: the skeleton and guide grid only show under the cursor.
+  hero.classList.add('is-done');
+  return;
 
   // Any scroll while the intro plays (or a refresh that lands scrolled) skips to the final frame.
   var END = (5.8 + 2) * T * 1000;
@@ -82,6 +84,7 @@
   var space = hero && hero.querySelector('.intro-space');
   var xray = hero && hero.querySelector('.intro-xray');
   var solidLayer = hero && hero.querySelector('.intro-solid');
+  var art = hero && hero.querySelector('.intro-art');
   if (!space) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -143,6 +146,7 @@
     space.style.webkitMaskImage = m;
     space.style.maskImage = m;
     if (xray) { xray.style.webkitMaskImage = xm; xray.style.maskImage = xm; }
+    if (art) { art.style.webkitMaskImage = xm; art.style.maskImage = xm; }
     if (solidLayer) {
       var hm = hl.length ? hl.join(',') : 'none';
       var comp = hl.map(function () { return 'intersect'; }).join(',');
