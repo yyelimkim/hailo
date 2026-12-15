@@ -246,8 +246,8 @@ svg {
 .intro-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* Grid + skeleton stay hidden until the cursor trail reveals them (js/intro.js). */
 .js .intro-art { -webkit-mask-image: linear-gradient(transparent, transparent); mask-image: linear-gradient(transparent, transparent); }
-.intro-guides path { fill: none; stroke: #FAFAFA; stroke-opacity: .9; stroke-width: calc(.8 / var(--k, 1)); }
-.intro-nodes rect { fill: #FAFAFA; fill-opacity: .9; transform-box: fill-box; transform-origin: center; }
+.intro-guides path { fill: none; stroke: #FAFAFA; stroke-opacity: .55; stroke-width: calc(.8 / var(--k, 1)); }
+.intro-nodes rect { fill: #FAFAFA; fill-opacity: .55; transform-box: fill-box; transform-origin: center; }
 .intro-word-fill path { fill: var(--grey); }
 /* Final state: solid word. The checkered layers only show during the intro. */
 .intro-word-solid path { fill: var(--grey); }   /* off-white */
@@ -305,6 +305,10 @@ svg {
 .js .intro.is-done .intro-cta { opacity: 1; transform: none; }
 .intro.is-done, .intro.is-done * { animation: none !important; }
 .js .intro.is-done .intro-tagline { opacity: 1; }
+/* Load wipe (js/intro.js): tagline and buttons wait for the word, then fade in. */
+.intro-solid, .intro-xray { transform-origin: 50% 50%; }
+.js .intro .intro-tagline, .js .intro .intro-cta { transition: opacity .6s var(--ease-out) .1s, transform .6s var(--ease-out) .1s; }
+.js .intro.is-done.is-loading .intro-tagline, .js .intro.is-done.is-loading .intro-cta { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .js .intro .intro-guides path, .js .intro .intro-word-line path { stroke-dashoffset: 0; }
@@ -325,8 +329,8 @@ svg {
   -webkit-mask-image: linear-gradient(transparent, transparent);
           mask-image: linear-gradient(transparent, transparent);
 }
-.xray-outline path { fill: none; stroke: var(--grey); stroke-opacity: .85; stroke-width: calc(.8 / var(--k, 1)); }
-.xray-blocks path { fill: var(--grey); fill-opacity: .6; }
+.xray-outline path { fill: none; stroke: var(--grey); stroke-opacity: .6; stroke-width: calc(.8 / var(--k, 1)); }
+.xray-blocks path { fill: var(--grey); fill-opacity: .4; }
 /* Solid word: its own layer so the cursor can cut holes in it (js/intro.js). */
 .intro-solid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 
