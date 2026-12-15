@@ -119,16 +119,21 @@
     if (heat === hero.classList.contains('is-heat')) return;
     clearTimeout(gridT);
     hero.classList.remove('is-unwinding', 'is-winding');
+    wipeId++; clearWipe();
     if (!reduce) {
-      void hero.offsetWidth;   // restart the grid animation
-      hero.classList.add(heat ? 'is-winding' : 'is-unwinding');
-      gridT = setTimeout(function () { hero.classList.remove('is-unwinding', 'is-winding'); }, 1400);
+      // Both word layers stay unmasked while the grid and skeleton draw in / rewind (CSS, intro pace).
+      void hero.offsetWidth;   // restart the animation
+      hero.classList.add(heat ? 'is-winding' : 'is-unwinding', 'is-wordwipe');
+      if (skel) skel.style.webkitMaskImage = skel.style.maskImage = 'none';
+      gridT = setTimeout(function () {
+        hero.classList.remove('is-unwinding', 'is-winding');
+        clearWipe();
+      }, heat ? 2200 : 1900);
     }
     hero.classList.toggle('is-heat', heat);
     var art = hero.querySelector('.intro-art');
     if (art && heat) art.style.webkitMaskImage = art.style.maskImage = '';   // grid stays on in H mode
     if (toggle) toggle.setAttribute('aria-checked', String(heat));
-    wipe(heat, false, 80);
   }
   if (toggle) toggle.addEventListener('click', function () {
     setMode(toggle.getAttribute('aria-checked') === 'true' ? 'on' : 'heat');

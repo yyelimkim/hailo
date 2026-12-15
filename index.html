@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=152">
+  <link rel="stylesheet" href="css/style.css?v=154">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -95,10 +95,12 @@
       </g>
     </svg>
     <!-- intro:end -->
-    <!-- O / H mode toggle (Figma 168:59 H on, 168:60 O on). The red half marks the active mode. -->
+    <!-- O / H mode toggle (Figma 168:59 / 168:60). The red square slides to the active mode;
+         letters on the red show their skeleton, letters on black stay plain. -->
     <button class="intro-toggle" type="button" role="switch" aria-checked="false" aria-label="H mode (heat)">
-      <img class="intro-toggle-o" src="assets/toggle-o.svg" width="94" height="47" alt="">
-      <img class="intro-toggle-h" src="assets/toggle-h.svg" width="94" height="47" alt="">
+      <img class="intro-toggle-solid" src="assets/toggle-solid.svg" width="94" height="47" alt="">
+      <span class="intro-toggle-knob"></span>
+      <img class="intro-toggle-skel" src="assets/toggle-skel.svg" width="94" height="47" alt="">
     </button>
     <h1 class="visually-hidden">Hailo</h1>
     <div class="intro-cta">
@@ -180,7 +182,7 @@
     </div>
   </footer>
 
-  <script src="js/intro.js?v=43"></script>
+  <script src="js/intro.js?v=44"></script>
   <script src="js/store.js?v=7"></script>
   <script src="js/grid.js?v=8"></script>
   <script src="js/reveal.js?v=8"></script>

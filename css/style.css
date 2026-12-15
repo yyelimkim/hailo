@@ -278,8 +278,12 @@ svg {
 .intro.is-heat .xray-blocks path { fill-opacity: .6; }
 /* O → H: the guide grid draws in as trim paths and the nodes pop in (js/intro.js). */
 .js .intro.is-winding .intro-art { -webkit-mask-image: none !important; mask-image: none !important; }
-.intro.is-done.is-winding .intro-guides path { animation: intro-redraw .9s calc(var(--d, 0s) * .3) var(--ease-draw) both !important; }
-.intro.is-done.is-winding .intro-nodes rect { animation: intro-repop .45s calc(.35s + var(--d, 0s) * .2) var(--ease-pop) both !important; }
+.intro.is-done.is-winding .intro-guides path { animation: intro-redraw var(--dur, 1s) var(--d, 0s) var(--ease-draw) both !important; }
+.intro.is-done.is-winding .intro-nodes rect { animation: intro-repop calc(.7s * var(--t, 1)) var(--d, 0s) var(--ease-pop) both !important; }
+/* …and the word: plain letters fade as the skeleton outline draws in, then its blocks land (the intro's pace). */
+.intro.is-done.is-winding .xray-outline path { stroke-dasharray: 1; animation: intro-redraw 1.1s .5s var(--ease-draw) both !important; }
+.intro.is-done.is-winding .xray-blocks { animation: intro-fade-in .5s 1.2s var(--ease-out) both !important; }
+.intro.is-done.is-winding .intro-solid { animation: intro-fade-out .9s .7s var(--ease-out) both !important; }
 @keyframes intro-redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes intro-repop  { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
 /* During a word wipe both word layers show in full; the clip paths split them. */
@@ -289,26 +293,33 @@ svg {
 .js .intro.is-unwinding .intro-art { -webkit-mask-image: none !important; mask-image: none !important; }
 .intro.is-unwinding .intro-guides path { stroke: #797979; stroke-opacity: .6; }
 .intro.is-unwinding .intro-nodes rect { fill: #797979; fill-opacity: .6; }
-.intro.is-done.is-unwinding .intro-guides path { animation: intro-undraw .7s calc(var(--d, 0s) * .3) var(--ease-draw) both !important; }
-.intro.is-done.is-unwinding .intro-nodes rect { animation: intro-unpop .35s calc(var(--d, 0s) * .2) var(--ease-out) both !important; }
+.intro.is-done.is-unwinding .intro-guides path { animation: intro-undraw var(--dur, 1s) calc(var(--d, 0s) * .5) var(--ease-draw) both !important; }
+.intro.is-done.is-unwinding .intro-nodes rect { animation: intro-unpop calc(.6s * var(--t, 1)) calc(var(--d, 0s) * .4) var(--ease-out) both !important; }
+/* …and the word: blocks lift, the outline rewinds, the plain letters fade back in. */
+.intro.is-done.is-unwinding .xray-blocks { animation: intro-fade-out .4s 0s var(--ease-out) both !important; }
+.intro.is-done.is-unwinding .xray-outline path { stroke-dasharray: 1; animation: intro-undraw 1s .2s var(--ease-draw) both !important; }
+.intro.is-done.is-unwinding .intro-solid { animation: intro-fade-in .9s .5s var(--ease-out) both !important; }
+@keyframes intro-fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes intro-undraw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
 @keyframes intro-unpop  { from { transform: none; opacity: 1; } to { transform: scale(0); opacity: 0; } }
 /* O / H mode toggle (Figma 168:59 / 168:60, 94×47 drawn at 80%): centred just above the word,
    where the slogan was; js/intro.js sets its top. */
 .intro-toggle { position: absolute; left: 50%; top: 30%; z-index: 5; width: 75px; height: 38px; padding: 0; border: 0; background: none; cursor: pointer;
   transform: translate(-50%, -100%); }
-.intro-toggle img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.intro-toggle .intro-toggle-h { opacity: 0; }
-.intro-toggle[aria-checked="true"] .intro-toggle-h { opacity: 1; }
-.intro-toggle[aria-checked="true"] .intro-toggle-o { opacity: 0; }
+.intro-toggle > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* Red square: sits on O (right) in O mode, slides left onto H in H mode. */
+.intro-toggle-knob { width: 50%; background: #670303; transform: translateX(100%); transition: transform .4s var(--ease-draw); }
+.intro-toggle[aria-checked="true"] .intro-toggle-knob { transform: none; }
+/* Skeleton letters show only inside the red square, so they follow it across. */
+.intro-toggle-skel { clip-path: inset(0 0 0 50%); transition: clip-path .4s var(--ease-draw); }
+.intro-toggle[aria-checked="true"] .intro-toggle-skel { clip-path: inset(0 50% 0 0); }
 .intro-toggle:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
-/* Hover: grows a touch and brightens so it reads as a button (no extra frame). */
-.intro-toggle img { transition: transform .25s var(--ease-out), filter .25s var(--ease-out); }
-@media (hover: hover) {
-  .intro-toggle:hover img { transform: scale(1.06); filter: brightness(1.4); }
-}
-.intro-toggle:active img { transform: scale(.97); }
-.js .intro .intro-toggle { transition: opacity .4s var(--ease-out); }
+/* Hover: grows a touch and brightens so it reads as a button. */
+.intro-toggle { transition: scale .25s var(--ease-out), filter .25s var(--ease-out); }
+@media (hover: hover) { .intro-toggle:hover { scale: 1.06; filter: brightness(1.4); } }
+.intro-toggle:active { scale: .97; }
+.js .intro .intro-toggle { transition: opacity .4s var(--ease-out), scale .25s var(--ease-out), filter .25s var(--ease-out); }
 .js .intro.is-loading .intro-toggle { opacity: 0; }
 .intro-guides path { fill: none; stroke: #FAFAFA; stroke-opacity: .55; stroke-width: calc(.8 / var(--k, 1)); }
 .intro-nodes rect { fill: #FAFAFA; fill-opacity: .55; transform-box: fill-box; transform-origin: center; }
