@@ -301,7 +301,7 @@
   // Sit the tagline just above the word: measured from the A, which never moves.
   function placeTagline() {
     // The mode toggle takes the slogan's old spot, just above the word.
-    if (modeToggle) modeToggle.style.top = (sl.A.getBoundingClientRect().top - hero.getBoundingClientRect().top - 28) + 'px';
+    if (modeToggle) modeToggle.style.top = (sl.A.getBoundingClientRect().top - hero.getBoundingClientRect().top - 44) + 'px';
     if (!tagline) return;
     tagline.style.top = (sl.A.getBoundingClientRect().top - hero.getBoundingClientRect().top) + 'px';
   }

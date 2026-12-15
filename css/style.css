@@ -309,7 +309,7 @@ svg {
 @keyframes intro-unpop  { from { transform: none; opacity: 1; } to { transform: scale(0); opacity: 0; } }
 /* O / H mode toggle (Figma 168:59 / 168:60, 94×47 drawn at 80%): centred just above the word,
    where the slogan was; js/intro.js sets its top. */
-.intro-toggle { position: absolute; left: 50%; top: 30%; z-index: 5; width: 75px; height: 38px; padding: 0; border: 0; background: none; cursor: pointer;
+.intro-toggle { position: absolute; left: 50%; top: 30%; z-index: 5; width: 62px; height: 31px; padding: 0; border: 0; background: none; cursor: pointer;
   transform: translate(-50%, -100%); }
 .intro-toggle > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* Red square: sits on O (right) in O mode, slides left onto H in H mode. */
