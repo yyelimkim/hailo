@@ -177,7 +177,7 @@
       if (r < 1 || a < 0.01) continue;
       layers.push('radial-gradient(circle ' + r.toFixed(1) + 'px at ' + pts[j].x.toFixed(1) + 'px ' +
         pts[j].y.toFixed(1) + 'px, rgba(0,0,0,' + a.toFixed(3) + ') 0%, rgba(0,0,0,' +
-        (a * 0.4).toFixed(3) + ') 45%, transparent 100%)');
+        (a * 0.75).toFixed(3) + ') 55%, transparent 100%)');   // firmer edge: less blurry
     }
     var m = layers.length ? layers.join(',') : 'linear-gradient(transparent, transparent)';
     // X-ray: same trail, but solid discs with a short soft edge so the letters
