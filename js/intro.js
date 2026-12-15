@@ -71,11 +71,13 @@
   //  toSkeleton false: skeleton → filled (load, H → O). true: filled → skeleton (O → H).
   //  grow: also size the word up from S0 (load only).
   var HOLD = 200, WIPE = 420, GROW = 700, S0 = 0.92, wipeId = 0;
+  // First load is gentler: the skeleton fades in, holds, then wipes to filled more slowly while it grows.
+  var LOAD_FADE = 600, LOAD_HOLD = 650, LOAD_WIPE = 850, LOAD_GROW = 1600;
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function easeOut3(t) { return 1 - Math.pow(1 - t, 3); }
   function clearWipe() {
     if (!solid || !skel) return;
-    [solid, skel].forEach(function (el) { el.style.transform = el.style.clipPath = ''; });
+    [solid, skel].forEach(function (el) { el.style.transform = el.style.clipPath = el.style.opacity = ''; });
     skel.style.webkitMaskImage = skel.style.maskImage = '';
     hero.classList.remove('is-loading', 'is-wordwipe');
   }
@@ -86,16 +88,21 @@
     if (grow) hero.classList.add('is-loading');
     hero.classList.add('is-wordwipe');
     skel.style.webkitMaskImage = skel.style.maskImage = 'none';
-    var id = wipeId, t0 = performance.now(), H = hold == null ? HOLD : hold;
-    var end = Math.max(grow ? GROW : 0, H + WIPE);
+    var id = wipeId, t0 = performance.now(), H = hold == null ? (grow ? LOAD_HOLD : HOLD) : hold;
+    var W = grow ? LOAD_WIPE : WIPE, G = LOAD_GROW;
+    var end = Math.max(grow ? G : 0, H + W);
     function tick(now) {
       if (id !== wipeId) return;
       var t = now - t0;
-      var s = grow ? S0 + (1 - S0) * easeOut3(Math.min(1, t / GROW)) : 1;
-      [solid, skel].forEach(function (el) { el.style.transform = s === 1 ? '' : 'scale(' + s.toFixed(4) + ')'; });
+      var s = grow ? S0 + (1 - S0) * easeOut3(Math.min(1, t / G)) : 1;
+      var o = grow ? easeOut3(Math.min(1, t / LOAD_FADE)) : 1;
+      [solid, skel].forEach(function (el) {
+        el.style.transform = s === 1 ? '' : 'scale(' + s.toFixed(4) + ')';
+        el.style.opacity = o === 1 ? '' : o.toFixed(3);
+      });
       var b = word.getBoundingClientRect(), hb = hero.getBoundingClientRect();
       var pad = 40, x0 = b.left - hb.left - pad, x1 = b.right - hb.left + pad;
-      var e = ease(Math.max(0, Math.min(1, (t - H) / WIPE)));
+      var e = ease(Math.max(0, Math.min(1, (t - H) / W)));
       var x = x0 + (x1 - x0) * e;
       // Transforms scale the clip too, so convert the edge back to unscaled px.
       var cx = hb.width / 2, ux = Math.max(0, cx + (x - cx) / s), rx = Math.max(0, hb.width - ux);

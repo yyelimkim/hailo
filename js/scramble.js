@@ -53,7 +53,7 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
-      var t = e.target.matches('.intro-note') ? 650 : e.target.closest('.intro') ? 2600 : 150;   // hero notes: as they fade in after the load wipe
+      var t = e.target.matches('.intro-note') ? 1650 : e.target.closest('.intro') ? 2600 : 150;   // hero notes: as they fade in after the load wipe
       setTimeout(function () { scramble(e.target); }, t);
       io.unobserve(e.target);
     });
