@@ -271,7 +271,11 @@ svg {
 .intro-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* Grid + skeleton stay hidden until the cursor trail reveals them (js/intro.js). */
 .js .intro-art { -webkit-mask-image: linear-gradient(transparent, transparent); mask-image: linear-gradient(transparent, transparent); }
-.js .intro.is-heat .intro-art { -webkit-mask-image: none; mask-image: none; }
+/* H mode: grid on at rest, cut away under the cursor trail (same holes as the red filter). */
+.js .intro.is-heat .intro-art {
+  -webkit-mask-image: var(--holes, none); -webkit-mask-composite: var(--holes-wcomp, source-over);
+          mask-image: var(--holes, none); mask-composite: var(--holes-comp, add);
+}
 .intro.is-heat .intro-guides path { stroke: #797979; stroke-opacity: .6; }
 .intro.is-heat .intro-nodes rect { fill: #797979; fill-opacity: .6; }
 .intro.is-heat .xray-outline path { stroke-opacity: .85; }
