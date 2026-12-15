@@ -21,6 +21,7 @@ from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parent.parent
 FW, FH = 1618, 899                 # Figma frame
+DY = 40                            # word composition sits this many units lower in the hero
 SIZE, TRACK = 332.483, -13.2993    # font size, letter-spacing (-4%)
 BAND = 25.928                      # guide band width = node size
 REACH = 900                        # how far guides run past the frame
@@ -287,7 +288,7 @@ for cx, cy in [(-282 + 2065.639 / 2, 45.66 + 937.62 / 2), (-282 + 1842.705 / 2, 
 nodes = [(72.35, 439.98), (72.35, 341.67), (266.81, 439.98), (1269.37, 439.98),
          (1377.4, 439.98), (266.81, 538.29), (1269.37, 538.29), (1377.4, 538.29)]
 
-svg = f"""<svg class="intro-art" viewBox="0 0 {FW} {FH}" preserveAspectRatio="{ALIGN} slice" aria-hidden="true" style="--k: {K}">
+svg = f"""<svg class="intro-art" viewBox="0 {-DY} {FW} {FH}" preserveAspectRatio="{ALIGN} slice" aria-hidden="true" style="--k: {K}">
       <g transform="matrix({K} 0 0 {K} {num((1 - K) * FW / 2)} {num((1 - K) * FH / 2)})">
       <g class="intro-guides">{"".join(diagonals)}{"".join('<g class="band">' + "".join(f'<path d="{d}"/>' for d in b) + "</g>" for b in bands)}</g>
       <g class="intro-nodes">{"".join(f'<rect x="{num(x + gx)}" y="{num(y + gy)}" width="{BAND}" height="{BAND}"/>' for x, y in nodes)}</g>
@@ -295,12 +296,12 @@ svg = f"""<svg class="intro-art" viewBox="0 0 {FW} {FH}" preserveAspectRatio="{A
       <g class="intro-word-line">{"".join(word_line)}</g>
       </g>
     </svg>
-    <svg class="intro-solid" viewBox="0 0 {FW} {FH}" preserveAspectRatio="{ALIGN} slice" aria-hidden="true" style="--k: {K}">
+    <svg class="intro-solid" viewBox="0 {-DY} {FW} {FH}" preserveAspectRatio="{ALIGN} slice" aria-hidden="true" style="--k: {K}">
       <g transform="matrix({K} 0 0 {K} {num((1 - K) * FW / 2)} {num((1 - K) * FH / 2)})">
       <g class="intro-word-solid">{word_solid}</g>
       </g>
     </svg>
-    <svg class="intro-xray" viewBox="0 0 {FW} {FH}" preserveAspectRatio="{ALIGN} slice" aria-hidden="true" style="--k: {K}">
+    <svg class="intro-xray" viewBox="0 {-DY} {FW} {FH}" preserveAspectRatio="{ALIGN} slice" aria-hidden="true" style="--k: {K}">
       <g transform="matrix({K} 0 0 {K} {num((1 - K) * FW / 2)} {num((1 - K) * FH / 2)})">
       <g class="xray-outline">{xray_outline}</g>
       <g class="xray-blocks">{xray_blocks}</g>
