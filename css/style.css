@@ -332,7 +332,7 @@ svg {
 .intro-note {
   position: absolute; z-index: 2; margin: 0; cursor: default;   /* hover scrambles it (js/scramble.js) */
   font-family: var(--font-mono); font-weight: 400; font-size: 14px; line-height: 1.35; letter-spacing: -0.01em;
-  color: #D9D9D9; text-wrap: balance;
+  color: var(--label); text-wrap: balance;
 }
 .intro-note--a { left: 62.76%; top: 17.82%; width: 13.96%; }
 .intro-note--o { left: 2.12%;  top: 67.36%; width: 11.44%; }
