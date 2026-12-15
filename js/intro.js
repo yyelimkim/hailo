@@ -146,7 +146,7 @@
   var N = 9;              // trail points
   var HEAD = 0.045;       // head follow rate (lower = more delay)
   var CHAIN = 0.22;       // how tightly each point follows the previous one
-  var R = 210;            // head radius, px
+  var R = 160;            // head radius, px
   var pts = [];
   for (var i = 0; i < N; i++) pts.push({ x: 0, y: 0 });
 
@@ -177,7 +177,7 @@
       if (r < 1 || a < 0.01) continue;
       layers.push('radial-gradient(circle ' + r.toFixed(1) + 'px at ' + pts[j].x.toFixed(1) + 'px ' +
         pts[j].y.toFixed(1) + 'px, rgba(0,0,0,' + a.toFixed(3) + ') 0%, rgba(0,0,0,' +
-        (a * 0.75).toFixed(3) + ') 55%, transparent 100%)');   // firmer edge: less blurry
+        (a * 0.85).toFixed(3) + ') 70%, transparent 100%)');   // firmer edge: less blurry
     }
     var m = layers.length ? layers.join(',') : 'linear-gradient(transparent, transparent)';
     // X-ray: same trail, but solid discs with a short soft edge so the letters
