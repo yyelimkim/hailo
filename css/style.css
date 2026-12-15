@@ -281,10 +281,11 @@ svg {
 .intro.is-done.is-unwinding .intro-nodes rect { animation: intro-unpop .35s calc(var(--d, 0s) * .2) var(--ease-out) both !important; }
 @keyframes intro-undraw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
 @keyframes intro-unpop  { from { transform: none; opacity: 1; } to { transform: scale(0); opacity: 0; } }
-/* O / H mode toggle (Figma 168:59 / 168:60): sits centred above the slogan; js/intro.js sets its top. */
-.intro-toggle { position: absolute; left: 50%; top: 30%; z-index: 5; width: 94px; height: 47px; padding: 0; border: 0; background: none; cursor: pointer;
-  transform: translate(-50%, calc(-100% - 20px)); }
-.intro-toggle img { position: absolute; inset: 0; display: block; width: 94px; height: 47px; }
+/* O / H mode toggle (Figma 168:59 / 168:60, 94×47 drawn at 80%): centred just above the word,
+   where the slogan was; js/intro.js sets its top. */
+.intro-toggle { position: absolute; left: 50%; top: 30%; z-index: 5; width: 75px; height: 38px; padding: 0; border: 0; background: none; cursor: pointer;
+  transform: translate(-50%, -100%); }
+.intro-toggle img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .intro-toggle .intro-toggle-h { opacity: 0; }
 .intro-toggle[aria-checked="true"] .intro-toggle-h { opacity: 1; }
 .intro-toggle[aria-checked="true"] .intro-toggle-o { opacity: 0; }

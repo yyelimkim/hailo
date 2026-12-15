@@ -281,10 +281,10 @@
   var modeToggle = hero.querySelector('.intro-toggle');
   // Sit the tagline just above the word: measured from the A, which never moves.
   function placeTagline() {
+    // The mode toggle takes the slogan's old spot, just above the word.
+    if (modeToggle) modeToggle.style.top = (sl.A.getBoundingClientRect().top - hero.getBoundingClientRect().top - 28) + 'px';
     if (!tagline) return;
     tagline.style.top = (sl.A.getBoundingClientRect().top - hero.getBoundingClientRect().top) + 'px';
-    // The toggle sits just above the slogan.
-    if (modeToggle) modeToggle.style.top = (tagline.offsetTop - tagline.offsetHeight - 28) + 'px';
   }
   placeTagline();
   window.addEventListener('resize', placeTagline);
