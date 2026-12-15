@@ -302,13 +302,10 @@ svg {
 .intro-toggle[aria-checked="true"] .intro-toggle-h { opacity: 1; }
 .intro-toggle[aria-checked="true"] .intro-toggle-o { opacity: 0; }
 .intro-toggle:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
-/* Hover: grows a touch, brightens, and gets a white frame so it reads as a button. */
+/* Hover: grows a touch and brightens so it reads as a button (no extra frame). */
 .intro-toggle img { transition: transform .25s var(--ease-out), filter .25s var(--ease-out); }
-.intro-toggle::after { content: ""; position: absolute; inset: -4px; border: 1px solid var(--fg); opacity: 0; transform: scale(.96);
-  transition: opacity .25s var(--ease-out), transform .25s var(--ease-out); pointer-events: none; }
 @media (hover: hover) {
-  .intro-toggle:hover img { transform: scale(1.04); filter: brightness(1.35); }
-  .intro-toggle:hover::after { opacity: .7; transform: scale(1.04); }
+  .intro-toggle:hover img { transform: scale(1.06); filter: brightness(1.4); }
 }
 .intro-toggle:active img { transform: scale(.97); }
 .js .intro .intro-toggle { transition: opacity .4s var(--ease-out); }
