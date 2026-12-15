@@ -307,7 +307,7 @@ svg {
 .js .intro.is-done .intro-tagline { opacity: 1; }
 /* Load wipe (js/intro.js): tagline and buttons wait for the word, then fade in. */
 .intro-solid, .intro-xray { transform-origin: 50% 50%; }
-.js .intro .intro-tagline, .js .intro .intro-cta { transition: opacity .6s var(--ease-out) .1s, transform .6s var(--ease-out) .1s; }
+.js .intro .intro-tagline, .js .intro .intro-cta { transition: opacity .4s var(--ease-out), transform .4s var(--ease-out); }
 .js .intro.is-done.is-loading .intro-tagline, .js .intro.is-done.is-loading .intro-cta { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {

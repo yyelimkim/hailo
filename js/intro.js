@@ -70,7 +70,7 @@
   var word = hero.querySelector('.intro-word-solid');
   if (!solid || !skel || !word || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   hero.classList.add('is-loading');
-  var HOLD = 350, WIPE = 650, GROW = 1100, S0 = 0.92;
+  var HOLD = 200, WIPE = 420, GROW = 700, S0 = 0.92;
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function easeOut3(t) { return 1 - Math.pow(1 - t, 3); }
   skel.style.webkitMaskImage = skel.style.maskImage = 'none';
