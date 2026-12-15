@@ -315,9 +315,9 @@ svg {
 .intro-toggle-skel { clip-path: inset(0 0 0 50%); transition: clip-path .4s var(--ease-draw); }
 .intro-toggle[aria-checked="true"] .intro-toggle-skel { clip-path: inset(0 50% 0 0); }
 .intro-toggle:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
-/* Hover: grows a touch and brightens so it reads as a button. */
+/* Hover: brightens so it reads as a button (no size change). */
 .intro-toggle { transition: scale .25s var(--ease-out), filter .25s var(--ease-out); }
-@media (hover: hover) { .intro-toggle:hover { scale: 1.06; filter: brightness(1.4); } }
+@media (hover: hover) { .intro-toggle:hover { filter: brightness(1.4); } }
 .intro-toggle:active { scale: .97; }
 .js .intro .intro-toggle { transition: opacity .4s var(--ease-out), scale .25s var(--ease-out), filter .25s var(--ease-out); }
 .js .intro.is-loading .intro-toggle { opacity: 0; }
