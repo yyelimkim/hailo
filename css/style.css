@@ -335,7 +335,7 @@ svg {
 /* Hero notes (Figma 169:449): small mono captions placed on the 1512×769 frame by percentage. */
 .intro-note {
   position: absolute; z-index: 2; margin: 0; cursor: default;   /* hover scrambles it (js/scramble.js) */
-  font-family: var(--font-mono); font-weight: 400; font-size: 14px; line-height: 1.35; letter-spacing: -0.01em;
+  font-family: var(--font-mono); font-weight: 400; font-size: var(--fs-small); line-height: 1.35; letter-spacing: -0.01em;
   color: var(--label); text-wrap: balance;
 }
 .intro-note { text-box: trim-both cap alphabetic; }   /* tops sit on the cap line, as in Figma */
