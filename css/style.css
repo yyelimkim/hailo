@@ -233,6 +233,13 @@ svg {
 .intro-space-base::after { content: none; }
 /* H mode (hero toggle): the red hero from before, guides always on. */
 .intro.is-heat .intro-space-base::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: color; opacity: .9; }
+.intro.is-heat .intro-space-base::after {
+  -webkit-mask-image: var(--holes, none); -webkit-mask-composite: var(--holes-wcomp, source-over);
+          mask-image: var(--holes, none); mask-composite: var(--holes-comp, add);
+}
+/* H mode flips the hover: red everywhere at rest, black and white under the cursor. */
+.intro.is-heat .intro-space::after { content: none; }
+.intro.is-heat .intro-space { filter: grayscale(1) brightness(.6) contrast(1.45); }
 
 
 /* Cursor layer: high contrast + Screen blend, so only the bright parts (stars,
