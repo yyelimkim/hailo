@@ -203,6 +203,7 @@
     if (xray) { xray.style.webkitMaskImage = xm; xray.style.maskImage = xm; }
     if (art) { var am = hero.classList.contains('is-heat') ? '' : xm; art.style.webkitMaskImage = am; art.style.maskImage = am; }
     // H mode: the red filter on the idle video gets the same holes, so the trail shows it uncoloured.
+    hero.style.setProperty('--spots', xm);
     hero.style.setProperty('--holes', hl.length ? hl.join(',') : 'none');
     hero.style.setProperty('--holes-comp', hl.map(function () { return 'intersect'; }).join(',') || 'add');
     hero.style.setProperty('--holes-wcomp', hl.map(function () { return 'source-in'; }).join(',') || 'source-over');
