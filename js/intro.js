@@ -62,49 +62,72 @@
     void hero.getBoundingClientRect(); // restart animations
     hero.classList.add('is-playing');
   }
-  // Load: the word starts as its skeleton, sizes up, and a quick wipe fills it left → right.
-  // After that the skeleton and guide grid only show under the cursor.
-  hero.classList.add('is-done');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var solid = hero.querySelector('.intro-solid');
   var skel = hero.querySelector('.intro-xray');
   var word = hero.querySelector('.intro-word-solid');
-  if (!solid || !skel || !word || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  hero.classList.add('is-loading');
-  var HOLD = 200, WIPE = 420, GROW = 700, S0 = 0.92;
+
+  // O mode load: the word starts as its skeleton, sizes up, and a quick wipe fills it left → right.
+  // After that the skeleton and guide grid only show under the cursor.
+  var HOLD = 200, WIPE = 420, GROW = 700, S0 = 0.92, wipeId = 0;
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function easeOut3(t) { return 1 - Math.pow(1 - t, 3); }
-  skel.style.webkitMaskImage = skel.style.maskImage = 'none';
-  var t0 = performance.now();
-  function tick(now) {
-    var t = now - t0;
-    var s = S0 + (1 - S0) * easeOut3(Math.min(1, t / GROW));
-    [solid, skel].forEach(function (el) { el.style.transform = 'scale(' + s.toFixed(4) + ')'; });
-    // Wipe edge runs across the word's own box (a little past each end), not the whole screen.
-    var b = word.getBoundingClientRect(), hb = hero.getBoundingClientRect();
-    var pad = 40, x0 = b.left - hb.left - pad, x1 = b.right - hb.left + pad;
-    var e = ease(Math.max(0, Math.min(1, (t - HOLD) / WIPE)));
-    var x = x0 + (x1 - x0) * e;
-    // Transforms scale the clip too, so convert the edge back to unscaled px.
-    var cx = hb.width / 2, ux = cx + (x - cx) / s;
-    solid.style.clipPath = 'inset(0 ' + Math.max(0, hb.width - ux).toFixed(1) + 'px 0 0)';
-    skel.style.clipPath = 'inset(0 0 0 ' + Math.max(0, ux).toFixed(1) + 'px)';
-    if (t < Math.max(GROW, HOLD + WIPE)) { requestAnimationFrame(tick); return; }
+  function clearWipe() {
+    if (!solid || !skel) return;
     [solid, skel].forEach(function (el) { el.style.transform = el.style.clipPath = ''; });
     skel.style.webkitMaskImage = skel.style.maskImage = '';
     hero.classList.remove('is-loading');
-    window.dispatchEvent(new Event('resize'));   // re-seat the tagline on the settled word
   }
-  requestAnimationFrame(tick);
-  return;
+  function wipe() {
+    hero.classList.add('is-done');
+    if (!solid || !skel || !word || reduce) return;
+    hero.classList.add('is-loading');
+    skel.style.webkitMaskImage = skel.style.maskImage = 'none';
+    var id = ++wipeId, t0 = performance.now();
+    function tick(now) {
+      if (id !== wipeId) return;
+      var t = now - t0;
+      var s = S0 + (1 - S0) * easeOut3(Math.min(1, t / GROW));
+      [solid, skel].forEach(function (el) { el.style.transform = 'scale(' + s.toFixed(4) + ')'; });
+      // Wipe edge runs across the word's own box (a little past each end), not the whole screen.
+      var b = word.getBoundingClientRect(), hb = hero.getBoundingClientRect();
+      var pad = 40, x0 = b.left - hb.left - pad, x1 = b.right - hb.left + pad;
+      var e = ease(Math.max(0, Math.min(1, (t - HOLD) / WIPE)));
+      var x = x0 + (x1 - x0) * e;
+      // Transforms scale the clip too, so convert the edge back to unscaled px.
+      var cx = hb.width / 2, ux = cx + (x - cx) / s;
+      solid.style.clipPath = 'inset(0 ' + Math.max(0, hb.width - ux).toFixed(1) + 'px 0 0)';
+      skel.style.clipPath = 'inset(0 0 0 ' + Math.max(0, ux).toFixed(1) + 'px)';
+      if (t < Math.max(GROW, HOLD + WIPE)) { requestAnimationFrame(tick); return; }
+      clearWipe();
+      window.dispatchEvent(new Event('resize'));   // re-seat the tagline on the settled word
+    }
+    requestAnimationFrame(tick);
+  }
 
-  // Any scroll while the intro plays (or a refresh that lands scrolled) skips to the final frame.
-  var END = (5.8 + 2) * T * 1000;
-  function finish() { if (window.scrollY > 0) { hero.classList.add('is-done'); off(); } }
-  function off() { window.removeEventListener('scroll', finish); }
-  window.addEventListener('scroll', finish, { passive: true });
-  setTimeout(off, END);
-  finish();
+  // H mode: the original red hero, guides draw → nodes land → skeleton draws → fills white.
+  function heat() {
+    wipeId++; clearWipe();
+    hero.classList.remove('is-done');
+    if (reduce) { hero.classList.add('is-done'); return; }
+    play();
+  }
 
+  // Mode toggle (top right): O mode = plain hero, H mode = red hero with the build-up intro.
+  var btns = hero.querySelectorAll('[data-hero-mode]');
+  function setMode(m) {
+    hero.classList.toggle('is-heat', m === 'heat');
+    hero.classList.remove('is-playing');
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.heroMode === m)); });
+    if (m === 'heat') heat(); else wipe();
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      setMode(b.dataset.heroMode);
+    });
+  });
+  wipe();
 })();
 
 // Cursor reveal of the space image, with a comet-like trail.
@@ -178,7 +201,7 @@
     space.style.webkitMaskImage = m;
     space.style.maskImage = m;
     if (xray) { xray.style.webkitMaskImage = xm; xray.style.maskImage = xm; }
-    if (art) { art.style.webkitMaskImage = xm; art.style.maskImage = xm; }
+    if (art) { var am = hero.classList.contains('is-heat') ? '' : xm; art.style.webkitMaskImage = am; art.style.maskImage = am; }
     if (solidLayer) {
       var hm = hl.length ? hl.join(',') : 'none';
       var comp = hl.map(function () { return 'intersect'; }).join(',');

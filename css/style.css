@@ -231,6 +231,8 @@ svg {
 /* Red filter over the always-on video: "color" blend recolours it red, keeping its light and dark. */
 /* Trial: no red filter on the always-on video (hover layer keeps its red). */
 .intro-space-base::after { content: none; }
+/* H mode (hero toggle): the red hero from before, guides always on. */
+.intro.is-heat .intro-space-base::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: color; opacity: .9; }
 
 
 /* Cursor layer: high contrast + Screen blend, so only the bright parts (stars,
@@ -247,6 +249,15 @@ svg {
 .intro-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* Grid + skeleton stay hidden until the cursor trail reveals them (js/intro.js). */
 .js .intro-art { -webkit-mask-image: linear-gradient(transparent, transparent); mask-image: linear-gradient(transparent, transparent); }
+.js .intro.is-heat .intro-art { -webkit-mask-image: none; mask-image: none; }
+.intro.is-heat .intro-guides path { stroke: #797979; stroke-opacity: .6; }
+.intro.is-heat .intro-nodes rect { fill: #797979; fill-opacity: .6; }
+.intro.is-heat .xray-outline path { stroke-opacity: .85; }
+.intro.is-heat .xray-blocks path { fill-opacity: .6; }
+/* O / H mode toggle, top right of the hero. Same buttons as the 3D panel's mode toggle. */
+.intro-modes { position: absolute; top: 20px; right: 20px; z-index: 5; display: flex; gap: 8px; }
+.intro-modes .btn--outline { min-width: 0; padding: 0 20px; }
+.intro.is-heat .intro-modes [data-hero-mode="heat"][aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--white); }
 .intro-guides path { fill: none; stroke: #FAFAFA; stroke-opacity: .55; stroke-width: calc(.8 / var(--k, 1)); }
 .intro-nodes rect { fill: #FAFAFA; fill-opacity: .55; transform-box: fill-box; transform-origin: center; }
 .intro-word-fill path { fill: var(--grey); }
