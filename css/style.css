@@ -237,6 +237,9 @@ svg {
   -webkit-mask-image: var(--holes, none); -webkit-mask-composite: var(--holes-wcomp, source-over);
           mask-image: var(--holes, none); mask-composite: var(--holes-comp, add);
 }
+/* H mode at rest: a stronger, redder base than O mode. */
+.intro.is-heat .intro-space-base { opacity: .62; filter: brightness(.47) contrast(6) saturate(1.3); }
+.intro.is-heat .intro-space-base::after { opacity: 1; }
 /* H mode flips the hover: red everywhere at rest, black and white under the cursor. */
 .intro.is-heat .intro-space::after { content: none; }
 .intro.is-heat .intro-space { filter: grayscale(1) brightness(.6) contrast(1.45); }
