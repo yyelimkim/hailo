@@ -246,8 +246,8 @@ svg {
 .intro-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* Grid + skeleton stay hidden until the cursor trail reveals them (js/intro.js). */
 .js .intro-art { -webkit-mask-image: linear-gradient(transparent, transparent); mask-image: linear-gradient(transparent, transparent); }
-.intro-guides path { fill: none; stroke: #797979; stroke-opacity: .6; stroke-width: calc(.8 / var(--k, 1)); }
-.intro-nodes rect { fill: #797979; fill-opacity: .6; transform-box: fill-box; transform-origin: center; }
+.intro-guides path { fill: none; stroke: #FAFAFA; stroke-opacity: .9; stroke-width: calc(.8 / var(--k, 1)); }
+.intro-nodes rect { fill: #FAFAFA; fill-opacity: .9; transform-box: fill-box; transform-origin: center; }
 .intro-word-fill path { fill: var(--grey); }
 /* Final state: solid word. The checkered layers only show during the intro. */
 .intro-word-solid path { fill: var(--grey); }   /* off-white */
