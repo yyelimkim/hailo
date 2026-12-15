@@ -290,6 +290,7 @@
   var xray = hero.querySelector('.intro-xray');
   var tagline = hero.querySelector('.intro-tagline');
   var modeToggle = hero.querySelector('.intro-toggle');
+  var notes = hero.querySelectorAll('.intro-note');
   // Sit the tagline just above the word: measured from the A, which never moves.
   function placeTagline() {
     // The mode toggle takes the slogan's old spot, just above the word.
@@ -338,6 +339,7 @@
     fades.forEach(function (p) { p.style.opacity = 1 - e1; });
     if (tagline) tagline.style.translate = '0 ' + (-40 * e1).toFixed(1) + 'px', tagline.style.opacity = '';
     if (tagline) tagline.style.filter = 'opacity(' + (1 - e1).toFixed(3) + ')';
+    notes.forEach(function (n) { n.style.filter = 'opacity(' + (1 - e1).toFixed(3) + ')'; });
     if (modeToggle) {
       modeToggle.style.translate = '0 ' + (-40 * e1).toFixed(1) + 'px';
       modeToggle.style.filter = 'opacity(' + (1 - e1).toFixed(3) + ')';

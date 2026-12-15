@@ -241,8 +241,8 @@ svg {
           mask-image: var(--holes, none); mask-composite: var(--holes-comp, add);
 }
 /* H mode at rest: a stronger, redder base than O mode. */
-.intro.is-heat .intro-space-base { opacity: .62; filter: brightness(.47) contrast(6) saturate(1.3); }
-.intro.is-heat .intro-space-base::after { opacity: 1; }
+.intro.is-heat .intro-space-base { opacity: .52; filter: brightness(.46) contrast(6) saturate(1.3); }
+.intro.is-heat .intro-space-base::after { opacity: .88; }
 /* H mode word: skeleton at rest, filled under the cursor (the O mode word, inverted). */
 .intro.is-heat .intro-solid {
   -webkit-mask-image: var(--spots, linear-gradient(transparent, transparent)) !important; -webkit-mask-composite: source-over !important;
@@ -328,6 +328,18 @@ svg {
 .intro-toggle:active { scale: .97; }
 .js .intro .intro-toggle { transition: opacity .4s var(--ease-out), scale .25s var(--ease-out), filter .25s var(--ease-out); }
 .js .intro.is-loading .intro-toggle { opacity: 0; }
+/* Hero notes (Figma 169:449): small mono captions placed on the 1512×769 frame by percentage. */
+.intro-note {
+  position: absolute; z-index: 2; margin: 0; pointer-events: none;
+  font-family: var(--font-mono); font-weight: 400; font-size: 14px; line-height: 1.35; letter-spacing: -0.01em;
+  color: #D9D9D9; text-wrap: balance;
+}
+.intro-note--a { left: 62.76%; top: 17.82%; width: 13.96%; }
+.intro-note--o { left: 2.12%;  top: 67.36%; width: 11.44%; }
+.intro-note--h { left: 14.09%; top: 82.96%; width: 12.03%; }
+.js .intro .intro-note { transition: opacity .4s var(--ease-out); }
+.js .intro.is-loading .intro-note { opacity: 0; }
+@media (max-width: 900px) { .intro-note { display: none; } }
 .intro-guides path { fill: none; stroke: #FAFAFA; stroke-opacity: .55; stroke-width: calc(.8 / var(--k, 1)); }
 .intro-nodes rect { fill: #FAFAFA; fill-opacity: .55; transform-box: fill-box; transform-origin: center; }
 .intro-word-fill path { fill: var(--grey); }
