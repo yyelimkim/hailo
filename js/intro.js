@@ -115,7 +115,16 @@
 
   // Mode toggle (top right): O mode = plain hero, H mode = red hero with the build-up intro.
   var btns = hero.querySelectorAll('[data-hero-mode]');
+  var unwindT = 0;
   function setMode(m) {
+    var wasHeat = hero.classList.contains('is-heat');
+    clearTimeout(unwindT);
+    hero.classList.remove('is-unwinding');
+    if (wasHeat && m !== 'heat' && !reduce) {
+      void hero.offsetWidth;   // restart the rewind
+      hero.classList.add('is-unwinding');
+      unwindT = setTimeout(function () { hero.classList.remove('is-unwinding'); }, 1300);
+    }
     hero.classList.toggle('is-heat', m === 'heat');
     hero.classList.remove('is-playing');
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.heroMode === m)); });

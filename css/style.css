@@ -273,6 +273,14 @@ svg {
 .intro.is-heat .intro-nodes rect { fill: #797979; fill-opacity: .6; }
 .intro.is-heat .xray-outline path { stroke-opacity: .85; }
 .intro.is-heat .xray-blocks path { fill-opacity: .6; }
+/* H → O: the guide grid rewinds (trim paths run backwards) and the nodes shrink away (js/intro.js). */
+.js .intro.is-unwinding .intro-art { -webkit-mask-image: none !important; mask-image: none !important; }
+.intro.is-unwinding .intro-guides path { stroke: #797979; stroke-opacity: .6; }
+.intro.is-unwinding .intro-nodes rect { fill: #797979; fill-opacity: .6; }
+.intro.is-done.is-unwinding .intro-guides path { animation: intro-undraw .7s calc(var(--d, 0s) * .3) var(--ease-draw) both !important; }
+.intro.is-done.is-unwinding .intro-nodes rect { animation: intro-unpop .35s calc(var(--d, 0s) * .2) var(--ease-out) both !important; }
+@keyframes intro-undraw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
+@keyframes intro-unpop  { from { transform: none; opacity: 1; } to { transform: scale(0); opacity: 0; } }
 /* O / H mode toggle, top right of the hero. Same buttons as the 3D panel's mode toggle. */
 .intro-modes { position: absolute; top: 20px; right: 20px; z-index: 5; display: flex; gap: 8px; }
 .intro-modes .btn--outline { min-width: 0; padding: 0 20px; }
