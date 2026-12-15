@@ -292,17 +292,9 @@
   var modeToggle = hero.querySelector('.intro-toggle');
   var notes = hero.querySelectorAll('.intro-note');
   // Sit the tagline just above the word: measured from the A, which never moves.
-  // The H-mode note's left edge sits on a guide line (the right line of the second vertical band).
-  var noteH = hero.querySelector('.intro-note--h');
-  var hGuide = hero.querySelector('.intro-guides path[d^="M319.6 436.8V1957"]');
-  function placeNotes() {
-    if (!noteH || !hGuide) return;
-    noteH.style.left = (hGuide.getBoundingClientRect().left - hero.getBoundingClientRect().left) + 'px';
-  }
   function placeTagline() {
-    placeNotes();
     // The mode toggle takes the slogan's old spot, just above the word.
-    if (modeToggle) modeToggle.style.top = (sl.A.getBoundingClientRect().top - hero.getBoundingClientRect().top - 28) + 'px';
+    if (modeToggle) modeToggle.style.top = (sl.A.getBoundingClientRect().top - hero.getBoundingClientRect().top - 16) + 'px';
     if (!tagline) return;
     tagline.style.top = (sl.A.getBoundingClientRect().top - hero.getBoundingClientRect().top) + 'px';
   }

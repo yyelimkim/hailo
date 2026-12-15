@@ -338,9 +338,11 @@ svg {
   font-family: var(--font-mono); font-weight: 400; font-size: 14px; line-height: 1.35; letter-spacing: -0.01em;
   color: var(--label); text-wrap: balance;
 }
-.intro-note--a { left: 62.76%; top: 17.82%; width: 13.96%; }
-.intro-note--o { left: 2.12%;  top: 67.36%; width: 11.44%; }
-.intro-note--h { left: 14.09%; top: 82.96%; width: 12.03%; }
+.intro-note { text-box: trim-both cap alphabetic; }   /* tops sit on the cap line, as in Figma */
+.intro-note--label { left: 11.90%; top: 15.86%; white-space: nowrap; }
+.intro-note--a { left: 14.15%; top: 19.25%; width: 211px; }
+.intro-note--o { left: 81.75%; top: 20.55%; width: 173px; }
+.intro-note--h { left: 67.39%; top: 26.92%; width: 182px; }
 .js .intro .intro-note { transition: opacity .4s var(--ease-out); }
 .js .intro.is-loading .intro-note { opacity: 0; }
 @media (max-width: 900px) { .intro-note { display: none; } }
