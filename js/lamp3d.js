@@ -13,7 +13,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const root = document.querySelector('[data-lamp3d]');
 if (root) {
   const canvas = root.querySelector('canvas');
-  // Which model: Lamp 1 by default; Lamp 2 (the stand) sets data-model and has no separate heat shade.
+  // Which model: Lamp 1 by default; Rise (the stand) sets data-model and has no separate heat shade.
   const MODEL = root.dataset.model || 'assets/hailo-lamp.glb';
   const HEAT = root.dataset.heat === 'none' ? null : (root.dataset.heat || 'assets/hailo-heat.glb');
   const BG = 0x000000, RED = new THREE.Color(0xDC2626), WARM = new THREE.Color(0xFFF4E0);
