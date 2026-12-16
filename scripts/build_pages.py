@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 about = (ROOT / 'about.html').read_text()
 head, rest = about.split('<main class="page about">', 1)
 foot = rest.split('</main>', 1)[1]
-foot = foot.replace('<script src="js/grid.js', '<script src="js/store.js?v=7"></script>\n  <script src="js/grid.js', 1)
+foot = foot.replace('<script src="js/grid.js', '<script src="js/store.js?v=8"></script>\n  <script src="js/grid.js', 1)
 
 ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
 CORNER = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
@@ -124,7 +124,7 @@ body = f'''    <section class="grid pdp">
       <div class="pdp-info">
         <p class="caption about-index">(01) — Lamp 2</p>
         <h1 class="title title--checkered pdp-title" data-text="HAILO LAMP 2">HAILO LAMP 2</h1>
-        <p class="caption pdp-price">Coming soon</p>
+        <p class="caption pdp-price">₩249,000</p>
         <p class="body pdp-copy">The Hailo Lamp on a body, base and stand. Lamp 1 screws onto the stand and becomes a floor lamp, with the same two modes: O mode for light you see, H mode for warmth you feel.</p>
         <dl class="pdp-specs">
           <div><dt class="label">Fits</dt><dd class="caption">Hailo Lamp (Lamp 1)</dd></div>
@@ -133,7 +133,8 @@ body = f'''    <section class="grid pdp">
           <div><dt class="label">Weight</dt><dd class="caption">—</dd></div>
         </dl>
         <div class="pdp-actions">
-          <a class="btn btn--outline" href="lamp.html">See Lamp 1 {ARROW}</a>
+          <button class="btn" type="button" data-add="hailo-lamp-2">Add to bag {ARROW}</button>
+          <button class="btn btn--outline" type="button" data-fav="hailo-lamp-2" aria-pressed="false">Favourite</button>
         </div>
       </div>
     </section>

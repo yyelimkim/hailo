@@ -2,7 +2,8 @@
 // site search, and forms that confirm without sending anything.
 (function () {
   var LAMPS = {
-    'hailo-lamp': { name: 'Hailo Lamp', img: 'assets/lamp-warmth.jpg', href: 'lamp.html', price: 189000 }
+    'hailo-lamp': { name: 'Hailo Lamp', img: 'assets/lamp-warmth.jpg', href: 'lamp.html', price: 189000 },
+    'hailo-lamp-2': { name: 'Hailo Lamp 2', img: 'assets/lamp2-red.jpg', href: 'lamp2.html', price: 249000 }
   };
   var KEY = { bag: 'hailo-bag', fav: 'hailo-fav' };
 
