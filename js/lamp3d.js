@@ -13,6 +13,9 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const root = document.querySelector('[data-lamp3d]');
 if (root) {
   const canvas = root.querySelector('canvas');
+  // Which model: Lamp 1 by default; Lamp 2 (the stand) sets data-model and has no separate heat shade.
+  const MODEL = root.dataset.model || 'assets/hailo-lamp.glb';
+  const HEAT = root.dataset.heat === 'none' ? null : (root.dataset.heat || 'assets/hailo-heat.glb');
   const BG = 0x000000, RED = new THREE.Color(0xDC2626), WARM = new THREE.Color(0xFFF4E0);
   const SHADE_ON = new THREE.Color(0xEEEFF1), SHADE_OFF = new THREE.Color(0x2a2626);   // shade surface: lit vs dimmed
 
@@ -62,10 +65,10 @@ if (root) {
     light:  { heat: 0, body: SHADE_ON, shade: 0.68, shadeCol: WARM, ring: 0, inner: 2.8, innerCol: WARM, bloom: 0.32 },
     warmth: { heat: 0.45, body: SHADE_ON, shade: 0.5, shadeCol: WARM, ring: 6.0, inner: 0.9, innerCol: RED, bloom: 0.3 },   // the heat model's gradient shade replaces the white one, the ring lit
   };
-  let heatShade;
+  let heatShade, shadeMaps = {};
   const cur = { heat: 0, shade: 0, ring: 0, inner: 0, bloom: 0.3, shadeCol: WARM.clone(), innerCol: WARM.clone() };
 
-  new GLTFLoader().load('assets/hailo-lamp.glb', (gltf) => {
+  new GLTFLoader().load(MODEL, (gltf) => {
     const lamp = gltf.scene;
     lamp.traverse((o) => {
       if (!o.isMesh) return;
@@ -77,6 +80,7 @@ if (root) {
     });
     if (shade) {
       const m = shade.material;
+      shadeMaps = { map: m.map, emissiveMap: m.emissiveMap };
       m.emissive = WARM.clone(); m.color = new THREE.Color(0xEEEFF1);
       m.needsUpdate = true;
     }
@@ -102,7 +106,7 @@ if (root) {
     root.classList.add('is-ready');
 
     // Warmth mode's shade: the gradient shade from the heat model, placed exactly where the white one is
-    new GLTFLoader().load('assets/hailo-heat.glb', (g2) => {
+    if (HEAT) new GLTFLoader().load(HEAT, (g2) => {
       g2.scene.traverse((o) => {
         if (!o.isMesh) return;
         const n = (o.name + ' ' + (o.parent ? o.parent.name : '')).toLowerCase();
@@ -154,6 +158,11 @@ if (root) {
     cur.heat += (g.heat - cur.heat) * k;
     if (shade && heatShade) { shade.visible = mode === 'light'; heatShade.visible = mode === 'warmth'; heatShade.material.emissiveIntensity = cur.heat; }
     cur.shadeCol.lerp(g.shadeCol, k);
+    // No separate heat shade (Lamp 2): the shade's own baked red gradient shows only in H mode; O mode is plain white.
+    if (shade && !HEAT) {
+      const m = shade.material, want = mode === 'warmth';
+      if ((m.map === shadeMaps.map) !== want) { m.map = want ? shadeMaps.map : null; m.emissiveMap = want ? shadeMaps.emissiveMap : null; m.needsUpdate = true; }
+    }
     cur.innerCol.lerp(g.innerCol, k);
     const breathe = mode === 'warmth' ? 1 + 0.12 * Math.sin(t * 1.6) : 1;   // warmth wavers softly
     if (shade) { shade.material.emissiveIntensity = cur.shade; shade.material.emissive.copy(cur.shadeCol); shade.material.color.lerp(g.body, k); }

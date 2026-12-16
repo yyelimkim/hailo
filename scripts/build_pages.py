@@ -111,8 +111,49 @@ body = f'''    <section class="grid pdp">
     </section>'''
 body += '''
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-    <script type="module" src="js/lamp3d.js?v=21"></script>'''
+    <script type="module" src="js/lamp3d.js?v=23"></script>'''
 page('lamp.html', 'Hailo Lamp', 'product', body)
+
+# Lamp 2: the same lamp on a body, base and stand. Lamp 1 screws onto it.
+body = f'''    <section class="grid pdp">
+      <div class="pdp-gallery">
+        <div class="media pdp-media"><img src="assets/lamp2-red.jpg" alt="Hailo Lamp 2 at night, glowing red" class="pos-shade"></div>
+        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp2-connector.jpg" alt="The threaded joint where Lamp 1 attaches to the Lamp 2 body" style="object-position: 50% 40%"></div>
+        <div class="media pdp-media pdp-media--detail"><img src="assets/lamp2-warm.jpg" alt="Hailo Lamp 2 in a sunlit living room, glowing warm white" loading="lazy" class="pos-shade"></div>
+      </div>
+      <div class="pdp-info">
+        <p class="caption about-index">(01) — Lamp 2</p>
+        <h1 class="title title--checkered pdp-title" data-text="HAILO LAMP 2">HAILO LAMP 2</h1>
+        <p class="caption pdp-price">Coming soon</p>
+        <p class="body pdp-copy">The Hailo Lamp on a body, base and stand. Lamp 1 screws onto the stand and becomes a floor lamp, with the same two modes: O mode for light you see, H mode for warmth you feel.</p>
+        <dl class="pdp-specs">
+          <div><dt class="label">Fits</dt><dd class="caption">Hailo Lamp (Lamp 1)</dd></div>
+          <div><dt class="label">Materials</dt><dd class="caption">—</dd></div>
+          <div><dt class="label">Dimensions</dt><dd class="caption">—</dd></div>
+          <div><dt class="label">Weight</dt><dd class="caption">—</dd></div>
+        </dl>
+        <div class="pdp-actions">
+          <a class="btn btn--outline" href="lamp.html">See Lamp 1 {ARROW}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D: the stand model (assets/hailo-stand.glb), turnable, with both modes -->
+    <section class="grid pdp-3d-sec">
+      <p class="caption about-index">(02) — In 3D</p>
+      <div class="pdp-3d" data-lamp3d data-mode="light" data-model="assets/hailo-stand.glb" data-heat="none">
+        <canvas aria-label="Hailo Lamp 2, 3D model. Drag to turn it."></canvas>
+        <p class="caption pdp-3d-hint">Drag to turn</p>
+        <div class="pdp-3d-modes" role="group" aria-label="Mode">
+          <button class="btn btn--outline" type="button" data-mode3d="light" aria-pressed="true">O mode</button>
+          <button class="btn btn--outline" type="button" data-mode3d="warmth" aria-pressed="false">H mode</button>
+        </div>
+      </div>
+    </section>'''
+body += '''
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+    <script type="module" src="js/lamp3d.js?v=23"></script>'''
+page('lamp2.html', 'Hailo Lamp 2', 'product', body)
 
 # ---- Journal -------------------------------------------------------------
 entries = [
